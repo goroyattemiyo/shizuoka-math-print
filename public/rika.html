@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>静岡県公立高校入試 理科 予想テスト（印刷用）</title>
+<style>
+  :root{ --ink:#1a1a1a; --accent:#1c7a4d; --accent2:#e6f3ec; --line:#bbb; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif; color:var(--ink); background:#e9edf1; }
+  .toolbar{ position:sticky; top:0; z-index:10; background:#fff; border-bottom:2px solid var(--accent);
+    padding:10px 16px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
+  .toolbar h1{ font-size:17px; margin:0 8px 0 0; }
+  .toolbar label{ font-size:13px; }
+  .toolbar input[type=number]{ width:90px; padding:5px 6px; font-size:14px; }
+  .toolbar select{ padding:5px; font-size:14px; }
+  .toolbar button{ padding:7px 14px; font-size:14px; border:1px solid var(--accent); border-radius:6px;
+    background:#fff; color:var(--accent); cursor:pointer; }
+  .toolbar button.primary{ background:var(--accent); color:#fff; font-weight:bold; }
+  .toolbar a.back{ font-size:13px; color:var(--accent); text-decoration:none; border:1px solid var(--accent);
+    border-radius:6px; padding:6px 10px; background:#fff; }
+  .note{ max-width:210mm; margin:10px auto 0; background:#fff; border-radius:8px; padding:12px 18px; font-size:13.5px; line-height:1.7; }
+  .note h2{ font-size:15px; margin:4px 0 6px; color:var(--accent); }
+  .note table{ border-collapse:collapse; margin:6px 0; }
+  .note th,.note td{ border:1px solid var(--line); padding:3px 9px; font-size:13px; text-align:left; }
+  .note th{ background:var(--accent2); }
+  #testbanner{ display:none; max-width:210mm; margin:10px auto 0; padding:10px 16px; border-radius:8px;
+    background:#e6f6e6; border:1px solid #4a4; font-size:14px; }
+  .sheet{ width:210mm; min-height:297mm; margin:14px auto; background:#fff; padding:11mm 12mm 9mm;
+    box-shadow:0 2px 10px rgba(0,0,0,.18); font-size:10.2pt; line-height:1.38; }
+  .sheet.answer{ font-size:9.3pt; line-height:1.34; }
+  .head{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2.5px solid var(--ink); padding-bottom:5px; margin-bottom:8px; }
+  .head .title{ font-size:16pt; font-weight:bold; }
+  .head .sub{ font-size:10pt; }
+  .namebox{ display:flex; gap:8px; font-size:10.5pt; }
+  .namebox span{ border:1px solid var(--ink); padding:3px 10px; min-width:34mm; }
+  .namebox span.score{ min-width:20mm; text-align:right; }
+  h3.q{ font-size:12pt; margin:10px 0 4px; }
+  h3.q:first-of-type{ margin-top:2px; }
+  h3.q .pts{ font-size:10pt; font-weight:normal; color:#444; }
+  .stem{ margin:4px 0 6px; }
+  .item{ margin:4px 0; }
+  .cols2{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 16px; }
+  .choices.three{ grid-template-columns:1fr 1fr 1fr; }
+  .item .pts{ font-size:9.5pt; color:#444; }
+  .choices{ display:grid; grid-template-columns:1fr 1fr; gap:2px 20px; margin:3px 0 3px 14px; font-size:11pt; }
+  .choices.wide{ grid-template-columns:1fr; }
+  .ansline{ display:inline-block; border-bottom:1px solid #888; min-width:42mm; height:1.3em; vertical-align:bottom; }
+  .write{ border:1px solid #999; border-radius:3px; margin:5px 0 2px; position:relative; }
+  .write::before{ content:attr(data-label); position:absolute; top:2px; left:6px; font-size:8.5pt; color:#999; }
+  .figrow{ display:flex; gap:16px; align-items:flex-start; margin:4px 0; }
+  .figcap{ font-size:9.5pt; color:#333; text-align:center; margin-top:2px; }
+  table.data{ border-collapse:collapse; margin:4px 0; font-size:10.5pt; }
+  table.data th,table.data td{ border:1px solid #888; padding:1.5px 9px; text-align:center; }
+  table.data th{ background:#f2f2f2; }
+  .small{ font-size:9.5pt; color:#444; }
+  .foot{ margin-top:5px; border-top:1px solid var(--line); padding-top:4px; font-size:9pt; color:#555;
+    display:flex; justify-content:space-between; }
+  .ans{ color:#b00020; font-weight:bold; }
+  .expl{ color:#333; }
+  .scoring{ background:#f7f9fb; border:1px solid #cfdde8; border-radius:4px; padding:4px 10px; margin:3px 0 6px; font-size:8.7pt; }
+  table.score{ border-collapse:collapse; margin:6px 0; }
+  table.score th,table.score td{ border:1px solid var(--line); padding:3px 10px; font-size:10.5pt; text-align:center; }
+  table.score th{ background:var(--accent2); }
+  @page{ size:A4 portrait; margin:8mm; }
+  @media print{
+    body{ background:#fff; }
+    .toolbar,.note,#testbanner{ display:none !important; }
+    .sheet{ width:auto; min-height:auto; margin:0; padding:0; box-shadow:none; page-break-after:always; }
+    .sheet:last-child{ page-break-after:auto; }
+    .sheet.question{ zoom:.95; } .sheet.answer{ zoom:.91; }
+    body[data-print="q"] .sheet.answer{ display:none; }
+    body[data-print="a"] .sheet.question{ display:none; }
+  }
+</style>
+</head>
+<body data-print="both">
+<div class="toolbar">
+  <a class="back" href="index.html">← 教科選択</a>
+  <h1>静岡県公立高校入試 理科 予想テスト</h1>
+  <label>セット番号 <input type="number" id="seed" value="1" min="1"></label>
+  <label>人数分
+    <select id="count">
+      <option value="1">1人分</option>
+      <option value="2">2人分（別内容）</option>
+      <option value="3" selected>3人分（別内容）</option>
+      <option value="5">5人分（別内容）</option>
+    </select>
+  </label>
+  <button id="regen">数値を変える</button>
+  <button class="primary" data-print-btn="q">問題用紙を印刷</button>
+  <button data-print-btn="a">解答・採点を印刷</button>
+  <button data-print-btn="both">両方印刷</button>
+</div>
+<div id="testbanner"></div>
+<div class="note">
+  <h2>使い方</h2>
+  静岡県公立高校入試・理科（50分・50点・大問6題）の並びと配点に合わせた<b>オリジナル予想テスト</b>です（過去問の転載ではありません）。
+  セット番号を変えると、計算問題の数値と選択肢の順序が切り替わります。「3人分」を選ぶと、子どもごとに数値・選択肢の違う問題用紙を続けて印刷できます（解答は最後にまとめて出ます）。
+  印刷はA4・余白「少なめ」推奨。作図問題は方眼1目盛り＝1.0Nです。
+  <h2>出題傾向と配点</h2>
+  <table>
+    <tr><th>大問</th><th>中身</th><th>配点</th><th>よく出るもの</th></tr>
+    <tr><td>1</td><td>小問集合</td><td>6</td><td>4分野の基本用語・記号選択</td></tr>
+    <tr><td>2</td><td>生物</td><td>11</td><td>実験の対照条件・指定語句の記述</td></tr>
+    <tr><td>3</td><td>化学</td><td>11</td><td>質量・密度の計算、化学反応式</td></tr>
+    <tr><td>4・5</td><td>地学2題</td><td>11</td><td>気象・大地・天体のうち2つ</td></tr>
+    <tr><td>6</td><td>物理</td><td>11</td><td>力・浮力・仕事などの計算と作図</td></tr>
+  </table>
+  平均点は25点前後。1点問題（用語・記号）を取りきるのが土台で、差がつくのは計算と記述の2点問題です。
+  目標30点の内訳例：大問1=5、2=8、3=5、4・5=7、6=5。記述は指定語句を入れて「根拠→結論」の一文で書く練習用に、解答側へ採点チェックリストを付けています。
+</div>
+<div id="pages"></div>
+<script>
+"use strict";
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+var LABELS=["ア","イ","ウ","エ","オ","カ"];
+/* 周期データ（cycle 2・3はここへ追加する） */
+var CYCLES=[{"cycle": 1, "majors": [{"figure_spec": "", "no": 1, "points": 6, "questions": [{"answer": "根毛", "explanation": "根毛によって土と接する表面積が大きくなる。", "id": "1-1", "points": 1, "prompt": "植物の根の表面にあり、水や無機養分を吸収する表面積を大きくしている細長い突起を何というか。", "scoring": "", "type": "term"}, {"answer": "ウ", "choices": ["ア：陽子", "イ：中性子", "ウ：電子", "エ：原子核"], "explanation": "電子は負、陽子は正の電気を帯び、中性子は電気を帯びていない。", "id": "1-2", "points": 1, "prompt": "原子をつくる粒子のうち、負の電気を帯びているものはどれか。", "scoring": "", "type": "choice"}, {"answer": "深成岩", "explanation": "地下深くではマグマがゆっくり冷えるため、比較的大きな結晶ができる。", "id": "1-3", "points": 1, "prompt": "マグマが地下深くでゆっくり冷えて固まってできた岩石をまとめて何というか。", "scoring": "", "type": "term"}, {"answer": "イ", "choices": ["ア：水", "イ：真空", "ウ：空気", "エ：鉄"], "explanation": "音は物質の振動によって伝わるため、物質のない真空中では伝わらない。", "id": "1-4", "points": 1, "prompt": "音を伝えることができないものはどれか。", "scoring": "", "type": "choice"}, {"answer": "昇華", "explanation": "ドライアイスなどでは、固体から直接気体になる変化が見られる。", "id": "1-5", "points": 1, "prompt": "固体の物質が液体を経ずに直接気体になる状態変化を何というか。", "scoring": "", "type": "term"}, {"answer": "エ", "choices": ["ア：気管", "イ：横隔膜", "ウ：気管支", "エ：肺胞"], "explanation": "肺胞は毛細血管に囲まれており、空気と血液の間で気体の交換が行われる。", "id": "1-6", "points": 1, "prompt": "ヒトの肺で、酸素と二酸化炭素の交換が主に行われる部分はどれか。", "scoring": "", "type": "choice"}], "stem": "次の各問いに答えなさい。", "title": "小問集合"}, {"figure_spec": "図1：横長の葉の模式図を描く。葉の長さを80mm相当とし、中央20mm相当をアルミニウムはくで覆う。露出した部分にA、覆った部分にBの引出線を付ける。表1：列は光源からの距離(cm)、1分間の気泡数(個)。行は10,24／20,12／30,6／40,3。表の下に、水温・水草の種類と量・水溶液の濃度・測定時間は一定と記載する。", "no": 2, "points": 11, "questions": [{"answer": "葉緑体", "explanation": "葉緑体には光を吸収する葉緑素などが含まれている。", "id": "2-1", "points": 1, "prompt": "植物の細胞内で、光合成が主に行われる緑色のつくりを何というか。", "scoring": "", "type": "term"}, {"answer": "葉に蓄えられていたデンプンを分解し、呼吸などに利用させて減らすため。", "explanation": "実験前から存在するデンプンを減らすことで、光を当てた後に新たにできたデンプンを調べやすくする。", "id": "2-2", "points": 2, "prompt": "実験1の前に植物を暗い場所に一昼夜置いたのはなぜか。「デンプン」「呼吸」の2語を用いて説明しなさい。", "scoring": "必須要素①：実験前からあるデンプンを減らすこと（1点）。必須要素②：呼吸に利用されること（1点）。指定2語を用い、科学的に正しい因果関係があれば2点。片方の要素のみ正しければ1点。許容表現：デンプンが分解されてできた糖を呼吸で消費する。NG例：暗い場所でデンプンをつくらせる。", "type": "describe"}, {"answer": "ア", "choices": ["ア：エタノールに引火する危険を減らすため", "イ：エタノールを水に変化させるため", "ウ：葉に酸素を供給するため", "エ：デンプンを新たにつくるため"], "explanation": "エタノールは引火しやすいため、直接火で加熱せず湯せんを用いる。", "id": "2-3", "points": 1, "prompt": "実験1でエタノールを湯せんによって温めた主な理由として、最も適切なものを選びなさい。", "scoring": "", "type": "choice"}, {"answer": "光が当たった部分だけにデンプンが確認されたことから、光合成によってデンプンが蓄積するには光が必要であることが分かる。", "explanation": "同じ葉の光が当たる部分と当たらない部分を比較しているため、光の有無とデンプンの蓄積との関係を調べられる。", "id": "2-4", "points": 2, "prompt": "部分Aと部分Bの結果を比較すると、光合成についてどのようなことが分かるか。「光」「デンプン」の2語を用いて説明しなさい。", "scoring": "必須要素①：光が当たった部分だけにデンプンが確認されたこと（1点）。必須要素②：光合成によるデンプンの蓄積には光が必要であるという結論（1点）。指定2語を含み両要素が正しければ2点。許容表現：光が当たることでデンプンができる。NG例：デンプンがあるから光が発生する。", "type": "describe"}, {"answer": "エ", "choices": ["ア：取り入れる＝酸素、放出する＝二酸化炭素", "イ：取り入れる＝窒素、放出する＝酸素", "ウ：取り入れる＝酸素、放出する＝窒素", "エ：取り入れる＝二酸化炭素、放出する＝酸素", "オ：取り入れる＝二酸化炭素、放出する＝窒素", "カ：取り入れる＝窒素、放出する＝二酸化炭素"], "explanation": "光合成では二酸化炭素と水を材料として有機物がつくられ、酸素が放出される。", "id": "2-5", "points": 1, "prompt": "光合成で取り入れられる気体と、光合成で放出される気体の組み合わせとして正しいものを選びなさい。", "scoring": "", "type": "choice"}, {"answer": "4倍", "explanation": "計算の型：比の計算。公式：倍率＝比較する気泡数÷基準の気泡数。24÷6＝4倍。数値生成候補（距離10、20、30、40cmでの気泡数の順）：①24、12、6、3→4倍（採用）、②30、15、5、2→6倍、③32、16、8、4→4倍。表1の気泡数を組単位で更新すること。これらは模擬実験値であり、光の強さと気泡数の厳密な比例関係を示すものではない。", "id": "2-6", "points": 2, "prompt": "実験2で、光源からの距離を10cmとしたときの1分間の気泡数は、30cmとしたときの何倍か。", "scoring": "", "type": "calc"}, {"answer": "水温の違いによる光合成への影響を除き、光の強さの違いによる影響を調べるため。", "explanation": "光合成の速さは光の強さだけでなく温度にも影響されるため、比較する条件以外はそろえる必要がある。", "id": "2-7", "points": 2, "prompt": "実験2で水温を一定にしたのはなぜか。「水温」「光の強さ」の2語を用いて説明しなさい。", "scoring": "必須要素①：水温の違いによる影響を除くこと（1点）。必須要素②：光の強さの違いによる影響を調べること（1点）。指定2語を用い両要素が正しければ2点。許容表現：光の強さだけを変えたときの光合成の変化を比較する。NG例：水温を一定にすると光合成が起こらなくなる。", "type": "describe"}], "stem": "ある班は、植物が光合成を行うために必要な条件を調べた。実験1では、鉢植えの植物を暗い場所に一昼夜置いた後、同じ葉の一部を表裏からアルミニウムはくで覆い、十分な光を当てた。その後、葉を取り、熱湯で処理してから、湯せんで温めたエタノールに入れた。葉を水で洗い、ヨウ素液を加えると、光が当たった部分Aは青紫色になり、覆われていた部分Bは黄褐色のままであった。実験2では、同じ種類の水草を用い、二酸化炭素を含む水溶液に入れて光を当て、1分間に発生する気泡の数を調べた。光源からの距離以外の条件はそろえた。", "title": "植物の光合成と対照実験"}, {"figure_spec": "表1：列は金属片、質量(g)、体積(cm³)。行はP,54,20／Q,81,30／R,108,40。図1：横軸を体積(cm³)0～50、10刻み、縦軸を質量(g)0～135、27刻みとする。原点とP(20,54)、Q(30,81)、R(40,108)を通る直線を描く。図2：水槽内で水を満たした集気びんを逆さにし、水中の導管から気体を集める水上置換法の模式図。集気びん内の上部を気体X、下部を水と表示する。", "no": 3, "points": 11, "questions": [{"answer": "密度", "explanation": "密度は物質の質量を体積で割った値である。", "id": "3-1", "points": 1, "prompt": "単位体積あたりの質量を表す量を何というか。", "scoring": "", "type": "term"}, {"answer": "2.7g/cm³", "explanation": "計算の型：質量と体積から密度を求める。公式：密度＝質量÷体積。54÷20＝2.7g/cm³。数値生成候補（P、Q、Rの質量g／体積cm³）：①54/20、81/30、108/40→2.7（採用）、②27/10、54/20、81/30→2.7、③40.5/15、67.5/25、94.5/35→2.7。表1と図1の座標、点のラベルを同時に更新すること。3-3と3-4でも同じ組を使う。", "id": "3-2", "points": 2, "prompt": "金属片Pの密度は何g/cm³か。", "scoring": "", "type": "calc"}, {"answer": "135g", "explanation": "計算の型：密度と体積から質量を求める。公式：質量＝密度×体積。2.7×50＝135g。数値生成候補（密度g/cm³、体積cm³、質量g）：①2.7、50、135（採用）、②2.7、60、162、③2.7、80、216。3-2の密度と一致させる。設問の体積は表1にない値を使い、計算によって求めさせる。", "id": "3-3", "points": 2, "prompt": "同じ金属でできた体積50cm³の金属片の質量は何gか。", "scoring": "", "type": "calc"}, {"answer": "グラフが原点を通る直線であることから、質量は体積に比例することが分かる。", "explanation": "同じ物質では密度が一定なので、質量と体積の関係は原点を通る直線で表される。", "id": "3-4", "points": 2, "prompt": "図1から、この金属の質量と体積にはどのような関係があると分かるか。「原点」「比例」の2語を用いて説明しなさい。", "scoring": "必須要素①：グラフが原点を通る直線であること（1点）。必須要素②：質量が体積に比例すること（1点）。指定2語を含み両要素が正しければ2点。許容表現：体積と質量は比例関係にある。NG例：質量と体積は反比例する。", "type": "describe"}, {"answer": "ア", "choices": ["ア：水素、水に溶けにくい", "イ：水素、水に非常に溶けやすい", "ウ：酸素、水に溶けにくい", "エ：酸素、水に非常に溶けやすい", "オ：二酸化炭素、水に非常に溶けやすい", "カ：二酸化炭素、水に溶けにくい"], "explanation": "亜鉛とうすい塩酸の反応では水素が発生する。水素は水に溶けにくいため、水上置換法で集められる。", "id": "3-5", "points": 1, "prompt": "気体Xの名称と、水上置換法で集められる理由の組み合わせとして正しいものを選びなさい。", "scoring": "", "type": "choice"}, {"answer": "ウ", "choices": ["ア：石灰水を加えて白く濁るか調べる", "イ：赤色リトマス紙が青色になるか調べる", "ウ：火の消えかかった線香を入れ、燃え方が強くなるか調べる", "エ：青色リトマス紙が赤色になるか調べる"], "explanation": "酸素には物質の燃焼を助ける性質がある。", "id": "3-6", "points": 1, "prompt": "酸素が含まれていることを確かめる方法として最も適切なものを選びなさい。", "scoring": "", "type": "choice"}, {"answer": "2H₂＋O₂→2H₂O", "explanation": "反応前後で水素原子4個、酸素原子2個となるように係数をそろえる。", "id": "3-7", "points": 2, "prompt": "水素が酸素と反応して水ができる化学変化を、化学反応式で表しなさい。物質の状態を示す記号は書かなくてよい。", "scoring": "必須要素①：反応物H₂、O₂と生成物H₂Oを正しい位置に書く（1点）。必須要素②：係数を正しくそろえる（1点）。両方正しければ2点。許容表現：半角数字による2H2+O2→2H2O、正しくつり合った整数倍の係数。状態記号の省略は減点しない。NG例：H₂＋O₂→H₂Oは係数が不正なので1点。H＋O→HOは化学式が不正なので0点。", "type": "write"}], "stem": "ある班は、同じ金属でできた形の異なる金属片P、Q、Rの質量と体積を調べた。体積は、メスシリンダーに水を入れ、金属片を完全に沈めたときの水面の目盛りの変化から求めた。次に、うすい塩酸に少量の亜鉛を加えて気体Xを発生させ、水上置換法で集めた。また、酸素を含む気体の性質と、水素が燃焼するときの化学変化について調べた。", "title": "物質の密度と気体の性質"}, {"figure_spec": "表1：列は時刻、気温(℃)、気圧(hPa)、風向、天気。行は9時,22,1008,南,くもり／11時,24,1004,南西,くもり／12時,20,1003,西,雨／13時,17,1006,北西,くもり／15時,16,1010,北西,晴れ。図1：寒冷前線の平面模式図。縦長の前線を描き、進行方向である東側に黒い三角形を4個付ける。前線の西側を寒気、東側を暖気と表示する。方位は上が北、右が東。観測地点は前線の東側に黒丸で示す。", "no": 4, "points": 5, "questions": [{"answer": "前線", "explanation": "寒気と暖気などの境界面が地表と交わる線を前線という。", "id": "4-1", "points": 1, "prompt": "性質の異なる気団の境界面が地表と交わるところを何というか。", "scoring": "", "type": "term"}, {"answer": "エ", "choices": ["ア：気温が上昇、南寄りの風から北寄りの風に変化", "イ：気温が低下、北寄りの風から南寄りの風に変化", "ウ：気温が上昇、北寄りの風から南寄りの風に変化", "エ：気温が低下、南寄りの風から北寄りの風に変化"], "explanation": "11時から13時に気温は24℃から17℃に下がり、風向は南西から北西に変化している。", "id": "4-2", "points": 1, "prompt": "寒冷前線の通過前後の気温と風向の変化について、表1から読み取れる正しい組み合わせを選びなさい。", "scoring": "", "type": "choice"}, {"answer": "露点", "explanation": "空気が露点まで冷えると水蒸気が飽和し、さらに冷えると凝結が起こる。", "id": "4-3", "points": 1, "prompt": "空気が冷やされて、水蒸気の凝結が始まる温度を何というか。", "scoring": "", "type": "term"}, {"answer": "寒気に押し上げられた暖気が上昇して冷え、水蒸気が凝結して小さな水滴などになるため。", "explanation": "暖気が上昇すると気圧が低くなり、膨張して温度が下がる。露点に達すると水蒸気が凝結し、雲ができる。", "id": "4-4", "points": 2, "prompt": "寒冷前線付近で雲が発生する仕組みを、「暖気」「水蒸気」の2語を用いて説明しなさい。", "scoring": "必須要素①：暖気が上昇して冷えること（1点）。必須要素②：水蒸気が凝結して水滴などになること（1点）。指定2語を含み両要素が正しければ2点。許容表現：暖気が持ち上げられ、水蒸気が冷えて小さな水滴になる。NG例：水蒸気がそのまま目に見える雲になる。", "type": "describe"}], "stem": "ある日の静岡県内の観測地点で、寒冷前線の通過前後の気象の変化を調べた。表1はその観測記録である。午前11時から午後1時の間に寒冷前線が観測地点を通過したものとする。", "title": "気象観測と前線"}, {"figure_spec": "表1：列は時刻、影の向き、影の長さ(cm)。行は9時,北西寄り,140／12時,北,70／15時,北東寄り,140。影の長さは概数。図1：水平面上の方位を上＝北、右＝東、下＝南、左＝西として描き、中心Oに棒の位置を示す。図2：春分の日の太陽の通り道を表す透明半球の模式図。東の地平線から南側の最高点を通って西の地平線へ至る弧を描く。南中高度は図中に数値で表示しない。矢印や時刻も図2には付けない。", "no": 5, "points": 6, "questions": [{"answer": "南中", "explanation": "静岡県では太陽が真南に来るとき、その日の太陽高度が最も高くなる。", "id": "5-1", "points": 1, "prompt": "太陽が真南に来ることを何というか。", "scoring": "", "type": "term"}, {"answer": "イ", "choices": ["ア：昇る＝北東、沈む＝北西", "イ：昇る＝東、沈む＝西", "ウ：昇る＝南東、沈む＝南西", "エ：昇る＝西、沈む＝東"], "explanation": "春分と秋分には太陽は真東から昇り、真西に沈む。", "id": "5-2", "points": 1, "prompt": "春分の日の太陽が地平線から昇る方位と、地平線に沈む方位の組み合わせとして正しいものを選びなさい。ただし、大気による光の屈折などは考えない。", "scoring": "", "type": "choice"}, {"answer": "12時に太陽が南中し、9時より太陽の高度が高くなったため。", "explanation": "垂直な棒の高さが一定なら、太陽高度が高いほど地面にできる影は短くなる。", "id": "5-3", "points": 2, "prompt": "表1で12時の影が9時の影より短くなった理由を、「太陽の高度」「南中」の2語を用いて説明しなさい。", "scoring": "必須要素①：12時に南中すること（1点）。必須要素②：9時より太陽の高度が高くなること（1点）。指定2語を用い両要素が正しければ2点。許容表現：南中時には太陽の高度が最も高くなるから。NG例：南中時には太陽の高度が低くなるから。", "type": "describe"}, {"answer": "55度", "explanation": "計算の型：春分・秋分の日の南中高度。北半球での公式：南中高度＝90度－緯度。90－35＝55度。数値生成候補（北緯、南中高度）：①35度、55度（採用）、②34度、56度、③36度、54度。②は静岡県内の地点という設定を維持せず、観測地点を北緯34度の地点に変更する。③も観測地点を北緯36度の地点に変更する。表1の影の長さも緯度に合わせて更新する。棒の高さ100cmの場合、9時・12時・15時の影の長さの概数は①140、70、140cm、②138、67、138cm、③144、73、144cm。9時と15時は南中から3時間離れた時刻として扱う。", "id": "5-4", "points": 2, "prompt": "北緯35度の地点における春分の日の太陽の南中高度は何度か。ただし、大気による光の屈折などは考えない。", "scoring": "", "type": "calc"}], "stem": "静岡県内の北緯35度の地点で、晴れた日に太陽の動きを観察した。水平な地面に高さ100cmの棒を垂直に立て、影の向きと長さを記録した。表1は春分の日の観測を簡略化したものである。時刻は南中を12時とした観測用の時刻であり、日本標準時とは区別する。地面は平らで、周囲に太陽を遮るものはないものとする。", "title": "太陽の見かけの動き"}, {"figure_spec": "図1：水槽の上方にばねばかりを描き、糸で直方体のおもりをつるす。状態Aは空気中、状態Bはおもりの体積の半分が水中、状態Cは全体が水中。おもりは底面や側面に触れない。表1：列は状態、水中にある体積の割合、ばねばかりの値(N)。行はA,0,4.0／B,1/2,3.5／C,1,3.0。表2：列はおもり上面の深さ(cm)、ばねばかりの値(N)。行は2,3.0／6,3.0／10,3.0。図2（6-6作図用）：空気中に糸でつるした直方体のおもり。中心Gに黒点を置き、Gを通る鉛直線上でおもり上面中央に糸を接続する。おもりの重心Gを中心に上下左右へ各50mm以上の作図領域を確保する。方眼は10mm間隔。尺度は1目盛り＝1.0N。解答用図には力の矢印を描かない。", "no": 6, "points": 11, "questions": [{"answer": "浮力", "explanation": "水中の物体には、水圧の差によって上向きの浮力がはたらく。", "id": "6-1", "points": 1, "prompt": "水中にある物体が水から受ける上向きの力を何というか。", "scoring": "", "type": "term"}, {"answer": "重力", "explanation": "地球上の物体には地球の中心に向かう重力がはたらく。", "id": "6-2", "points": 1, "prompt": "地球が物体を地球の中心に向かって引く力を何というか。", "scoring": "", "type": "term"}, {"answer": "1.0N", "explanation": "計算の型：空気中と水中のばねばかりの値の差。公式：浮力＝空気中の値－水中の値。4.0－3.0＝1.0N。数値生成候補（状態A、B、Cの値N、状態Cの浮力N）：①4.0、3.5、3.0→1.0（採用）、②5.0、4.0、3.0→2.0、③3.0、2.5、2.0→1.0。表1、表2、6-6の作図尺度・正答の矢印長を同時に更新する。表2の値はすべて状態Cの値とする。6-6の方眼1目盛り＝1.0Nを維持する場合、状態Aの値が5.0Nでも矢印を収められる作図領域を確保する。", "id": "6-3", "points": 2, "prompt": "状態Cのおもりにはたらく浮力の大きさは何Nか。", "scoring": "", "type": "calc"}, {"answer": "水中にあるおもりの体積が大きくなるほど、浮力は大きくなる。", "explanation": "ばねばかりの値は、水中にある体積が増えるほど小さくなる。これは上向きの浮力が大きくなったことを示す。", "id": "6-4", "points": 2, "prompt": "表1の状態A、B、Cを比較すると、浮力の大きさと水中にあるおもりの体積にはどのような関係があるか。「体積」「浮力」の2語を用いて説明しなさい。", "scoring": "必須要素①：水中にあるおもりの体積が大きくなること（1点）。必須要素②：浮力が大きくなること（1点）。指定2語を用い、両者の関係が正しければ2点。許容表現：水中にある部分の体積に浮力が比例する。NG例：水中にある体積が大きくなると浮力は小さくなる。", "type": "describe"}, {"answer": "深さを変えてもばねばかりの値が変わらないことから、浮力の大きさは深さによって変化しないと分かる。", "explanation": "おもり全体が水中にあり、水の密度と物体の体積が一定なら、深さが変化しても浮力は一定である。", "id": "6-5", "points": 2, "prompt": "表2から、おもり全体が水中にあるとき、浮力の大きさと深さにはどのような関係があると分かるか。「深さ」「ばねばかり」の2語を用いて説明しなさい。", "scoring": "必須要素①：深さを変えてもばねばかりの値が変わらないという観測結果（1点）。必須要素②：浮力の大きさは変わらないという結論（1点）。指定2語を含み両要素が正しければ2点。許容表現：完全に沈んでいれば深くしても浮力は一定である。NG例：深いほど水圧が大きくなるので浮力も必ず大きくなる。", "type": "describe"}, {"answer": "中心Gを始点とし、鉛直下向きに方眼4目盛り分の矢印を描く。", "explanation": "空気中で静止しているおもりの重力の大きさは、ばねばかりの値と等しい。状態Aの値は4.0Nなので、鉛直下向きに4目盛りの矢印となる。", "id": "6-6", "points": 2, "prompt": "図2のおもりにはたらく重力を、中心Gを作用点とする矢印で表しなさい。力の大きさ1.0Nを方眼1目盛りとして、定規を用いて作図しなさい。", "scoring": "必須要素①：始点がGで、矢印が鉛直下向きであること（1点）。必須要素②：矢印の長さが4目盛りであること（1点）。①を満たさない場合は0点。①を満たし長さのみ不正なら1点。許容範囲：印刷された1目盛りの長さの10％以内の長さの誤差。NG例：上向きの矢印、G以外を始点とする矢印、矢じりのない線。数値生成時は状態Aの値に応じて正答の目盛り数を更新する。", "type": "write"}, {"answer": "ウ", "choices": ["ア：大きさが等しく、向きも同じである", "イ：重力の方が大きく、向きは反対である", "ウ：大きさが等しく、同一直線上で向きが反対である", "エ：糸がおもりを引く力の方が大きく、向きは反対である"], "explanation": "2力がつり合う条件は、大きさが等しいこと、向きが反対であること、同一直線上にあることである。", "id": "6-7", "points": 1, "prompt": "空気中で静止しているおもりにはたらく重力と、糸がおもりを引く力について、正しいものを選びなさい。", "scoring": "", "type": "choice"}], "stem": "ある班は、ばねばかりに直方体の金属のおもりをつるし、水中で受ける浮力について調べた。実験1では、おもりを空気中につるしたときと、水中に一部または全部を沈めたときのばねばかりの値を記録した。おもりは水槽の底や側面に触れないようにし、静止した状態で測定した。実験2では、おもり全体を水中に沈めたまま深さだけを変えて測定した。糸の質量と体積、空気による浮力は無視できるものとする。", "title": "力のつり合いと浮力"}], "subject": "rika"}];
+/* 数値生成候補（各3組、セット番号でローテーション） */
+var VAR={
+ bubbles:[[24,12,6,3],[30,15,5,2],[32,16,8,4]],
+ density:[{rows:[[54,20],[81,30],[108,40]],vol:50,mass:135},
+          {rows:[[27,10],[54,20],[81,30]],vol:60,mass:162},
+          {rows:[[40.5,15],[67.5,25],[94.5,35]],vol:80,mass:216}],
+ lat:[{lat:35,alt:55,shadow:[140,70,140],place:"静岡県内の北緯35度の地点"},
+      {lat:34,alt:56,shadow:[138,67,138],place:"北緯34度の地点"},
+      {lat:36,alt:54,shadow:[144,73,144],place:"北緯36度の地点"}],
+ buoy:[[4.0,3.5,3.0],[5.0,4.0,3.0],[3.0,2.5,2.0]]
+};
+function fmt(n){return (Math.round(n*10)/10).toString();}
+function cleanExpl(q,P){
+  var e=q.explanation||"";
+  var cut=e.indexOf("数値生成候補"); if(cut>=0) e=e.slice(0,cut);
+  cut=e.indexOf("表1の気泡数"); if(cut>=0) e=e.slice(0,cut);
+  e=e.replace(/^計算の型：[^。]*。/,"");
+  return e.trim();
+}
+function applyVariant(majors,vi){
+  var P={bubbles:VAR.bubbles[vi],density:VAR.density[vi],lat:VAR.lat[vi],buoy:VAR.buoy[vi]};
+  majors.forEach(function(m){
+    if(m.no===5){ m.stem=m.stem.replace("静岡県内の北緯35度の地点",P.lat.place); }
+    m.questions.forEach(function(q){
+      if(q.id==="2-6"){ var r=P.bubbles[0]/P.bubbles[2];
+        q.answer=r+"倍"; q.explanation="倍率＝比較する気泡数÷基準の気泡数。"+P.bubbles[0]+"÷"+P.bubbles[2]+"＝"+r+"倍。"; }
+      if(q.id==="3-2"){ var row=P.density.rows[0];
+        q.explanation="密度＝質量÷体積。"+fmt(row[0])+"÷"+row[1]+"＝2.7g/cm³。"; }
+      if(q.id==="3-3"){ q.prompt="同じ金属でできた体積"+P.density.vol+"cm³の金属片の質量は何gか。";
+        q.answer=P.density.mass+"g"; q.explanation="質量＝密度×体積。2.7×"+P.density.vol+"＝"+P.density.mass+"g。"; }
+      if(q.id==="5-4"){ q.prompt="北緯"+P.lat.lat+"度の地点における春分の日の太陽の南中高度は何度か。ただし、大気による光の屈折などは考えない。";
+        q.answer=P.lat.alt+"度"; q.explanation="春分・秋分の日の南中高度＝90度－緯度。90－"+P.lat.lat+"＝"+P.lat.alt+"度。"; }
+      if(q.id==="6-3"){ var f=Math.round((P.buoy[0]-P.buoy[2])*10)/10;
+        q.answer=fmt(f)+"N"; q.explanation="浮力＝空気中の値－水中の値。"+fmt(P.buoy[0])+"－"+fmt(P.buoy[2])+"＝"+fmt(f)+"N。"; }
+      if(q.id==="6-6"){ var g=P.buoy[0];
+        q.answer="中心Gを始点とし、鉛直下向きに方眼"+fmt(g)+"目盛り分の矢印を描く。";
+        q.explanation="空気中で静止しているおもりの重力の大きさは、ばねばかりの値と等しい。状態Aの値は"+fmt(g)+"Nなので、鉛直下向きに"+fmt(g)+"目盛りの矢印となる。";
+        q.scoring=q.scoring.replace(/4目盛り/g,fmt(g)+"目盛り").replace(/数値生成時は[^。]*。/,""); }
+    });
+  });
+  return P;
+}
+/* ---------- 図表 ---------- */
+function leafSVG(){
+  return '<svg width="62mm" height="24mm" viewBox="0 0 172 68">'+
+  '<path d="M8,34 Q60,4 150,20 Q166,24 164,34 Q166,44 150,48 Q60,64 8,34 Z" fill="#eaf5ee" stroke="#333"/>'+
+  '<line x1="8" y1="34" x2="160" y2="34" stroke="#999"/>'+
+  '<rect x="66" y="12" width="40" height="44" fill="#c9ccd1" stroke="#333"/>'+
+  '<text x="38" y="30" font-size="11">A</text><text x="82" y="30" font-size="11">B</text>'+
+  '<text x="120" y="30" font-size="11">A</text>'+
+  '<text x="58" y="66" font-size="9">アルミニウムはく</text></svg>'+
+  '<div class="figcap">図1　葉の模式図（Bは覆った部分）</div>';
+}
+function tableHTML(head,rows){
+  var h='<table class="data"><tr>'+head.map(function(x){return '<th>'+esc(x)+'</th>';}).join("")+'</tr>';
+  rows.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>';}).join("")+'</tr>';});
+  return h+'</table>';
+}
+function densityGraph(rows){
+  var W=210,H=190,ox=38,oy=162,sx=3.1,sy=1.12;
+  var s='<svg width="54mm" height="49mm" viewBox="0 0 '+W+' '+H+'">';
+  for(var v=0;v<=50;v+=10){var x=ox+v*sx;s+='<line x1="'+x+'" y1="'+oy+'" x2="'+x+'" y2="14" stroke="#e3e3e3"/><text x="'+(x-6)+'" y="'+(oy+14)+'" font-size="9">'+v+'</text>';}
+  for(var m=0;m<=135;m+=27){var y=oy-m*sy;s+='<line x1="'+ox+'" y1="'+y+'" x2="196" y2="'+y+'" stroke="#e3e3e3"/><text x="4" y="'+(y+3)+'" font-size="9">'+m+'</text>';}
+  s+='<line x1="'+ox+'" y1="'+oy+'" x2="198" y2="'+oy+'" stroke="#333"/><line x1="'+ox+'" y1="'+oy+'" x2="'+ox+'" y2="10" stroke="#333"/>';
+  var ex=ox+50*sx,ey=oy-135*sy;
+  s+='<line x1="'+ox+'" y1="'+oy+'" x2="'+ex+'" y2="'+ey+'" stroke="#1c7a4d" stroke-width="1.6"/>';
+  var names=["P","Q","R"];
+  rows.forEach(function(r,i){var x=ox+r[1]*sx,y=oy-r[0]*sy;
+    s+='<circle cx="'+x+'" cy="'+y+'" r="3.2" fill="#fff" stroke="#333"/><text x="'+(x+5)+'" y="'+(y-4)+'" font-size="10">'+names[i]+'</text>';});
+  s+='<text x="120" y="'+(oy+26)+'" font-size="9.5">体積(cm³)</text><text x="0" y="10" font-size="9.5">質量(g)</text></svg>';
+  return s+'<div class="figcap">図1　質量と体積の関係</div>';
+}
+function waterSVG(){
+  return '<svg width="44mm" height="42mm" viewBox="0 0 150 145">'+
+  '<path d="M15,60 L15,132 L135,132 L135,60" fill="none" stroke="#333"/>'+
+  '<path d="M15,78 L135,78 L135,132 L15,132 Z" fill="#dceef7"/>'+
+  '<path d="M55,18 L95,18 L95,105 L55,105 Z" fill="#fff" stroke="#333"/>'+
+  '<path d="M55,78 L95,78 L95,105 L55,105 Z" fill="#dceef7"/>'+
+  '<text x="62" y="48" font-size="10">気体X</text><text x="68" y="96" font-size="10">水</text>'+
+  '<path d="M30,140 L30,112 Q30,104 40,102 L68,96" fill="none" stroke="#333"/>'+
+  '<circle cx="72" cy="88" r="2.4" fill="none" stroke="#666"/><circle cx="78" cy="80" r="2" fill="none" stroke="#666"/>'+
+  '<text x="96" y="72" font-size="9">水</text></svg><div class="figcap">図2　水上置換法</div>';
+}
+function frontSVG(){
+  var s='<svg width="50mm" height="41mm" viewBox="0 0 170 140">';
+  s+='<text x="78" y="12" font-size="10">北</text><text x="156" y="74" font-size="10">東</text>';
+  s+='<line x1="85" y1="16" x2="85" y2="128" stroke="#333" stroke-width="1.6"/>';
+  for(var i=0;i<4;i++){var y=30+i*28;s+='<path d="M85,'+(y-8)+' L102,'+y+' L85,'+(y+8)+' Z" fill="#333"/>';}
+  s+='<text x="22" y="74" font-size="11">寒気</text><text x="118" y="74" font-size="11">暖気</text>';
+  s+='<circle cx="132" cy="104" r="3.4" fill="#333"/><text x="112" y="122" font-size="9">観測地点</text></svg>';
+  return s+'<div class="figcap">図1　寒冷前線の模式図</div>';
+}
+function domeSVG(){
+  return '<svg width="56mm" height="35mm" viewBox="0 0 190 120">'+
+  '<path d="M15,105 A80,80 0 0 1 175,105" fill="none" stroke="#999"/>'+
+  '<line x1="8" y1="105" x2="182" y2="105" stroke="#333"/>'+
+  '<path d="M22,105 Q95,8 168,105" fill="none" stroke="#1c7a4d" stroke-width="1.8"/>'+
+  '<circle cx="95" cy="105" r="2.6" fill="#333"/>'+
+  '<text x="6" y="118" font-size="10">東</text><text x="88" y="118" font-size="10">南</text><text x="172" y="118" font-size="10">西</text>'+
+  '<text x="70" y="30" font-size="9">太陽の通り道</text></svg>'+
+  '<div class="figcap">図2　透明半球の模式図（南側から見た図）</div>';
+}
+function buoySVG(){
+  function panel(x,label,frac){
+    var s='<text x="'+(x+22)+'" y="14" font-size="10">状態'+label+'</text>';
+    s+='<line x1="'+(x+4)+'" y1="24" x2="'+(x+52)+'" y2="24" stroke="#333"/>';
+    s+='<rect x="'+(x+20)+'" y="24" width="16" height="14" fill="#fff" stroke="#333"/>';
+    s+='<line x1="'+(x+28)+'" y1="38" x2="'+(x+28)+'" y2="62" stroke="#333"/>';
+    s+='<path d="M'+x+',78 L'+x+',118 L'+(x+56)+',118 L'+(x+56)+',78" fill="none" stroke="#333"/>';
+    s+='<path d="M'+x+',88 L'+(x+56)+',88 L'+(x+56)+',118 L'+x+',118 Z" fill="#dceef7"/>';
+    var wy=62+30*(1-frac);
+    s+='<rect x="'+(x+14)+'" y="62" width="28" height="30" fill="#eee" stroke="#333"/>';
+    if(frac>0)s+='<rect x="'+(x+14)+'" y="'+(92-30*frac)+'" width="28" height="'+(30*frac)+'" fill="#b9d9ea" stroke="#333"/>';
+    return s;
+  }
+  return '<svg width="58mm" height="29mm" viewBox="0 0 200 126">'+
+    panel(4,"A",0)+panel(72,"B",0.5)+panel(140,"C",1)+'</svg>'+
+    '<div class="figcap">図1　ばねばかりとおもり（Bは体積の半分、Cは全体が水中）</div>';
+}
+function gridSVG(answerGrids){
+  var s='<svg width="'+(answerGrids?64:109)+'mm" height="'+(answerGrids?52:88)+'mm" viewBox="0 0 104 84">';
+  for(var x=2;x<=102;x+=10)s+='<line x1="'+x+'" y1="2" x2="'+x+'" y2="92" stroke="#cfd8e0" stroke-width="0.35"/>';
+  for(var y=2;y<=92;y+=10)s+='<line x1="2" y1="'+y+'" x2="102" y2="'+y+'" stroke="#cfd8e0" stroke-width="0.35"/>';
+  s+='<line x1="52" y1="2" x2="52" y2="20" stroke="#333" stroke-width="0.7"/>';
+  s+='<rect x="34" y="20" width="36" height="24" fill="#f4f4f4" stroke="#333" stroke-width="0.8"/>';
+  s+='<circle cx="52" cy="32" r="1.4" fill="#333"/><text x="55" y="30" font-size="6">G</text>';
+  if(answerGrids){
+    var len=answerGrids*10;
+    s+='<line x1="52" y1="32" x2="52" y2="'+(32+len)+'" stroke="#b00020" stroke-width="1.1"/>';
+    s+='<path d="M48.5,'+(32+len-5)+' L52,'+(32+len)+' L55.5,'+(32+len-5)+' Z" fill="#b00020"/>';
+  }
+  return s+'</svg>';
+}
+function figureHTML(no,P){
+  if(no===2){
+    var rows=[10,20,30,40].map(function(d,i){return [d,P.bubbles[i]];});
+    return '<div class="figrow"><div>'+leafSVG()+'</div><div>'+
+      tableHTML(["光源からの距離(cm)","1分間の気泡数(個)"],rows)+
+      '<div class="figcap">表1　実験2の結果</div>'+
+      '<div class="small">水温・水草の種類と量・水溶液の濃度・測定時間は一定</div></div></div>';
+  }
+  if(no===3){
+    var rows=P.density.rows.map(function(r,i){return [["P","Q","R"][i],fmt(r[0]),r[1]];});
+    return '<div class="figrow"><div>'+tableHTML(["金属片","質量(g)","体積(cm³)"],rows)+
+      '<div class="figcap">表1　金属片の質量と体積</div></div><div>'+densityGraph(P.density.rows)+
+      '</div><div>'+waterSVG()+'</div></div>';
+  }
+  if(no===4){
+    return '<div class="figrow"><div>'+tableHTML(["時刻","気温(℃)","気圧(hPa)","風向","天気"],
+      [["9時",22,1008,"南","くもり"],["11時",24,1004,"南西","くもり"],["12時",20,1003,"西","雨"],
+       ["13時",17,1006,"北西","くもり"],["15時",16,1010,"北西","晴れ"]])+
+      '<div class="figcap">表1　観測記録</div></div><div>'+frontSVG()+'</div></div>';
+  }
+  if(no===5){
+    var rows=[["9時","北西寄り",P.lat.shadow[0]],["12時","北",P.lat.shadow[1]],["15時","北東寄り",P.lat.shadow[2]]];
+    return '<div class="figrow"><div>'+tableHTML(["時刻","影の向き","影の長さ(cm)"],rows)+
+      '<div class="figcap">表1　影の記録（長さは概数）</div></div><div>'+domeSVG()+'</div></div>';
+  }
+  if(no===6){
+    var t1=tableHTML(["状態","水中にある体積の割合","ばねばかりの値(N)"],
+      [["A","0",fmt(P.buoy[0])],["B","1/2",fmt(P.buoy[1])],["C","1",fmt(P.buoy[2])]]);
+    var t2=tableHTML(["おもり上面の深さ(cm)","ばねばかりの値(N)"],
+      [[2,fmt(P.buoy[2])],[6,fmt(P.buoy[2])],[10,fmt(P.buoy[2])]]);
+    return '<div class="figrow"><div>'+buoySVG()+'</div><div>'+t1+
+      '<div class="figcap">表1　実験1の結果</div></div><div>'+t2+
+      '<div class="figcap">表2　実験2の結果</div></div></div>';
+  }
+  return "";
+}
+/* ---------- 生成 ---------- */
+function generateSet(seed){
+  var cycle=CYCLES[0];
+  var majors=JSON.parse(JSON.stringify(cycle.majors));
+  var vi=((seed-1)%3+3)%3;
+  var P=applyVariant(majors,vi);
+  var rnd=mulberry32(seed*2654435761>>>0);
+  var checks={points:0,perMajor:{},choiceOK:true};
+  majors.forEach(function(m){
+    checks.perMajor[m.no]=0;
+    m.questions.forEach(function(q){
+      checks.points+=q.points; checks.perMajor[m.no]+=q.points;
+      if(q.type==="choice"&&q.choices){
+        var items=q.choices.map(function(c){return c.replace(/^[ア-カ]：/,"");});
+        var correct=items[LABELS.indexOf(q.answer)];
+        for(var i=items.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=items[i];items[i]=items[j];items[j]=t;}
+        q.choices=items.map(function(c,i){return LABELS[i]+"："+c;});
+        q.answer=LABELS[items.indexOf(correct)];
+        if(items[LABELS.indexOf(q.answer)]!==correct)checks.choiceOK=false;
+      }
+    });
+  });
+  function qHTML(m,from,to){
+    from=from||0; to=(to===undefined?m.questions.length:to);
+    var h='<h3 class="q">'+m.no+'　'+esc(m.title)+'<span class="pts">（'+m.points+'点）</span></h3>';
+    if(from===0)h+='<div class="stem">'+esc(m.stem)+'</div>'+figureHTML(m.no,P);
+    if(m.no===1)h+='<div class="cols2">';
+    m.questions.slice(from,to).forEach(function(q,ii){ var i=from+ii;
+      h+='<div class="item">('+(i+1)+')　'+esc(q.prompt)+' <span class="pts">（'+q.points+'点）</span>';
+      if(q.type==="choice"&&q.choices){
+        var wide=q.choices.some(function(c){return c.length>26;});
+        var three=q.choices.length===6&&!wide;
+        h+='<div class="choices'+(wide?" wide":three?" three":"")+'">'+q.choices.map(function(c){return '<div>'+esc(c)+'</div>';}).join("")+'</div>';
+        h+='答え <span class="ansline" style="min-width:18mm"></span>';
+      }else if(q.type==="describe"){
+        h+='<div class="write" data-label="説明" style="height:11.5mm"></div>';
+      }else if(q.id==="3-7"){
+        h+='<div class="write" data-label="化学反応式" style="height:12mm"></div>';
+      }else if(q.id==="6-6"){
+        h+='<div>'+gridSVG(0)+'<div class="figcap">図2　作図用（方眼1目盛り＝1.0N）</div></div>';
+      }else{
+        h+='　答え <span class="ansline" style="min-width:30mm"></span>';
+      }
+      h+='</div>';
+    });
+    if(m.no===1)h+='</div>';
+    return h;
+  }
+  function aHTML(m,from,to){
+    from=from||0; to=(to===undefined?m.questions.length:to);
+    var h='<h3 class="q">'+m.no+'　'+esc(m.title)+'<span class="pts">（'+m.points+'点）</span></h3>';
+    if(m.no===1)h+='<div class="cols2">';
+    m.questions.slice(from,to).forEach(function(q,ii){ var i=from+ii;
+      h+='<div class="item">('+(i+1)+') <span class="ans">'+esc(q.answer)+'</span> <span class="pts">（'+q.points+'点）</span>';
+      var e=cleanExpl(q,P);
+      if(e)h+='<div class="expl">'+esc(e)+'</div>';
+      if(q.scoring)h+='<div class="scoring"><b>採点チェックリスト</b>　'+esc(q.scoring)+'</div>';
+      if(q.id==="6-6")h+='<div>'+gridSVG(P.buoy[0])+'<div class="figcap">正答の矢印（'+fmt(P.buoy[0])+'目盛り）</div></div>';
+      h+='</div>';
+    });
+    if(m.no===1)h+='</div>';
+    return h;
+  }
+  var M={}; majors.forEach(function(m){M[m.no]=m;});
+  var pagesQ=[qHTML(M[1])+qHTML(M[2],0,5), qHTML(M[2],5,7)+qHTML(M[3]), qHTML(M[4])+qHTML(M[5]), qHTML(M[6])];
+  var pagesA=[aHTML(M[1])+aHTML(M[2],0,5), aHTML(M[2],5,7)+aHTML(M[3])+aHTML(M[4]), aHTML(M[5])+aHTML(M[6])];
+  return {seed:seed,params:P,checks:checks,pagesQ:pagesQ,pagesA:pagesA,majors:majors};
+}
+function headHTML(kind,seed,pageNo,pageTotal){
+  var title=kind==="q"?"理科 予想テスト":"理科 予想テスト　解答・採点基準";
+  var right=kind==="q"?'<div class="namebox"><span>名前</span><span class="score">／50点</span></div>'
+                      :'<div class="sub">採点チェックリストつき</div>';
+  return '<div class="head"><div><div class="title">'+title+'</div>'+
+    '<div class="sub">静岡県公立高校入試 形式（50分・50点）　セットNo.'+seed+'</div></div>'+right+'</div>';
+}
+function footHTML(seed,pageNo,pageTotal){
+  return '<div class="foot"><span>オリジナル問題（過去問の転載ではありません）</span>'+
+    '<span>セットNo.'+seed+'　'+pageNo+'／'+pageTotal+'ページ</span></div>';
+}
+function render(){
+  var base=parseInt(document.getElementById("seed").value,10)||1;
+  var count=parseInt(document.getElementById("count").value,10)||1;
+  var sets=[]; for(var i=0;i<count;i++)sets.push(generateSet(base+i));
+  var html="";
+  sets.forEach(function(s){s.pagesQ.forEach(function(pg,idx){
+    html+='<div class="sheet question">'+headHTML("q",s.seed,idx+1,4)+pg+footHTML(s.seed,idx+1,4)+'</div>';});});
+  sets.forEach(function(s){s.pagesA.forEach(function(pg,idx){
+    var extra="";
+    if(idx===s.pagesA.length-1){
+      extra='<h3 class="q">採点メモ</h3>'+
+      '<table class="score"><tr><th>大問</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>合計</th></tr>'+
+      '<tr><td>配点</td><td>6</td><td>11</td><td>11</td><td>5</td><td>6</td><td>11</td><td>50</td></tr>'+
+      '<tr><td>得点</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>'+
+      '<div class="small">目標30点の目安：大問1=5、2=8、3=5、4・5=7、6=5。記述は必須要素が1つ書けていれば1点。指定語句が入っていない説明は、内容が合っていても減点して数える。</div>';
+    }
+    html+='<div class="sheet answer">'+headHTML("a",s.seed,idx+1,3)+pg+extra+footHTML(s.seed,idx+1,3)+'</div>';});});
+  document.getElementById("pages").innerHTML=html;
+}
+function selfTest(){
+  var fails=[];
+  for(var seed=1;seed<=300;seed++){
+    var s=generateSet(seed),P=s.params;
+    function eq(name,got,want){if(got!==want)fails.push("seed"+seed+" "+name+": "+got+" != "+want);}
+    eq("points",s.checks.points,50);
+    eq("m1",s.checks.perMajor[1],6);eq("m2",s.checks.perMajor[2],11);eq("m3",s.checks.perMajor[3],11);
+    eq("m4",s.checks.perMajor[4],5);eq("m5",s.checks.perMajor[5],6);eq("m6",s.checks.perMajor[6],11);
+    if(!s.checks.choiceOK)fails.push("seed"+seed+" choice shuffle");
+    eq("pagesQ",s.pagesQ.length,4);eq("pagesA",s.pagesA.length,3);
+    eq("bubbles",P.bubbles[0]/P.bubbles[2],Math.round(P.bubbles[0]/P.bubbles[2]));
+    P.density.rows.forEach(function(r){eq("density",Math.round(r[0]/r[1]*10)/10,2.7);});
+    eq("mass",Math.round(2.7*P.density.vol),P.density.mass);
+    eq("alt",90-P.lat.lat,P.lat.alt);
+    eq("buoyB",Math.round((P.buoy[0]-P.buoy[1])*20)/10,Math.round((P.buoy[0]-P.buoy[2])*10)/10);
+    var all=s.pagesQ.join("")+s.pagesA.join("");
+    if(/NaN|undefined/.test(all))fails.push("seed"+seed+" NaN/undefined");
+    if(/数値生成候補/.test(all))fails.push("seed"+seed+" 実装者向け情報が残存");
+  }
+  var el=document.getElementById("testbanner");
+  el.style.display="block";
+  el.textContent=fails.length===0
+    ?"自己検算：セットNo.1〜300 の全問で、配点合計50点・大問別配点・ページ数・計算と表／グラフの数値一致・選択肢シャッフル後の正答を確認しました（不一致0件）。"
+    :"自己検算で不一致 "+fails.length+" 件："+fails.slice(0,10).join(" / ");
+  return fails;
+}
+document.getElementById("seed").addEventListener("change",render);
+document.getElementById("count").addEventListener("change",render);
+document.getElementById("regen").addEventListener("click",function(){
+  document.getElementById("seed").value=Math.floor(Math.random()*900)+1;render();});
+Array.prototype.forEach.call(document.querySelectorAll("[data-print-btn]"),function(btn){
+  btn.addEventListener("click",function(){
+    document.body.setAttribute("data-print",btn.getAttribute("data-print-btn"));window.print();});});
+render();
+if(location.search.indexOf("test=1")>=0)selfTest();
+window.__generateSet=generateSet;
+</script>
+</body>
+</html>

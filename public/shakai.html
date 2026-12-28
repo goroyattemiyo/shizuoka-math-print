@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>静岡県公立高校入試 社会 予想テスト（印刷用）</title>
+<style>
+  :root{ --ink:#1a1a1a; --accent:#8a6d1a; --accent2:#f7f0da; --line:#bbb; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif; color:var(--ink); background:#e9edf1; }
+  .toolbar{ position:sticky; top:0; z-index:10; background:#fff; border-bottom:2px solid var(--accent);
+    padding:10px 16px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
+  .toolbar h1{ font-size:17px; margin:0 8px 0 0; }
+  .toolbar label{ font-size:13px; }
+  .toolbar input[type=number]{ width:90px; padding:5px 6px; font-size:14px; }
+  .toolbar select{ padding:5px; font-size:14px; }
+  .toolbar button{ padding:7px 14px; font-size:14px; border:1px solid var(--accent); border-radius:6px;
+    background:#fff; color:var(--accent); cursor:pointer; }
+  .toolbar button.primary{ background:var(--accent); color:#fff; font-weight:bold; }
+  .toolbar button:hover{ opacity:.85; }
+  .toolbar a.back{ font-size:13px; color:var(--accent); text-decoration:none; border:1px solid var(--accent);
+    border-radius:6px; padding:6px 10px; background:#fff; }
+  .note{ max-width:210mm; margin:10px auto 0; background:#fff; border-radius:8px; padding:12px 18px; font-size:13.5px; line-height:1.7; }
+  .note h2{ font-size:15px; margin:4px 0 6px; color:var(--accent); }
+  .note table{ border-collapse:collapse; margin:6px 0; }
+  .note th,.note td{ border:1px solid var(--line); padding:3px 9px; font-size:13px; text-align:left; }
+  .note th{ background:var(--accent2); }
+  #testbanner{ display:none; max-width:210mm; margin:10px auto 0; padding:10px 16px; border-radius:8px;
+    background:#e6f6e6; border:1px solid #4a4; font-size:14px; }
+  .sheet{ width:210mm; min-height:297mm; margin:14px auto; background:#fff; padding:11mm 12mm 9mm;
+    box-shadow:0 2px 10px rgba(0,0,0,.18); font-size:10.4pt; line-height:1.46; }
+  .sheet.answer{ font-size:10pt; line-height:1.5; }
+  .head{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2.5px solid var(--ink); padding-bottom:4px; margin-bottom:6px; }
+  .head .title{ font-size:15.5pt; font-weight:bold; }
+  .head .sub{ font-size:9.5pt; }
+  .namebox{ display:flex; gap:8px; font-size:10pt; }
+  .namebox span{ border:1px solid var(--ink); padding:3px 10px; min-width:32mm; }
+  .namebox span.score{ min-width:19mm; text-align:right; }
+  h3.q{ font-size:12pt; margin:8px 0 4px; }
+  h3.q:first-of-type{ margin-top:2px; }
+  h3.q .pts{ font-size:9.5pt; font-weight:normal; color:#444; }
+  .stem{ margin:3px 0 6px; }
+  .item{ margin:4.5px 0; }
+  .item .no{ font-weight:bold; }
+  .item .pts{ font-size:8.8pt; color:#555; }
+  .choices{ margin:2px 0 2px 1.2em; display:flex; flex-wrap:wrap; gap:1px 22px; }
+  .ansline{ display:inline-block; border-bottom:1px solid #888; min-width:42mm; height:1.25em; vertical-align:bottom; margin-left:8px; }
+  .write{ border:1px solid #999; border-radius:3px; margin:4px 0 2px 1.2em; position:relative;
+    background:repeating-linear-gradient(to bottom, transparent 0, transparent 7.4mm, #e2e2e2 7.4mm, #e2e2e2 7.55mm); }
+  .write::before{ content:attr(data-label); position:absolute; top:1px; left:6px; font-size:8pt; color:#aaa; background:#fff; padding:0 2px; }
+  .mat{ border:1px solid #999; border-radius:4px; padding:5px 8px; margin:4px 0; font-size:9.2pt; line-height:1.4; }
+  .mat .cap{ font-weight:bold; margin-bottom:3px; }
+  .mat .fake{ font-size:8.6pt; color:#555; }
+  .matgrid{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  table.data{ border-collapse:collapse; margin:2px 0; font-size:9.2pt; }
+  table.data th,table.data td{ border:1px solid #999; padding:1.5px 6px; text-align:center; }
+  table.data th{ background:#f2f2f2; }
+  table.data td.l{ text-align:left; }
+  .figrow{ display:flex; gap:14px; align-items:flex-start; }
+  .small{ font-size:9pt; color:#444; }
+  .foot{ margin-top:5px; border-top:1px solid var(--line); padding-top:4px; font-size:8.8pt; color:#555;
+    display:flex; justify-content:space-between; }
+  .ans{ color:#b00020; font-weight:bold; }
+  .aitem{ margin:5px 0; }
+  .partial{ font-size:9.2pt; color:#333; margin-left:1.2em; }
+  .partial b{ color:var(--accent); }
+  table.score{ border-collapse:collapse; margin:6px 0; }
+  table.score th,table.score td{ border:1px solid var(--line); padding:3px 10px; font-size:10pt; text-align:center; }
+  table.score th{ background:var(--accent2); }
+  svg text{ font-family:inherit; }
+  @page{ size:A4 portrait; margin:10mm; }
+  @media print{
+    body{ background:#fff; }
+    .toolbar,.note,#testbanner{ display:none !important; }
+    .sheet{ width:auto; min-height:auto; margin:0; padding:0; box-shadow:none; page-break-after:always; }
+    .sheet:last-child{ page-break-after:auto; }
+    body[data-print="q"] .sheet.answer{ display:none; }
+    body[data-print="a"] .sheet.question{ display:none; }
+  }
+</style>
+</head>
+<body data-print="both">
+
+<div class="toolbar">
+  <a class="back" href="index.html">← 教科選択</a>
+  <h1>静岡県公立高校入試 社会 予想テスト</h1>
+  <label>セット番号 <input type="number" id="seed" value="1" min="1"></label>
+  <label>人数分
+    <select id="count">
+      <option value="1">1人分</option>
+      <option value="2">2人分（別数値）</option>
+      <option value="3" selected>3人分（別数値）</option>
+      <option value="5">5人分（別数値）</option>
+    </select>
+  </label>
+  <button id="regen">数値を変える</button>
+  <button class="primary" data-print-btn="q">問題用紙を印刷</button>
+  <button data-print-btn="a">解答・採点を印刷</button>
+  <button data-print-btn="both">両方印刷</button>
+</div>
+
+<div id="testbanner"></div>
+
+<div class="note">
+  <h2>使い方</h2>
+  静岡県公立高校入試・社会（50分・50点・大問4題）の並びと配点に合わせた<b>オリジナル予想テスト</b>です（過去問の転載ではありません）。
+  セット番号を変えると、選択肢の並びと計算問題の数値（縮尺・割合・時差・輸出額・投票率）が変わります。「3人分」を選ぶと、子どもごとに違う数値の問題用紙を続けて印刷できます（解答は最後にまとめて出ます）。
+  資料の数値は学習用の架空データです。印刷はA4・余白「少なめ」推奨。部数は印刷画面で指定してください。
+  <h2>出題傾向（直近5年）と配点</h2>
+  <table>
+    <tr><th>大問</th><th>中身</th><th>配点</th><th>毎年出るもの</th></tr>
+    <tr><td>1</td><td>日本の歴史</td><td>18</td><td>略年表＋年代の並べ替え・制度の目的を説明する記述</td></tr>
+    <tr><td>2</td><td>日本の地理</td><td>12</td><td>雨温図・地形図の読み取り・統計表（正答率が最も高い大問）</td></tr>
+    <tr><td>3</td><td>世界</td><td>9</td><td>緯度経度・時差・統計の読み取りと説明</td></tr>
+    <tr><td>4</td><td>公民</td><td>11</td><td>憲法・三権・経済のしくみ、最後に資料から70字記述（4点）</td></tr>
+  </table>
+  社会は暗記だけでなく、資料読み取り（小問の約6割）と短い説明記述（配点の約4割）の教科です。平均点は25〜31点台。
+  目標35点の内訳例：大問1=13、大問2=9、大問3=6、大問4=7。記述には部分点があるので、解答・採点基準の要素チェックリストで「何を書けば点になるか」を確認しながら練習できます。
+  時間配分の目安：大問1に15分、大問2に10分、大問3に9分、大問4に11分、見直し5分。
+</div>
+
+<div id="pages"></div>
+
+<script>
+"use strict";
+/* ================= データ（cycle 1。cycle 2・3はここに追加） ================= */
+var CYCLES = [{"cycle": 1, "majors": [{"figure_spec": "【資料A：略年表】3列の表（年代・時代・主なできごと）。593年｜飛鳥｜聖徳太子が摂政となる。645年｜飛鳥｜大化の改新が始まる。710年｜奈良｜平城京に都を移す。743年｜奈良｜新しく開墾した土地の永久私有を認める法令が出される。794年｜平安｜平安京に都を移す。894年｜平安｜遣唐使の派遣が停止される。1016年｜平安｜藤原道長が摂政となる。1185年｜鎌倉幕府成立期｜源頼朝が守護・地頭を置くことを認められる。1221年｜鎌倉｜承久の乱。1274年・1281年｜鎌倉｜元の軍勢が日本に攻めてくる。1333年｜鎌倉｜鎌倉幕府が滅びる。1392年｜室町｜南北朝が統一される。1467年｜室町｜応仁の乱が始まる。【資料B：学習メモ】自作の要約資料。メモ①：奈良時代には、開墾した土地を永久に所有できるようにする政策が行われた。メモ②：鎌倉幕府では、将軍が御家人の領地を保護したり、新しい領地を与えたりした。御家人は将軍のために軍事的な奉仕を行った。メモ③：元との戦いは外国からの攻撃を防ぐ戦いであり、幕府は国内の戦いのように新たな領地を得ることが難しかった。", "no": 1, "points": 18, "questions": [{"answer": "十七条の憲法", "choices": [], "explanation": "聖徳太子は604年に十七条の憲法を定め、役人の心構えを示した。", "id": "1-1", "points": 1, "prompt": "資料Aの593年のできごとに関連して、聖徳太子が役人の心構えを示すために定めたものを何というか。", "scoring": "", "type": "term"}, {"answer": "ア", "choices": ["ア：天皇を中心とする国家のしくみを整える。", "イ：武士を中心とする幕府を開く。", "ウ：外国との貿易を全面的に禁止する。", "エ：全国の大名に参勤交代を命じる。"], "explanation": "大化の改新は、天皇を中心とする中央集権的な国家づくりを進める改革であった。", "id": "1-2", "points": 1, "prompt": "資料Aの645年に始まった政治改革の方向性として、最も適切なものを選びなさい。", "scoring": "", "type": "choice"}, {"answer": "東大寺", "choices": [], "explanation": "聖武天皇は仏教の力によって国を安定させようとし、東大寺の大仏を造らせた。", "id": "1-3", "points": 1, "prompt": "奈良時代に、聖武天皇の命令によって奈良に大仏が造られた寺院の名称を書きなさい。", "scoring": "", "type": "term"}, {"answer": "墾田永年私財法", "choices": [], "explanation": "743年に、新しく開墾した土地の永久私有を認める墾田永年私財法が出された。", "id": "1-4", "points": 1, "prompt": "資料Aの743年のできごとにあたる法令の名称を書きなさい。", "scoring": "", "type": "term"}, {"answer": "開墾した土地を自分のものにできるようにして、人々に開墾を促し、農地を増やすため。", "choices": [], "explanation": "開墾者に土地所有の利益を認めることで、新たな農地の開発を促すねらいがあった。", "id": "1-5", "points": 2, "prompt": "資料Bのメモ①のような政策が行われた目的を、土地を開墾する人々の立場と、農地の増加に着目して説明しなさい。", "scoring": "①土地を私有できることが開墾の動機になるという説明：1点。②開墾を促して農地を増やすという目的：1点。許容表現：自分の土地にできる、田畑を広げる、耕地を増やす。NG例：土地をすべて国のものにする、農地を減らす。", "type": "describe"}, {"answer": "菅原道真", "choices": [], "explanation": "菅原道真は唐の衰えや渡航の危険などを背景として、遣唐使の派遣停止を提案した。", "id": "1-6", "points": 1, "prompt": "資料Aの894年に、遣唐使の派遣停止を提案した人物の名前を書きなさい。", "scoring": "", "type": "term"}, {"answer": "イ", "choices": ["ア：古事記", "イ：源氏物語", "ウ：解体新書", "エ：奥の細道"], "explanation": "源氏物語は紫式部によって書かれた、平安時代の国風文化を代表する作品である。", "id": "1-7", "points": 1, "prompt": "平安時代の国風文化に関係する作品を選びなさい。", "scoring": "", "type": "choice"}, {"answer": "摂関政治", "choices": [], "explanation": "藤原氏は天皇との婚姻関係を利用し、摂政や関白として政治の実権を握った。", "id": "1-8", "points": 1, "prompt": "資料Aの1016年のできごとに関連して、藤原氏が摂政や関白の地位を利用して行った政治を何というか。", "scoring": "", "type": "term"}, {"answer": "ウ", "choices": ["ア：a→c→b→d", "イ：c→b→a→d", "ウ：c→a→b→d", "エ：b→c→d→a"], "explanation": "cは1192年、aは1221年、bは1232年、dは1274年である。したがってc→a→b→dとなる。", "id": "1-9", "points": 2, "prompt": "次のできごとを古い順に並べたものを選びなさい。a：後鳥羽上皇が幕府を倒そうとして兵を挙げる。b：北条泰時が御成敗式目を定める。c：源頼朝が征夷大将軍に任命される。d：元の軍勢が初めて九州北部に攻めてくる。", "scoring": "", "type": "choice"}, {"answer": "将軍は御家人の領地を保護するなどの御恩を与え、御家人は軍事的な奉公を行って将軍に仕えた。", "choices": [], "explanation": "将軍と御家人は、領地の保障などの御恩と軍事的な奉仕である奉公によって結び付いていた。", "id": "1-10", "points": 2, "prompt": "資料Bのメモ②を参考に、鎌倉幕府の将軍と御家人の関係を、「御恩」「奉公」の二つの語句を使って説明しなさい。", "scoring": "①御恩について、将軍が御家人の領地を保障する、または新しい領地を与えることを説明：1点。②奉公について、御家人が将軍のために戦う、または警備などを行うことを説明：1点。各要素に指定語句が正しく対応していること。NG例：御家人が将軍に御恩を与える、御恩と奉公の関係を逆にする。", "type": "describe"}, {"answer": "元寇", "choices": [], "explanation": "1274年の文永の役と1281年の弘安の役を合わせて元寇という。", "id": "1-11", "points": 1, "prompt": "資料Aの1274年と1281年の二度にわたる元の襲来を、まとめて何というか。", "scoring": "", "type": "term"}, {"answer": "御家人は戦いに参加して負担を負ったが、幕府は新たな領地を得られず、十分な恩賞を与えられなかったため。", "choices": [], "explanation": "防衛戦争では新たな領地を獲得しにくく、戦いの負担に見合う恩賞を御家人に与えることが難しかった。", "id": "1-12", "points": 2, "prompt": "資料Bのメモ③を参考に、元との戦いの後、御家人の幕府に対する不満が高まった理由を、戦いへの参加と恩賞に着目して説明しなさい。", "scoring": "①御家人が戦いに参加して負担を負ったこと：1点。②新たな領地を得にくく、十分な恩賞が与えられなかったこと：1点。許容表現：戦費を負担した、戦いの報酬が不足した。NG例：元から大量の土地を獲得した、十分な恩賞が与えられた。", "type": "describe"}, {"answer": "足利義満", "choices": [], "explanation": "足利義満は1392年に南北朝を統一した。また、明との勘合貿易を始めた。", "id": "1-13", "points": 1, "prompt": "資料Aの1392年に南北朝の統一を実現した、室町幕府の第3代将軍の名前を書きなさい。", "scoring": "", "type": "term"}, {"answer": "イ", "choices": ["ア：全国で律令制度が完成した。", "イ：戦国大名が各地で領国の支配を進めた。", "ウ：幕府が全国のキリスト教徒を取り締まった。", "エ：藩が廃止されて県が置かれた。"], "explanation": "応仁の乱以後、幕府の支配力が弱まり、各地で戦国大名が領国を支配する戦国時代へと移っていった。", "id": "1-14", "points": 1, "prompt": "資料Aの1467年に始まった応仁の乱の後、各地で見られるようになった社会の変化として、最も適切なものを選びなさい。", "scoring": "", "type": "choice"}], "stem": "日本の政治や社会の変化について、ある中学生が資料Aの略年表と資料Bの学習メモを作成した。これらの資料を参考に、次の問いに答えなさい。", "title": "日本の歴史 ― 古代から中世へ"}, {"figure_spec": "【資料A：雨温図】P・Qの2図を横並びに配置する。数値は気候の特徴を表現した架空の学習用データであり、実在都市の観測値ではないと明記。横軸は1〜12月。気温は折れ線、降水量は棒グラフ。両図とも気温目盛0〜30℃、降水量目盛0〜400mm。Pの月平均気温（℃）：5,6,9,14,19,23,27,28,24,18,12,7。Pの月降水量（mm）：35,45,75,90,110,150,140,85,120,80,50,35。Qの月平均気温（℃）：8,9,12,16,20,24,28,28,25,20,15,10。Qの月降水量（mm）：65,80,125,160,210,360,310,220,280,130,85,65。【資料B：架空の地形図】北を上にした横100mm×縦80mmの模式図。座標原点は左上、右向きにx、下向きにy、単位mm。縮尺1:25000。A地点（学校）=(20,40)、B地点（郵便局）=(60,40)。AとBを直線で結ぶ道路を描く。山地は中心(78,20)とし、標高100m、120m、140m、160mの同心円状の閉曲線を外側から半径18,13,8,3mmで描く。各等高線に標高を明記。等高線間隔20m。山頂を(78,20)、標高172mとする。河川はx=8付近を南北方向に描く。学校・郵便局は名称と点で表示し、凡例を付ける。北向き矢印を表示。A・B間の図上距離40mmを図中に明記し、印刷倍率に依存しない設問とする。【資料C：工業生産額の表】瀬戸内海沿岸を想定した架空の工業地域Rのデータ。単位は億円。鉄鋼2400、化学1800、輸送用機械1200、食料品600、その他1000、合計7000。実在地域の統計ではないことを明記。", "no": 2, "points": 12, "questions": [{"answer": "シラス台地", "choices": [], "explanation": "南九州には火山噴出物が堆積したシラス台地が広がっている。", "id": "2-1", "points": 1, "prompt": "九州地方の南部に広がる、火山噴出物が堆積してできた台地を何というか。", "scoring": "", "type": "term"}, {"answer": "ア", "choices": ["ア：P", "イ：Q"], "explanation": "Pの年間降水量は1015mm、Qは2090mmであり、Pの方が瀬戸内の比較的少雨な気候の特徴に近い。", "id": "2-2", "points": 1, "prompt": "資料AのP・Qのうち、年間を通して比較的降水量が少ない瀬戸内の気候の特徴に近いものを選びなさい。", "scoring": "", "type": "choice"}, {"answer": "中国山地と四国山地が季節風をさえぎり、瀬戸内海沿岸には湿った風が届きにくいため。", "choices": [], "explanation": "瀬戸内海沿岸は中国山地と四国山地の間に位置し、季節風の影響を受けにくい。", "id": "2-3", "points": 2, "prompt": "資料AのPに示されるように、瀬戸内海沿岸では降水量が比較的少ない。その理由を、中国山地と四国山地の位置に着目して説明しなさい。", "scoring": "①中国山地と四国山地の間に位置すること、または両山地が風をさえぎること：1点。②季節風や湿った風の影響を受けにくいこと：1点。許容表現：山地に囲まれて雨雲が届きにくい。NG例：海から遠い内陸だから、季節風が強く直接吹き込むから。", "type": "describe"}, {"answer": "東", "choices": [], "explanation": "北が上の地形図で、B地点はA地点の真右にあるため東となる。", "id": "2-4", "points": 1, "prompt": "資料Bにおいて、A地点から見たB地点の方位を八方位で答えなさい。", "scoring": "", "type": "term"}, {"answer": "1000m", "choices": [], "explanation": "縮尺は1:25000なので、40×25000=1000000mm。これをmに換算すると1000mとなる。", "id": "2-5", "points": 2, "prompt": "資料Bにおいて、A地点とB地点の直線距離は実際には何mか。図上距離を40mmとして求めなさい。", "scoring": "", "type": "calc"}, {"answer": "イ", "choices": ["ア：1本", "イ：2本", "ウ：3本", "エ：4本"], "explanation": "等高線の間隔は20mであり、100mと160mの間には120mと140mの2本がある。", "id": "2-6", "points": 1, "prompt": "資料Bの山地で、標高100mの等高線と標高160mの等高線の間にある等高線は何本か。ただし、100mと160mの等高線は数えない。", "scoring": "", "type": "choice"}, {"answer": "60％", "choices": [], "explanation": "鉄鋼2400億円と化学1800億円の合計は4200億円。4200÷7000×100=60％となる。", "id": "2-7", "points": 1, "prompt": "資料Cにおいて、鉄鋼と化学の生産額の合計は、全体の何％か。", "scoring": "", "type": "calc"}, {"answer": "瀬戸内工業地域", "choices": [], "explanation": "瀬戸内海沿岸には、海上輸送を利用した鉄鋼業や化学工業などが発達している。", "id": "2-8", "points": 1, "prompt": "広島県や岡山県などの瀬戸内海沿岸に広がり、鉄鋼業や化学工業などが発達している工業地域を何というか。", "scoring": "", "type": "term"}, {"answer": "海外などから大量の原料を船で運び、工場の近くで荷揚げできるため、輸送にかかる費用を抑えやすい。", "choices": [], "explanation": "臨海部では大型船によって原料を大量に輸送し、工場へ効率よく搬入できる。", "id": "2-9", "points": 2, "prompt": "資料Cの鉄鋼業や化学工業のように、大量の原料を必要とする工業が海沿いに立地する利点を、原料と輸送の二つに着目して説明しなさい。", "scoring": "①大量の原料を船で運べること：1点。②工場近くで荷揚げできる、または輸送費を抑えられること：1点。許容表現：原料の搬入が容易、海上輸送に便利。NG例：海沿いなら原料が必ず採掘できる、輸送する必要がなくなる。", "type": "describe"}], "stem": "九州地方と中国・四国地方について調べた。資料Aは二つの気候の特徴を表す学習用データ、資料Bは架空の地域の地形図、資料Cは架空の工業地域の統計表である。資料を参考に、次の問いに答えなさい。", "title": "日本の地理 ― 九州・中国・四国地方"}, {"figure_spec": "【資料A：緯度・経度の模式図】横軸を経度、縦軸を緯度とする方眼図。経度は東経60度〜150度を15度間隔、緯度は北緯0度〜45度を15度間隔で表示する。地点X=(東経90度,北緯30度)、地点Y=(東経135度,北緯30度)、地点Z=(東経120度,北緯15度)。各地点を黒丸と記号で表示する。北を上、東を右とする。実際の国境や海岸線は描かない。XとYは架空の地点であり、時刻の計算には各地点の経度に対応する地方時を用いる。標準時・夏時間は考慮しない。【資料B：輸出額の表】東南アジアを想定した架空の国Kの学習用データ。単位は億ドル。2005年｜農産物40｜衣類30｜電気機械20｜その他10｜合計100。2025年｜農産物60｜衣類90｜電気機械210｜その他40｜合計400。架空の国および統計であることを明記。", "no": 3, "points": 9, "questions": [{"answer": "緯線", "choices": [], "explanation": "同じ緯度の地点を結ぶ線を緯線という。XとYはともに北緯30度に位置する。", "id": "3-1", "points": 1, "prompt": "資料Aで、地点Xと地点Yを通り、赤道に平行に引かれる線を何というか。", "scoring": "", "type": "term"}, {"answer": "ア", "choices": ["ア：北緯15度、東経120度", "イ：北緯30度、東経120度", "ウ：南緯15度、東経120度", "エ：北緯15度、西経120度"], "explanation": "Zは赤道より北に15度、本初子午線より東に120度の位置にある。", "id": "3-2", "points": 1, "prompt": "資料Aの地点Zの位置を正しく表しているものを選びなさい。", "scoring": "", "type": "choice"}, {"answer": "正午（午後0時、12時）", "choices": [], "explanation": "135−90=45度。45÷15=3時間。XはYより西にあるため3時間遅く、午後3時から3時間を引くと正午となる。", "id": "3-3", "points": 2, "prompt": "資料Aにおいて、地点Yの地方時が午後3時のとき、同じ瞬間の地点Xの地方時は何時か。経度15度につき1時間の時差があるものとする。", "scoring": "", "type": "calc"}, {"answer": "季節風（モンスーン）", "choices": [], "explanation": "季節風は大陸と海洋の温まり方の違いなどによって、季節ごとに風向が変化する風である。", "id": "3-4", "points": 1, "prompt": "アジアの東部や南部で、季節によって吹く向きが変化し、降水量にも大きな影響を与える風を何というか。", "scoring": "", "type": "term"}, {"answer": "ア", "choices": ["ア：稲作", "イ：寒冷地でのトナカイの飼育", "ウ：地中海性気候を利用したオリーブ栽培", "エ：乾燥地域でのラクダの遊牧"], "explanation": "東南アジアでは高温で水を得やすい自然条件を利用し、稲作が盛んに行われている。", "id": "3-5", "points": 1, "prompt": "東南アジアの高温で降水量が多い平野や河川の下流域で、広く行われている農業を選びなさい。", "scoring": "", "type": "choice"}, {"answer": "4倍", "choices": [], "explanation": "2025年の輸出額合計400億ドルを2005年の100億ドルで割ると4倍となる。", "id": "3-6", "points": 1, "prompt": "資料Bにおいて、国Kの輸出額の合計は、2005年から2025年までに何倍になったか。", "scoring": "", "type": "calc"}, {"answer": "農産物の割合は40％から15％に低下し、電気機械の割合は20％から52.5％に上昇した。", "choices": [], "explanation": "農産物は40÷100=40％から60÷400=15％へ低下した。電気機械は20÷100=20％から210÷400=52.5％へ上昇した。農産物の輸出額自体は増加しているが、全体に占める割合は低下している。", "id": "3-7", "points": 2, "prompt": "資料Bから読み取れる国Kの輸出品の構成の変化を、農産物と電気機械がそれぞれ輸出額全体に占める割合に着目して説明しなさい。", "scoring": "①農産物が輸出額全体に占める割合が低下したこと：1点。②電気機械が輸出額全体に占める割合が上昇したこと：1点。数値の記載は必須ではないが、記載した数値は正しいこと。許容表現：農産物の構成比が小さくなり、電気機械の構成比が大きくなった。NG例：農産物の輸出額が減少した、電気機械の割合が低下した。", "type": "describe"}], "stem": "アジアの国々の位置、農業、産業について調べた。資料Aは位置と時差の学習用資料、資料Bは東南アジアを想定した架空の国の輸出額の表である。次の問いに答えなさい。", "title": "世界の地理 ― アジアの自然と産業"}, {"figure_spec": "【資料A：年代別投票率】架空の選挙のデータ。縦棒グラフ。横軸は18〜29歳、30〜49歳、50〜69歳、70歳以上。縦軸は投票率（％）、0〜100％、20％刻み。値は順に38,52,68,72。各棒の上に数値を表示する。【資料B：投票しなかった理由】架空の地域の18〜29歳の非投票者200人を対象とした単一回答の調査。横棒グラフまたは表。候補者や政策を十分に知らなかった40％（80人）、仕事や学校などで時間がなかった30％（60人）、投票しても変わらないと思った20％（40人）、その他10％（20人）。【資料C：政治参加を促す取り組み案】自作の表。取り組み①：候補者の政策を比較できる情報を、インターネットや広報紙で提供する。取り組み②：期日前投票の場所や利用方法を広く知らせる。取り組み③：学校などで選挙や政治のしくみを学ぶ機会を設ける。資料A・Bは実在する選挙・調査の統計ではなく、資料Cは学習用の提案であると明記する。", "no": 4, "points": 11, "questions": [{"answer": "国民主権", "choices": [], "explanation": "日本国憲法の三つの基本原理は、国民主権、基本的人権の尊重、平和主義である。", "id": "4-1", "points": 1, "prompt": "日本国憲法の基本原理の一つで、国の政治の最終的な決定権が国民にあるという考え方を何というか。", "scoring": "", "type": "term"}, {"answer": "権力が一つの機関に集中することを防ぎ、権力の乱用を抑えて国民の権利や自由を守るため。", "choices": [], "explanation": "立法・行政・司法の権力を分け、互いに抑制し合うことで、権力の乱用を防ぐしくみである。", "id": "4-2", "points": 2, "prompt": "日本では、国会・内閣・裁判所がそれぞれ異なる権力を担当している。このような三権分立のしくみが設けられている理由を、権力の集中と国民の権利に着目して説明しなさい。", "scoring": "①権力の集中または乱用を防ぐこと：1点。②国民の権利や自由を守ること：1点。許容表現：権力を分散させる、人権を保障する。NG例：一つの機関に権力を集中させる、国民の権利を制限するため。", "type": "describe"}, {"answer": "ア", "choices": ["ア：国会は内閣総理大臣を指名する。", "イ：国会はすべての裁判の判決を下す。", "ウ：国会は都道府県知事を直接任命する。", "エ：国会は最高裁判所長官を任命する。"], "explanation": "内閣総理大臣は国会の議決によって指名される。最高裁判所長官は内閣の指名に基づいて天皇が任命する。", "id": "4-3", "points": 1, "prompt": "日本の国会について述べた文として、正しいものを選びなさい。", "scoring": "", "type": "choice"}, {"answer": "34ポイント", "choices": [], "explanation": "最も高い70歳以上の72％から、最も低い18〜29歳の38％を引くと34ポイントとなる。", "id": "4-4", "points": 1, "prompt": "資料Aにおいて、最も投票率が高い年代と最も投票率が低い年代の投票率の差は、何ポイントか。", "scoring": "", "type": "calc"}, {"answer": "仕事や学校などで投票日に時間が取れない人も、期日前投票を利用すれば投票日前に投票できるため。", "choices": [], "explanation": "期日前投票を利用することで、投票日に仕事などの予定がある人も、投票日前に投票できる。", "id": "4-5", "points": 2, "prompt": "資料Bと資料Cを参考に、取り組み②によって投票しやすくなると考えられる理由を、投票しなかった理由と期日前投票のしくみを関連付けて説明しなさい。", "scoring": "①仕事や学校などで時間がなかったという資料Bの理由：1点。②期日前投票によって投票日前に投票できること：1点。許容表現：投票日に都合が悪い人が事前に投票できる。NG例：インターネットで自宅から投票できる、投票日後に投票できる。", "type": "describe"}, {"answer": "若い世代の投票率は他の年代より低く、候補者や政策を知らないことが主な理由である。政策を比較できる情報を提供し、判断しやすくして投票を促す。", "choices": [], "explanation": "資料Aから18〜29歳の投票率が最も低いことが分かる。資料Bでは候補者や政策を十分に知らなかったという回答が最も多い。資料Cの取り組み①は、政策についての理解を深め、投票先を判断しやすくすることにつながる。資料Bの別の理由と、それに対応する資料Cの取り組みを関連付けてもよい。", "id": "4-6", "points": 4, "prompt": "資料A〜Cをすべて参考にして、若い世代の政治参加を促すために必要な取り組みについて、70字程度で説明しなさい。ただし、年代別投票率の特徴、投票しなかった理由、具体的な取り組みとそのねらいを含めること。", "scoring": "各1点、合計4点。①資料A：若い世代の投票率が他の年代より低いこと。②資料B：投票しなかった具体的な理由を一つ正しく示すこと。③資料C：具体的な取り組みを一つ示すこと。④理由と取り組みを論理的に関連付け、その取り組みが投票を促すねらいを説明すること。許容例：時間がない人に期日前投票の利用方法を知らせ、投票の機会を確保する。政治への関心が低い人に政治を学ぶ機会を設け、政治参加の意義への理解を促す。NG例：若い世代の投票率が最も高い、架空の調査にない数値を根拠とする、投票を法律で強制することだけを書く。字数は60〜80字を目安とし、範囲外でも内容が成立していれば字数のみを理由とした減点は行わない。同一要素の重複加点はしない。", "type": "write"}], "stem": "日本の民主政治のしくみについて学習した後、若い世代の政治参加について調べた。資料A〜Cは、架空の地域で行われた選挙と住民調査を想定した学習用資料である。次の問いに答えなさい。", "title": "公民 ― 日本国憲法と民主政治"}], "subject": "shakai"}];
+/* ================= ユーティリティ ================= */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+var KANA=["ア","イ","ウ","エ","オ","カ"];
+/* ================= 数値パラメータ（セット番号で切替） ================= */
+var SCALE_VARIANTS=[{scale:25000,mm:40},{scale:25000,mm:20},{scale:10000,mm:40},{scale:50000,mm:20}];
+var INDUSTRY_VARIANTS=[
+  {vals:[2400,1800,1200,600,1000]},
+  {vals:[1800,1200,900,600,500]},
+  {vals:[3200,1600,1600,800,800]},
+  {vals:[2100,1400,1400,700,1400]}];
+var TIMEDIFF_VARIANTS=[{xlon:90},{xlon:105},{xlon:75}];
+var EXPORT_VARIANTS=[
+  {y1:[40,30,20,10],y2:[60,90,210,40]},
+  {y1:[40,30,20,10],y2:[45,75,150,30]},
+  {y1:[40,30,20,10],y2:[50,100,300,50]}];
+var VOTE_VARIANTS=[[38,52,68,72],[35,50,65,70],[42,55,66,74]];
+function paramsFor(seed){
+  return {
+    scale: SCALE_VARIANTS[seed % SCALE_VARIANTS.length],
+    industry: INDUSTRY_VARIANTS[(seed+1) % INDUSTRY_VARIANTS.length],
+    timediff: TIMEDIFF_VARIANTS[seed % TIMEDIFF_VARIANTS.length],
+    exports: EXPORT_VARIANTS[(seed+2) % EXPORT_VARIANTS.length],
+    vote: VOTE_VARIANTS[seed % VOTE_VARIANTS.length]
+  };
+}
+function fmtPct(v){ return (Math.round(v*10)/10).toString().replace(/\.0$/,""); }
+function buildSet(seed){
+  var data = JSON.parse(JSON.stringify(CYCLES[(seed-1) % CYCLES.length]));
+  var p = paramsFor(seed);
+  data.params = p;
+  var byId = {};
+  data.majors.forEach(function(m){ m.questions.forEach(function(q){ byId[q.id]=q; }); });
+  /* 2-5 縮尺 */
+  var distM = p.scale.mm * p.scale.scale / 1000;
+  byId["2-5"].prompt = "資料Bにおいて、A地点とB地点の直線距離は実際には何mか。図上距離を"+p.scale.mm+"mmとして求めなさい。";
+  byId["2-5"].answer = distM+"m";
+  byId["2-5"].explanation = "縮尺は1:"+p.scale.scale+"なので、"+p.scale.mm+"×"+p.scale.scale+"="+(p.scale.mm*p.scale.scale)+"mm。これをmに換算すると"+distM+"mとなる。";
+  /* 2-7 工業割合 */
+  var iv=p.industry.vals, itot=iv.reduce(function(a,b){return a+b;},0);
+  var ipct=(iv[0]+iv[1])/itot*100;
+  byId["2-7"].answer = fmtPct(ipct)+"％";
+  byId["2-7"].explanation = "鉄鋼"+iv[0]+"億円と化学"+iv[1]+"億円の合計は"+(iv[0]+iv[1])+"億円。"+(iv[0]+iv[1])+"÷"+itot+"×100="+fmtPct(ipct)+"％となる。";
+  /* 3-3 時差 */
+  var dh=(135-p.timediff.xlon)/15, xhour=15-dh;
+  var xans = xhour===12 ? "正午（午後0時、12時）" : (xhour<12 ? "午前"+xhour+"時" : "午後"+(xhour-12)+"時");
+  byId["3-3"].answer = xans;
+  byId["3-3"].explanation = "135−"+p.timediff.xlon+"="+(135-p.timediff.xlon)+"度。"+(135-p.timediff.xlon)+"÷15="+dh+"時間。XはYより西にあるため"+dh+"時間遅く、午後3時から"+dh+"時間を引くと"+xans+"となる。";
+  /* 3-6・3-7 輸出 */
+  var e=p.exports, t1=e.y1.reduce(function(a,b){return a+b;},0), t2=e.y2.reduce(function(a,b){return a+b;},0);
+  byId["3-6"].answer = (t2/t1)+"倍";
+  byId["3-6"].explanation = "2025年の輸出額合計"+t2+"億ドルを2005年の"+t1+"億ドルで割ると"+(t2/t1)+"倍となる。";
+  var ag1=e.y1[0]/t1*100, ag2=e.y2[0]/t2*100, el1=e.y1[2]/t1*100, el2=e.y2[2]/t2*100;
+  byId["3-7"].answer = "農産物の割合は"+fmtPct(ag1)+"％から"+fmtPct(ag2)+"％に低下し、電気機械の割合は"+fmtPct(el1)+"％から"+fmtPct(el2)+"％に上昇した。";
+  byId["3-7"].explanation = "農産物は"+e.y1[0]+"÷"+t1+"="+fmtPct(ag1)+"％から"+e.y2[0]+"÷"+t2+"="+fmtPct(ag2)+"％へ低下した。電気機械は"+e.y1[2]+"÷"+t1+"="+fmtPct(el1)+"％から"+e.y2[2]+"÷"+t2+"="+fmtPct(el2)+"％へ上昇した。農産物の輸出額自体は増加しているが、全体に占める割合は低下している。";
+  /* 4-4 投票率差 */
+  var vmax=Math.max.apply(null,p.vote), vmin=Math.min.apply(null,p.vote);
+  byId["4-4"].answer = (vmax-vmin)+"ポイント";
+  byId["4-4"].explanation = "最も高い70歳以上の"+p.vote[3]+"％から、最も低い18〜29歳の"+p.vote[0]+"％を引くと"+(vmax-vmin)+"ポイントとなる。";
+  /* 選択肢シャッフル（正答記号を更新） */
+  var rng = mulberry32(seed*7919+13);
+  data.majors.forEach(function(m){ m.questions.forEach(function(q){
+    if(q.type!=="choice" || !q.choices.length) return;
+    var items = q.choices.map(function(c){
+      var i=c.indexOf("："); return {kana:c.slice(0,i), body:c.slice(i+1)};
+    });
+    for(var i=items.length-1;i>0;i--){ var j=Math.floor(rng()*(i+1)); var t=items[i]; items[i]=items[j]; items[j]=t; }
+    var origAnswer=q.answer;
+    q.choices = items.map(function(it,idx){
+      if(it.kana===origAnswer) q.answer=KANA[idx];
+      return KANA[idx]+"："+it.body;
+    });
+  });});
+  return data;
+}
+/* ================= 資料図表 ================= */
+var CHRONO=[
+ ["593年","飛鳥","聖徳太子が摂政となる"],["645年","飛鳥","大化の改新が始まる"],
+ ["710年","奈良","平城京に都を移す"],["743年","奈良","新しく開墾した土地の永久私有を認める法令が出される"],
+ ["794年","平安","平安京に都を移す"],["894年","平安","遣唐使の派遣が停止される"],
+ ["1016年","平安","藤原道長が摂政となる"],["1185年","鎌倉幕府成立期","源頼朝が守護・地頭を置くことを認められる"],
+ ["1221年","鎌倉","承久の乱"],["1274年・1281年","鎌倉","元の軍勢が日本に攻めてくる"],
+ ["1333年","鎌倉","鎌倉幕府が滅びる"],["1392年","室町","南北朝が統一される"],
+ ["1467年","室町","応仁の乱が始まる"]];
+function chronoHTML(){
+  function half(rows){
+    var s='<table class="data" style="width:100%;table-layout:fixed"><tr><th style="width:24%">年代</th><th style="width:17%">時代</th><th>主なできごと</th></tr>';
+    rows.forEach(function(r){ s+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="l">'+r[2]+'</td></tr>'; });
+    return s+'</table>';
+  }
+  return '<div class="mat"><div class="cap">資料A：略年表</div><div class="matgrid"><div>'+half(CHRONO.slice(0,7))+'</div><div>'+half(CHRONO.slice(7))+'</div></div></div>'
+    +'<div class="mat"><div class="cap">資料B：学習メモ</div>'
+    +'メモ①：奈良時代には、開墾した土地を永久に所有できるようにする政策が行われた。<br>'
+    +'メモ②：鎌倉幕府では、将軍が御家人の領地を保護したり、新しい領地を与えたりした。御家人は将軍のために軍事的な奉仕を行った。<br>'
+    +'メモ③：元との戦いは外国からの攻撃を防ぐ戦いであり、幕府は国内の戦いのように新たな領地を得ることが難しかった。</div>';
+}
+var RAIN_P={t:[5,6,9,14,19,23,27,28,24,18,12,7],r:[35,45,75,90,110,150,140,85,120,80,50,35]};
+var RAIN_Q={t:[8,9,12,16,20,24,28,28,25,20,15,10],r:[65,80,125,160,210,360,310,220,280,130,85,65]};
+function rainSVG(d,label){
+  var W=330,H=158,base=128,top=14,x0=36,x1=296;
+  var s='<svg width="312" height="149" viewBox="0 0 '+W+' '+H+'">';
+  s+='<text x="4" y="14" font-size="11.5" font-weight="bold">'+label+'</text>';
+  [0,100,200,300,400].forEach(function(v){
+    var y=base-(base-top)*v/400;
+    s+='<line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="#e3e3e3"/>';
+    s+='<text x="'+(x0-4)+'" y="'+(y+3.5)+'" font-size="9" text-anchor="end">'+v+'</text>';
+  });
+  [0,10,20,30].forEach(function(v){
+    var y=base-(base-top)*v/30;
+    s+='<text x="'+(x1+4)+'" y="'+(y+3.5)+'" font-size="9">'+v+'</text>';
+  });
+  s+='<text x="0" y="'+(base+12)+'" font-size="8.5">降水量(mm)</text>';
+  s+='<text x="'+(x1-2)+'" y="'+(base+12)+'" font-size="8.5">気温(℃)</text>';
+  var bw=(x1-x0)/12;
+  d.r.forEach(function(v,i){
+    var h=(base-top)*v/400, x=x0+i*bw+2;
+    s+='<rect x="'+x.toFixed(1)+'" y="'+(base-h).toFixed(1)+'" width="'+(bw-4).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="#b9d4ea" stroke="#5b87ad" stroke-width="0.7"/>';
+    s+='<text x="'+(x+bw/2-2).toFixed(1)+'" y="'+(base+11)+'" font-size="8.5" text-anchor="middle">'+(i+1)+'</text>';
+  });
+  var pts=d.t.map(function(v,i){
+    return (x0+i*bw+bw/2).toFixed(1)+","+(base-(base-top)*v/30).toFixed(1);
+  }).join(" ");
+  s+='<polyline points="'+pts+'" fill="none" stroke="#c0392b" stroke-width="1.8"/>';
+  d.t.forEach(function(v,i){
+    s+='<circle cx="'+(x0+i*bw+bw/2).toFixed(1)+'" cy="'+(base-(base-top)*v/30).toFixed(1)+'" r="2.2" fill="#c0392b"/>';
+  });
+  s+='<line x1="'+x0+'" y1="'+base+'" x2="'+x1+'" y2="'+base+'" stroke="#1a1a1a" stroke-width="1.2"/>';
+  s+='<text x="'+((x0+x1)/2)+'" y="'+(H-2)+'" font-size="8.5" text-anchor="middle">月</text>';
+  return s+'</svg>';
+}
+function topoSVG(p){
+  /* 100x80mm模式図を 400x320px で描く */
+  var s='<svg width="332" height="267" viewBox="0 0 400 322">';
+  s+='<rect x="2" y="2" width="396" height="288" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>';
+  /* 河川 */
+  s+='<path d="M32 2 C26 80, 38 170, 30 290" fill="none" stroke="#3a7bd5" stroke-width="2.4"/>';
+  s+='<text x="40" y="150" font-size="10.5" fill="#3a7bd5">河川</text>';
+  /* 等高線 */
+  var cx=312,cy=86;
+  [[72,"100m"],[52,"120m"],[32,"140m"],[12,"160m"]].forEach(function(c){
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+c[0]+'" fill="none" stroke="#8a6d1a" stroke-width="1.1"/>';
+    s+='<text x="'+(cx+3)+'" y="'+(cy-c[0]+11)+'" font-size="9.5" fill="#8a6d1a">'+c[1]+'</text>';
+  });
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="2.6" fill="#1a1a1a"/>';
+  s+='<text x="'+(cx-7)+'" y="'+(cy+4)+'" font-size="10.5" text-anchor="end">山頂 172m</text>';
+  /* 道路 A-B */
+  s+='<line x1="80" y1="160" x2="240" y2="160" stroke="#555" stroke-width="2"/>';
+  s+='<circle cx="80" cy="160" r="3.4" fill="#1a1a1a"/><circle cx="240" cy="160" r="3.4" fill="#1a1a1a"/>';
+  s+='<text x="80" y="182" font-size="11" text-anchor="middle">A地点（学校）</text>';
+  s+='<text x="240" y="182" font-size="11" text-anchor="middle">B地点（郵便局）</text>';
+  s+='<text x="160" y="148" font-size="10.5" text-anchor="middle">図上距離 '+p.scale.mm+'mm</text>';
+  /* 北矢印 */
+  s+='<line x1="378" y1="52" x2="378" y2="18" stroke="#1a1a1a" stroke-width="1.6"/>';
+  s+='<polygon points="378,10 372,22 384,22" fill="#1a1a1a"/>';
+  s+='<text x="378" y="66" font-size="11.5" text-anchor="middle">北</text>';
+  s+='<text x="8" y="312" font-size="11">縮尺 1:'+p.scale.scale+'　等高線の間隔 20m</text>';
+  return s+'</svg>';
+}
+function industryHTML(p){
+  var names=["鉄鋼","化学","輸送用機械","食料品","その他"];
+  var tot=p.industry.vals.reduce(function(a,b){return a+b;},0);
+  var s='<table class="data"><tr><th>部門</th>'+names.map(function(n){return '<th>'+n+'</th>';}).join('')+'<th>合計</th></tr>';
+  s+='<tr><td>生産額（億円）</td>'+p.industry.vals.map(function(v){return '<td>'+v+'</td>';}).join('')+'<td>'+tot+'</td></tr></table>';
+  return s;
+}
+function latlonSVG(p){
+  var W=430,H=196,x0=66,x1=398,y0=18,y1=158;
+  function X(lon){return x0+(x1-x0)*(lon-60)/90;}
+  function Y(lat){return y1-(y1-y0)*lat/45;}
+  var s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">';
+  for(var lon=60;lon<=150;lon+=15){
+    s+='<line x1="'+X(lon)+'" y1="'+y0+'" x2="'+X(lon)+'" y2="'+y1+'" stroke="#ccc"/>';
+    s+='<text x="'+X(lon)+'" y="'+(y1+15)+'" font-size="9.5" text-anchor="middle">東経'+lon+'度</text>';
+  }
+  for(var lat=0;lat<=45;lat+=15){
+    s+='<line x1="'+x0+'" y1="'+Y(lat)+'" x2="'+x1+'" y2="'+Y(lat)+'" stroke="#ccc"/>';
+    s+='<text x="'+(x0-5)+'" y="'+(Y(lat)+3.5)+'" font-size="9.5" text-anchor="end">北緯'+lat+'度</text>';
+  }
+  s+='<text x="'+(x1+2)+'" y="'+(y0+4)+'" font-size="10.5">北↑</text>';
+  [[p.timediff.xlon,30,"X"],[135,30,"Y"],[120,15,"Z"]].forEach(function(pt){
+    s+='<circle cx="'+X(pt[0])+'" cy="'+Y(pt[1])+'" r="4" fill="#1a1a1a"/>';
+    s+='<text x="'+(X(pt[0])+8)+'" y="'+(Y(pt[1])-6)+'" font-size="13" font-weight="bold">'+pt[2]+'</text>';
+  });
+  s+='<text x="'+x0+'" y="'+(H-4)+'" font-size="9">X・Yは架空の地点。時刻は経度に対応する地方時で考え、標準時・夏時間は考えない。</text>';
+  return s+'</svg>';
+}
+function exportHTML(p){
+  var names=["農産物","衣類","電気機械","その他"];
+  function row(year,vals){
+    var tot=vals.reduce(function(a,b){return a+b;},0);
+    return '<tr><td>'+year+'</td>'+vals.map(function(v){return '<td>'+v+'</td>';}).join('')+'<td>'+tot+'</td></tr>';
+  }
+  return '<table class="data"><tr><th>年</th>'+names.map(function(n){return '<th>'+n+'</th>';}).join('')+'<th>合計</th></tr>'
+    +row("2005年",p.exports.y1)+row("2025年",p.exports.y2)+'</table>';
+}
+function voteSVG(p){
+  var W=360,H=176,base=140,top=18,x0=44;
+  var labels=["18〜29歳","30〜49歳","50〜69歳","70歳以上"];
+  var s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">';
+  [0,20,40,60,80,100].forEach(function(v){
+    var y=base-(base-top)*v/100;
+    s+='<line x1="'+x0+'" y1="'+y+'" x2="'+(W-8)+'" y2="'+y+'" stroke="#e3e3e3"/>';
+    s+='<text x="'+(x0-5)+'" y="'+(y+3.5)+'" font-size="9.5" text-anchor="end">'+v+'</text>';
+  });
+  s+='<text x="'+x0+'" y="12" font-size="9.5">投票率(%)</text>';
+  p.vote.forEach(function(v,i){
+    var x=x0+18+i*76, h=(base-top)*v/100;
+    s+='<rect x="'+x+'" y="'+(base-h)+'" width="48" height="'+h+'" fill="#d9c98a" stroke="#8a6d1a" stroke-width="1"/>';
+    s+='<text x="'+(x+24)+'" y="'+(base-h-5)+'" font-size="11.5" text-anchor="middle">'+v+'</text>';
+    s+='<text x="'+(x+24)+'" y="'+(base+16)+'" font-size="10" text-anchor="middle">'+labels[i]+'</text>';
+  });
+  s+='<line x1="'+x0+'" y1="'+base+'" x2="'+(W-8)+'" y2="'+base+'" stroke="#1a1a1a" stroke-width="1.2"/>';
+  return s+'</svg>';
+}
+
+function rainMatHTML(){
+  return '<div class="mat"><div class="cap">資料A：雨温図（P・Q）</div><div class="figrow"><div>'+rainSVG(RAIN_P,"P")+'</div><div>'+rainSVG(RAIN_Q,"Q")+'</div></div>'
+    +'<div class="fake">※気候の特徴を表す学習用データで、実在都市の観測値ではない。棒グラフ＝降水量、折れ線＝気温。</div></div>';
+}
+function topoMatHTML(p){
+  return '<div class="matgrid"><div class="mat" style="margin:0"><div class="cap">資料B：架空の地域の地形図</div>'+topoSVG(p)+'</div>'
+    +'<div class="mat" style="margin:0"><div class="cap">資料C：工業地域Rの工業生産額</div>'+industryHTML(p)
+    +'<div class="fake">※瀬戸内海沿岸を想定した架空の工業地域Rの学習用データで、実在地域の統計ではない。</div></div></div>';
+}
+function materialsHTML(majorNo,p){
+  if(majorNo===1) return chronoHTML();
+  if(majorNo===2) return rainMatHTML()+topoMatHTML(p);
+  if(majorNo===3) return '<div class="mat"><div class="cap">資料A：緯度・経度の模式図</div>'+latlonSVG(p)+'</div>'
+    +'<div class="mat"><div class="cap">資料B：国Kの輸出額（億ドル）</div>'+exportHTML(p)
+    +'<div class="fake">※東南アジアを想定した架空の国Kの学習用データで、実在国の統計ではない。</div></div>';
+  return '<div class="matgrid"><div class="mat" style="margin:0"><div class="cap">資料A：年代別投票率</div>'+voteSVG(p)
+    +'<div class="fake">※架空の選挙の学習用データで、実在の統計ではない。</div></div>'
+    +'<div><div class="mat" style="margin:0 0 6px"><div class="cap">資料B：投票しなかった理由</div>'
+    +'18〜29歳の非投票者200人への調査（単一回答）<br>'
+    +'・候補者や政策を十分に知らなかった　40％（80人）<br>'
+    +'・仕事や学校などで時間がなかった　30％（60人）<br>'
+    +'・投票しても変わらないと思った　20％（40人）<br>'
+    +'・その他　10％（20人）<div class="fake">※架空の地域の学習用データで、実在の調査ではない。</div></div>'
+    +'<div class="mat" style="margin:0"><div class="cap">資料C：政治参加を促す取り組み案</div>'
+    +'取り組み①：候補者の政策を比較できる情報を、インターネットや広報紙で提供する。<br>'
+    +'取り組み②：期日前投票の場所や利用方法を広く知らせる。<br>'
+    +'取り組み③：学校などで選挙や政治のしくみを学ぶ機会を設ける。</div></div></div>';
+}
+/* ================= 用紙レンダリング ================= */
+function headHTML(kind,seed,pageLabel){
+  return '<div class="head"><div><div class="title">社会 予想テスト'+(kind==="a"?"（解答・採点基準）":"")+'</div>'
+    +'<div class="sub">静岡県公立高校入試形式・50分・50点　セット番号 '+seed+'</div></div>'
+    +'<div class="namebox"><span>名前</span><span class="score">　／50点</span></div></div>';
+}
+function questionHTML(q){
+  var s='<div class="item"><span class="no">('+q.id.split("-")[1]+')</span> '+esc(q.prompt)
+    +' <span class="pts">（'+q.points+'点）</span>';
+  if(q.type==="choice"){
+    s+='<div class="choices">'+q.choices.map(function(c){return '<span>'+esc(c)+'</span>';}).join("")+'</div>';
+  } else if(q.type==="describe"){
+    s+='<div class="write" style="height:11.1mm" data-label="説明を書く"></div>';
+  } else if(q.type==="write"){
+    s+='<div class="write" style="height:29.6mm" data-label="70字程度で書く（60〜80字が目安）"></div>';
+  } else {
+    s+='<span class="ansline"></span>';
+  }
+  return s+'</div>';
+}
+function majorQuestionHTML(m,p,from,to,noMat){
+  from=from||0; to=(to===undefined?m.questions.length:to);
+  var cont = from>0;
+  var s='<h3 class="q">'+m.no+'　'+esc(m.title)+(cont?'（つづき）':'')+' <span class="pts">（'+m.points+'点）</span></h3>';
+  if(!cont){ s+='<div class="stem">'+esc(m.stem)+'</div>'; if(!noMat) s+=materialsHTML(m.no,p); }
+  s+=m.questions.slice(from,to).map(questionHTML).join("");
+  return s;
+}
+function answerItemHTML(q){
+  var s='<div class="aitem">('+q.id+') <span class="ans">'+esc(q.answer)+'</span> <span class="pts">（'+q.points+'点）</span>　'+esc(q.explanation);
+  if(q.scoring) s+='<div class="partial"><b>採点チェック：</b>'+esc(q.scoring)+'</div>';
+  return s+'</div>';
+}
+function majorAnswerHTML(m){
+  return '<h3 class="q">'+m.no+'　'+esc(m.title)+' <span class="pts">（'+m.points+'点）</span></h3>'
+    + m.questions.map(answerItemHTML).join("");
+}
+function renderSet(seed){
+  var d=buildSet(seed), p=d.params, M=d.majors;
+  var sheets=[];
+  function qsheet(body,label){
+    return '<section class="sheet question">'+headHTML("q",seed)+body
+      +'<div class="foot"><span>社会 予想テスト　セット番号 '+seed+'</span><span>'+label+'</span></div></section>';
+  }
+  function asheet(body,label){
+    return '<section class="sheet answer">'+headHTML("a",seed)+body
+      +'<div class="foot"><span>社会 予想テスト 解答・採点基準　セット番号 '+seed+'</span><span>'+label+'</span></div></section>';
+  }
+  sheets.push(qsheet(majorQuestionHTML(M[0],p,0,8),"問題 1／5"));
+  sheets.push(qsheet(majorQuestionHTML(M[0],p,8)+majorQuestionHTML(M[1],p,0,0,true)+rainMatHTML(),"問題 2／5"));
+  sheets.push(qsheet('<h3 class="q">2　'+esc(M[1].title)+'（つづき） <span class="pts">（12点）</span></h3>'+topoMatHTML(p)+M[1].questions.map(questionHTML).join(""),"問題 3／5"));
+  sheets.push(qsheet(majorQuestionHTML(M[2],p),"問題 4／5"));
+  sheets.push(qsheet(majorQuestionHTML(M[3],p),"問題 5／5"));
+  var scoreTable='<h3 class="q">配点表</h3><table class="score"><tr><th>大問</th><th>1 歴史</th><th>2 日本地理</th><th>3 世界</th><th>4 公民</th><th>合計</th></tr>'
+    +'<tr><td>配点</td><td>18</td><td>12</td><td>9</td><td>11</td><td>50</td></tr>'
+    +'<tr><td>目標35点</td><td>13</td><td>9</td><td>6</td><td>7</td><td>35</td></tr></table>'
+    +'<div class="small">記述の部分点は本アプリ独自の自己採点基準で、県の公式採点基準ではありません。資料の数値は学習用の架空データです。</div>';
+  sheets.push(asheet(majorAnswerHTML(M[0]),"解答 1／3"));
+  sheets.push(asheet(majorAnswerHTML(M[1])+majorAnswerHTML(M[2]),"解答 2／3"));
+  sheets.push(asheet(majorAnswerHTML(M[3])+scoreTable,"解答 3／3"));
+  return sheets;
+}
+function renderAll(seed,count){
+  var q=[],a=[];
+  for(var i=0;i<count;i++){
+    var sheets=renderSet(seed+i);
+    q=q.concat(sheets.slice(0,5)); a=a.concat(sheets.slice(5));
+  }
+  return q.concat(a).join("\n");
+}
+/* ================= 自己検算 ================= */
+function selfTest(){
+  var bad=[];
+  for(var seed=1;seed<=300;seed++){
+    var d=buildSet(seed), p=d.params;
+    var total=0;
+    d.majors.forEach(function(m){
+      var s=m.questions.reduce(function(x,q){return x+q.points;},0);
+      if(s!==m.points) bad.push(seed+":大問"+m.no+"配点");
+      total+=m.points;
+    });
+    if(total!==50) bad.push(seed+":合計"+total);
+    var byId={}; d.majors.forEach(function(m){m.questions.forEach(function(q){byId[q.id]=q;});});
+    if(byId["2-5"].answer!==String(p.scale.mm*p.scale.scale/1000)+"m") bad.push(seed+":2-5");
+    var iv=p.industry.vals, itot=iv.reduce(function(a,b){return a+b;},0);
+    if(byId["2-7"].answer!==fmtPct((iv[0]+iv[1])/itot*100)+"％") bad.push(seed+":2-7");
+    var e=p.exports,t1=e.y1.reduce(function(a,b){return a+b;},0),t2=e.y2.reduce(function(a,b){return a+b;},0);
+    if(byId["3-6"].answer!==String(t2/t1)+"倍") bad.push(seed+":3-6");
+    if(byId["4-4"].answer!==String(Math.max.apply(null,p.vote)-Math.min.apply(null,p.vote))+"ポイント") bad.push(seed+":4-4");
+    var html=renderSet(seed).join("");
+    if(/NaN|undefined/.test(html)) bad.push(seed+":NaN/undefined");
+    if((html.match(/class="sheet /g)||[]).length!==8) bad.push(seed+":ページ数");
+  }
+  return bad;
+}
+/* ================= 画面初期化 ================= */
+if(typeof document!=="undefined"){
+  var seedEl=document.getElementById("seed"), countEl=document.getElementById("count");
+  function draw(){
+    var seed=Math.max(1,parseInt(seedEl.value,10)||1);
+    document.getElementById("pages").innerHTML=renderAll(seed,parseInt(countEl.value,10));
+  }
+  document.getElementById("regen").addEventListener("click",function(){
+    seedEl.value=(parseInt(seedEl.value,10)||1)+1; draw();
+  });
+  seedEl.addEventListener("change",draw);
+  countEl.addEventListener("change",draw);
+  document.querySelectorAll("[data-print-btn]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.body.setAttribute("data-print",b.getAttribute("data-print-btn"));
+      window.print();
+    });
+  });
+  draw();
+  var bad=selfTest();
+  var banner=document.getElementById("testbanner");
+  banner.style.display="block";
+  if(bad.length===0){
+    banner.textContent="自己検算OK：セット番号1〜300で配点合計50点・大問別配点（18/12/9/11）・計算問題の答えと資料数値の一致・1セット8ページ（問題5＋解答3）を確認、不一致0件。";
+  } else {
+    banner.style.background="#fde8e8"; banner.style.borderColor="#c33";
+    banner.textContent="自己検算で不一致 "+bad.length+"件："+bad.slice(0,10).join("、");
+  }
+}
+</script>
+</body>
+</html>

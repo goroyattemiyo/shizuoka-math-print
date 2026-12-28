@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>静岡県公立高校入試 英語 予想テスト（印刷用）</title>
+<style>
+  :root{ --ink:#1a1a1a; --accent:#6a3fa0; --accent2:#f0eaf8; --line:#bbb; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif; color:var(--ink); background:#e9edf1; }
+  .toolbar{ position:sticky; top:0; z-index:10; background:#fff; border-bottom:2px solid var(--accent);
+    padding:10px 16px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
+  .toolbar h1{ font-size:17px; margin:0 8px 0 0; }
+  .toolbar label{ font-size:13px; }
+  .toolbar input[type=number]{ width:90px; padding:5px 6px; font-size:14px; }
+  .toolbar select{ padding:5px; font-size:14px; }
+  .toolbar button{ padding:7px 14px; font-size:14px; border:1px solid var(--accent); border-radius:6px;
+    background:#fff; color:var(--accent); cursor:pointer; }
+  .toolbar button.primary{ background:var(--accent); color:#fff; font-weight:bold; }
+  .toolbar button:hover{ opacity:.85; }
+  .toolbar a.back{ font-size:13px; color:var(--accent); text-decoration:none; border:1px solid var(--accent);
+    border-radius:6px; padding:6px 10px; background:#fff; }
+  .note{ max-width:210mm; margin:10px auto 0; background:#fff; border-radius:8px; padding:12px 18px; font-size:13.5px; line-height:1.7; }
+  .note h2{ font-size:15px; margin:4px 0 6px; color:var(--accent); }
+  .note table{ border-collapse:collapse; margin:6px 0; }
+  .note th,.note td{ border:1px solid var(--line); padding:3px 9px; font-size:13px; text-align:left; }
+  .note th{ background:var(--accent2); }
+  .listenbar{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+  .listenbar button{ padding:8px 16px; font-size:14px; border:1px solid var(--accent); border-radius:6px;
+    background:var(--accent); color:#fff; cursor:pointer; font-weight:bold; }
+  .listenbar button.stop{ background:#fff; color:#b00020; border-color:#b00020; }
+  #listenstatus{ font-size:13px; color:#444; }
+  #testbanner{ display:none; max-width:210mm; margin:10px auto 0; padding:10px 16px; border-radius:8px;
+    background:#e6f6e6; border:1px solid #4a4; font-size:14px; }
+  .sheet{ width:210mm; min-height:297mm; margin:14px auto; background:#fff; padding:12mm 12mm 10mm;
+    box-shadow:0 2px 10px rgba(0,0,0,.18); font-size:10.5pt; line-height:1.45; }
+  .sheet.answer{ font-size:8.7pt; line-height:1.36; }
+  .sheet.answer .item{ margin:4px 0; }
+  .head{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2.5px solid var(--ink); padding-bottom:5px; margin-bottom:10px; }
+  .head .title{ font-size:16pt; font-weight:bold; }
+  .head .sub{ font-size:10pt; }
+  .namebox{ display:flex; gap:8px; font-size:10.5pt; }
+  .namebox span{ border:1px solid var(--ink); padding:3px 10px; min-width:34mm; }
+  .namebox span.score{ min-width:20mm; text-align:right; }
+  h3.q{ font-size:12.5pt; margin:10px 0 6px; }
+  h3.q:first-of-type{ margin-top:2px; }
+  h3.q .pts{ font-size:10pt; font-weight:normal; color:#444; }
+  .stem{ margin:6px 0 8px; font-size:10.2pt; line-height:1.42; }
+  .stem p{ margin:0 0 5px; text-align:justify; }
+  .dlg{ margin:2px 0; }
+  .dlg b{ display:inline-block; min-width:52px; }
+  .vocab{ font-size:10pt; color:#333; border-top:1px dotted #999; padding-top:4px; margin-top:8px; }
+  .item{ margin:7px 0; }
+  .item .no{ font-weight:bold; }
+  .choices{ display:grid; grid-template-columns:1fr 1fr; gap:3px 22px; margin:5px 0 2px 18px; }
+  .choices.one{ grid-template-columns:1fr; }
+  .ansbox{ display:inline-block; border:1px solid var(--ink); min-width:16mm; height:1.5em; vertical-align:middle; margin-left:8px; }
+  .ansline{ display:inline-block; border-bottom:1px solid #888; min-width:62mm; height:1.35em; vertical-align:bottom; }
+  .ruled{ margin:6px 0 4px; }
+  .ruled div{ border-bottom:1px solid #999; height:8mm; }
+  .figgrid{ display:grid; grid-template-columns:1fr 1fr; gap:8px 18px; margin:8px 18px; }
+  .figcell{ border:1px solid #999; border-radius:4px; padding:4px 6px; text-align:center; }
+  .figcell .lab{ font-weight:bold; text-align:left; }
+  .figcell .cap{ font-size:10.5pt; }
+  .diary{ border:1.5px solid var(--ink); border-radius:4px; padding:10px 14px; margin:8px 0; background:#fcfcfc; }
+  .diary .dtitle{ font-weight:bold; margin-bottom:4px; }
+  .postcard{ border:1.5px solid var(--ink); border-radius:4px; padding:10px 16px 12px; margin:8px 0; }
+  .postcard .ruled div{ height:7mm; }
+  .small{ font-size:9.5pt; color:#444; }
+  .foot{ margin-top:3px; border-top:1px solid var(--line); padding-top:4px; font-size:9pt; color:#555;
+    display:flex; justify-content:space-between; }
+  .ans{ color:#b00020; font-weight:bold; }
+  .model{ background:#f7f5fb; border:1px solid #d8cdea; border-radius:4px; padding:6px 11px; margin:4px 0; white-space:pre-line; }
+  .partial{ font-size:8.8pt; color:#333; white-space:pre-line; margin:2px 0 4px 14px; }
+  .partial b{ color:var(--accent); }
+  .script{ font-size:8.6pt; line-height:1.4; white-space:pre-line; column-count:2; column-gap:18px; border:1px solid #ccc; border-radius:4px; padding:8px 12px; margin:6px 0; }
+  table.score{ border-collapse:collapse; margin:6px 0; }
+  table.score th,table.score td{ border:1px solid var(--line); padding:3px 10px; font-size:10.5pt; text-align:center; }
+  table.score th{ background:var(--accent2); }
+  @page{ size:A4 portrait; margin:9mm; }
+  @media print{
+    body{ background:#fff; }
+    .toolbar,.note,#testbanner{ display:none !important; }
+    .sheet{ width:auto; min-height:auto; margin:0; padding:0; box-shadow:none; page-break-after:always; }
+    .sheet:last-child{ page-break-after:auto; }
+    body[data-print="q"] .sheet.answer{ display:none; }
+    body[data-print="a"] .sheet.question{ display:none; }
+  }
+</style>
+</head>
+<body data-print="both">
+
+<div class="toolbar">
+  <a class="back" href="index.html">← 教科選択</a>
+  <h1>静岡県公立高校入試 英語 予想テスト</h1>
+  <label>セット番号 <input type="number" id="seed" value="1" min="1"></label>
+  <label>人数分
+    <select id="count">
+      <option value="1">1人分</option>
+      <option value="2">2人分（別選択肢順）</option>
+      <option value="3" selected>3人分（別選択肢順）</option>
+      <option value="5">5人分（別選択肢順）</option>
+    </select>
+  </label>
+  <button id="regen">選択肢順を変える</button>
+  <button class="primary" data-print-btn="q">問題用紙を印刷</button>
+  <button data-print-btn="a">解答・採点を印刷</button>
+  <button data-print-btn="both">両方印刷</button>
+</div>
+
+<div id="testbanner"></div>
+
+<div class="note">
+  <h2>使い方</h2>
+  静岡県公立高校入試・英語（50分・50点・大問4題）の並びと配点に合わせた<b>オリジナル予想テスト</b>です（過去問の転載ではありません）。
+  英語は数値生成ができないため、セット番号で変わるのは<b>選択肢の順序</b>です（本文は共通）。「3人分」を選ぶと選択肢順の違う問題用紙を続けて印刷できます（解答は最後にまとめて出ます）。
+  印刷はA4・余白「少なめ」推奨。部数は印刷画面で指定してください。
+  <h2>リスニング（大問1）の再生</h2>
+  問題用紙を配ってから、下のボタンで放送を再生してください。(1)は会話と質問を2回ずつ、(2)は質問を先に1回読んでからスピーチを2回読みます（本番の流れ）。
+  <b>複数人で同時に解く場合は、リスニングは全員共通</b>です（音声が競合するため）。再生できない環境では、解答・採点ページに印刷された台本を先生・保護者が読み上げても実施できます。
+  <div class="listenbar">
+    <button id="play1">▶ (1) 会話A〜Dを再生</button>
+    <button id="play2">▶ (2) スピーチを再生</button>
+    <button id="stopplay" class="stop">■ 停止</button>
+    <span id="listenstatus"></span>
+  </div>
+  <h2>出題傾向と配点</h2>
+  <table>
+    <tr><th>大問</th><th>中身</th><th>配点</th><th>毎年出るもの</th></tr>
+    <tr><td>1</td><td>放送による問題</td><td>14</td><td>(1)会話を聞いて選ぶ4問×2点／(2)スピーチを聞いて空欄に語句を書く3問×2点</td></tr>
+    <tr><td>2</td><td>対話文読解＋英作文</td><td>16</td><td>空欄選択・並べかえ・内容一致・短い英作文2点・15語以上の英作文4点</td></tr>
+    <tr><td>3</td><td>絵はがき英作文</td><td>4</td><td>日本語メモの要点2つを2文以上の英語で</td></tr>
+    <tr><td>4</td><td>物語文読解</td><td>16</td><td>語形変化・英問英答・空欄選択・日本語記述・内容一致</td></tr>
+  </table>
+  令和8年度は記号で選ぶ24点／英語を書く22点／日本語で書く4点。「選ぶだけ」では半分に届かないのが静岡英語の特徴です。平均点は約33点。
+  目標30点の内訳例：大問1=10、2=9、3=2、4=9。目標35点：大問1=11、2=11、3=2、4=11。英作文3問10点は採点チェックリスト付きなので、型を作る練習に使ってください。
+</div>
+
+<div id="pages"></div>
+
+<script>
+"use strict";
+var DATA = {
+  "subject": "eigo",
+  "cycle": 1,
+  "majors": [
+    {
+      "no": 1,
+      "title": "放送による問題",
+      "points": 14,
+      "stem": "【放送台本・解答側専用】\n\n(1) A〜D：各会話と質問を2回ずつ読む。\n\n[A]\nGirl: What shall we put on our class T-shirts?\nBoy: How about a picture of a star?\nGirl: I like the picture of a bird better. How much is a T-shirt?\nBoy: The white one is eight hundred yen, and the blue one is one thousand yen.\nGirl: Let's choose the blue one with a bird.\nBoy: OK.\nQuestion: Which T-shirt will they choose?\n\n[B]\nBoy: When is our next tennis club meeting?\nGirl: It was on Tuesday, but our teacher changed the day.\nBoy: Is it on Wednesday now?\nGirl: No. It's on Thursday. Please come to the tennis court at four.\nBoy: All right.\nQuestion: When will the tennis club meeting start?\n\n[C]\nGirl: Dad, can you come to our school concert on Saturday?\nMan: Yes. Does it start at ten?\nGirl: The doors open at ten, but the concert starts thirty minutes later.\nMan: Where is it?\nGirl: In the school gym.\nQuestion: Where and when will the concert start?\n\n[D]\nBoy: We need some things for the school festival.\nGirl: We already have ten pencils and six boxes.\nBoy: Do we have any scissors?\nGirl: Yes, we have four pairs of scissors. But we need three more boxes.\nBoy: I'll bring them tomorrow.\nQuestion: How many boxes will the boy bring tomorrow?\n\n(2) 質問1〜3を先に1回読み、その後スピーチを2回読む。\n\nQuestion 1: What does Yui enjoy doing in the art club?\nQuestion 2: Where did the club members show their pictures last Sunday?\nQuestion 3: Why does Yui want to make more pictures of animals?\n\n[Speech]\nHello, everyone. I'm Yui. I'm a member of the art club. We meet three times a week after school. I enjoy drawing animals in the club. Last Sunday, we showed our pictures at the town library. Many people came to see them. A little boy stopped in front of my picture of a cat. He smiled and said that he liked it very much. I was really happy. I want to make more pictures of animals because they make children happy. Thank you for listening.",
+      "figure_spec": "1-1：Tシャツ4枚を2×2配置。ア＝白地に星、イ＝青地に星、ウ＝白地に鳥、エ＝青地に鳥。白地は800円、青地は1000円を併記。白黒印刷でも識別できるよう白・青の文字ラベルを付ける。1-2：曜日と時刻の組み合わせ4択。1-3：体育館または音楽室の簡易イラストと開始時刻の組み合わせ4択。1-4：箱のイラストを選択肢ごとに2個、3個、6個、9個配置。各選択肢には個数を数字でも併記する。1-5〜1-7：英文の空欄記入欄。放送台本は問題用紙に印刷しない。",
+      "questions": [
+        {
+          "id": "1-1",
+          "points": 2,
+          "type": "choice",
+          "prompt": "(1) Aの会話と質問を聞き、最も適切なTシャツを選びなさい。",
+          "choices": [
+            "ア 白色・星・800円",
+            "イ 青色・星・1000円",
+            "ウ 白色・鳥・800円",
+            "エ 青色・鳥・1000円"
+          ],
+          "answer": "エ",
+          "explanation": "女子が最後に the blue one with a bird と提案し、男子も同意している。",
+          "scoring": ""
+        },
+        {
+          "id": "1-2",
+          "points": 2,
+          "type": "choice",
+          "prompt": "(1) Bの会話と質問を聞き、部活動の集合日時を選びなさい。",
+          "choices": [
+            "ア 火曜日・午後4時",
+            "イ 水曜日・午後4時",
+            "ウ 木曜日・午後4時",
+            "エ 木曜日・午後5時"
+          ],
+          "answer": "ウ",
+          "explanation": "予定は火曜日から木曜日に変更され、集合時刻は at four である。",
+          "scoring": ""
+        },
+        {
+          "id": "1-3",
+          "points": 2,
+          "type": "choice",
+          "prompt": "(1) Cの会話と質問を聞き、演奏会の場所と開始時刻を選びなさい。",
+          "choices": [
+            "ア 体育館・午前10時",
+            "イ 体育館・午前10時30分",
+            "ウ 音楽室・午前10時",
+            "エ 音楽室・午前10時30分"
+          ],
+          "answer": "イ",
+          "explanation": "開場は10時、演奏開始はその30分後である。場所は school gym と述べている。",
+          "scoring": ""
+        },
+        {
+          "id": "1-4",
+          "points": 2,
+          "type": "choice",
+          "prompt": "(1) Dの会話と質問を聞き、男子が翌日持ってくる箱の数を選びなさい。",
+          "choices": [
+            "ア 2個",
+            "イ 3個",
+            "ウ 6個",
+            "エ 9個"
+          ],
+          "answer": "イ",
+          "explanation": "すでに6個あるが、さらに3個必要であり、男子がその3個を持ってくる。",
+          "scoring": ""
+        },
+        {
+          "id": "1-5",
+          "points": 2,
+          "type": "term",
+          "prompt": "(2) Question 1: What does Yui enjoy doing in the art club?\nShe enjoys (                 ) in the art club.",
+          "choices": [],
+          "answer": "drawing animals",
+          "explanation": "I enjoy drawing animals in the club. が根拠。enjoy の後ろには動名詞を用いる。",
+          "scoring": ""
+        },
+        {
+          "id": "1-6",
+          "points": 2,
+          "type": "term",
+          "prompt": "(2) Question 2: Where did the club members show their pictures last Sunday?\nThey showed their pictures at the (                 ).",
+          "choices": [],
+          "answer": "town library",
+          "explanation": "Last Sunday, we showed our pictures at the town library. が根拠。",
+          "scoring": ""
+        },
+        {
+          "id": "1-7",
+          "points": 2,
+          "type": "term",
+          "prompt": "(2) Question 3: Why does Yui want to make more pictures of animals?\nBecause they (                 ).",
+          "choices": [],
+          "answer": "make children happy",
+          "explanation": "スピーチの最後で because they make children happy と理由を述べている。",
+          "scoring": ""
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "title": "対話文読解・英作文",
+      "points": 16,
+      "stem": "次の英文は、中学生の美咲（Misaki）と留学生のベン（Ben）が、学校祭で行うクラスの活動について話している場面です。英文を読んで、あとの問いに答えなさい。\n\nMisaki: Ben, have you decided what to do for our school festival?\nBen: Not yet. Some students want to play music, and others want to make something. I think we should find an activity that everyone can enjoy.\nMisaki: I agree. How about making a large picture together?\nBen: [A] We can put it on the wall of our classroom.\nMisaki: Yes. But some students in our class don't like drawing. I want them to enjoy the activity, too.\nBen: Then let's make a picture with small pieces of colored paper. We don't have to be good at drawing.\nMisaki: That's a nice idea. What kind of picture shall we make?\nBen: How about a big tree? Each student can make some leaves. We can write our favorite things on them.\nMisaki: Great! Our class has thirty students. If each student makes two leaves, we will have sixty leaves.\nBen: We can also ask visitors to make leaves on the day of the festival.\nMisaki: I like that idea. Last year, visitors only watched our show. This year, they can join us.\nBen: Right. I want to make a place [B] everyone can have fun together.\nMisaki: We need a lot of colored paper. Do you know where we can get it?\nBen: Ms. Sato has some in the art room. She told me that we could use it for our festival.\nMisaki: Really? That will help us a lot.\nBen: I'll get the paper after school today. I'll bring it to our classroom tomorrow morning.\nMisaki: [C]\nBen: You're welcome. By the way, we need to tell the visitors how to make the leaves.\nMisaki: We can make a poster with some pictures. It will be easy for small children to understand.\nBen: That's good. We should also put the poster near the door.\nMisaki: Yes. I want [D: everyone / to / our / enjoy / festival].\nBen: We still have one problem. Some visitors may be too shy to talk to us. They may just stand near the door.\nMisaki: That's true. We should think about how to help them.\nBen: Do you have any ideas?\nMisaki: [E]\n\n【語注】colored paper：色紙　leaf（複数形 leaves）：葉　visitor：来場者　shy：恥ずかしがりの",
+      "figure_spec": "2-9・2-10では同一の日記を枠内に表示する。日記本文：Today, Ben and I decided to make a big tree with colored paper for our school festival. Our classmates will make [F] leaves in all. Visitors can make leaves, too. Ben will bring the paper to our classroom [G]. 日記は2-9と2-10で共有し、FとGの選択肢はそれぞれ独立表示する。",
+      "questions": [
+        {
+          "id": "2-1",
+          "points": 1,
+          "type": "choice",
+          "prompt": "[A] に入る最も適切な英文を選びなさい。",
+          "choices": [
+            "ア I'm sorry to hear that.",
+            "イ That sounds interesting.",
+            "ウ I don't have a picture.",
+            "エ You can't use this room."
+          ],
+          "answer": "イ",
+          "explanation": "美咲の提案を受け入れ、続けて絵を教室の壁に貼ることを提案している。",
+          "scoring": ""
+        },
+        {
+          "id": "2-2",
+          "points": 1,
+          "type": "choice",
+          "prompt": "ベンが色紙を使う方法を提案した理由として最も適切な英文を選びなさい。",
+          "choices": [
+            "ア Some students don't like drawing.",
+            "イ All the students want to play music.",
+            "ウ They have no classroom.",
+            "エ The festival is already over."
+          ],
+          "answer": "ア",
+          "explanation": "美咲は絵を描くことが好きではない生徒にも活動を楽しんでほしいと述べている。",
+          "scoring": ""
+        },
+        {
+          "id": "2-3",
+          "points": 1,
+          "type": "choice",
+          "prompt": "[B] に入る最も適切な語を選びなさい。",
+          "choices": [
+            "ア when",
+            "イ who",
+            "ウ where",
+            "エ what"
+          ],
+          "answer": "ウ",
+          "explanation": "a place where ... で「みんなが楽しめる場所」という意味になる。",
+          "scoring": ""
+        },
+        {
+          "id": "2-4",
+          "points": 1,
+          "type": "choice",
+          "prompt": "本文中の them（We can write our favorite things on them.）が指すものを選びなさい。",
+          "choices": [
+            "ア students",
+            "イ leaves",
+            "ウ visitors",
+            "エ walls"
+          ],
+          "answer": "イ",
+          "explanation": "直前の Each student can make some leaves. の leaves を指している。",
+          "scoring": ""
+        },
+        {
+          "id": "2-5",
+          "points": 1,
+          "type": "choice",
+          "prompt": "Last year, visitors only watched our show. の watched と最も近い意味で使われている語を選びなさい。",
+          "choices": [
+            "ア saw",
+            "イ made",
+            "ウ joined",
+            "エ taught"
+          ],
+          "answer": "ア",
+          "explanation": "この文の watched は「見た」という意味であり、選択肢では saw が最も近い。",
+          "scoring": ""
+        },
+        {
+          "id": "2-6",
+          "points": 2,
+          "type": "write",
+          "prompt": "[C] に入る、美咲がベンに感謝を伝える適切な英文を1文書きなさい。",
+          "choices": [],
+          "answer": "基本例：Thank you very much.\n発展例：Thank you for getting the paper for us.",
+          "explanation": "ベンが色紙を用意してくれることへの感謝を表す。直後の You're welcome. が手掛かりになる。",
+          "scoring": "【2点】□ 感謝の気持ちを適切に表している：1点。□ 英文として成立し、文法・綴りに大きな誤りがない：1点。\n語数の下限なし。理由の明記は不要。\n許容例：Thank you. / Thanks a lot. / Thank you for your help.\nNG例：I'm sorry. は感謝を表さないため内容点なし。Thank you for get the paper. は内容点1点、文法点0点。\n基本例：Thank you very much.\n発展例：Thank you for getting the paper for us."
+        },
+        {
+          "id": "2-7",
+          "points": 2,
+          "type": "term",
+          "prompt": "[D] 内の語をすべて1回ずつ使い、意味の通る英文になるように並べかえなさい。I want に続く部分だけを書きなさい。",
+          "choices": [],
+          "answer": "everyone to enjoy our festival",
+          "explanation": "want + 人 + to + 動詞の原形で「人に〜してほしい」を表す。",
+          "scoring": ""
+        },
+        {
+          "id": "2-8",
+          "points": 1,
+          "type": "choice",
+          "prompt": "ポスターについての説明として、本文の内容と一致するものを選びなさい。",
+          "choices": [
+            "ア They will put it near the door.",
+            "イ It will show the prices of the leaves.",
+            "ウ It was made last year.",
+            "エ Only teachers can read it."
+          ],
+          "answer": "ア",
+          "explanation": "ベンが We should also put the poster near the door. と提案し、美咲も同意している。",
+          "scoring": ""
+        },
+        {
+          "id": "2-9",
+          "points": 1,
+          "type": "choice",
+          "prompt": "美咲の日記の [F] に入る最も適切な語を選びなさい。",
+          "choices": [
+            "ア fifteen",
+            "イ thirty",
+            "ウ sixty",
+            "エ ninety"
+          ],
+          "answer": "ウ",
+          "explanation": "クラスの生徒は30人で、1人2枚の葉を作る。30×2＝60枚。",
+          "scoring": ""
+        },
+        {
+          "id": "2-10",
+          "points": 1,
+          "type": "choice",
+          "prompt": "美咲の日記の [G] に入る最も適切な語句を選びなさい。",
+          "choices": [
+            "ア this morning",
+            "イ after school today",
+            "ウ tomorrow morning",
+            "エ after the festival"
+          ],
+          "answer": "ウ",
+          "explanation": "ベンは色紙を今日の放課後に受け取り、明日の朝に教室へ持ってくる。",
+          "scoring": ""
+        },
+        {
+          "id": "2-11",
+          "points": 4,
+          "type": "write",
+          "prompt": "[E] に入る美咲の発言を、15語以上の英語で書きなさい。恥ずかしがっている来場者が活動に参加しやすくなるための具体的な提案と、その理由を含めること。2文以上になってもよい。",
+          "choices": [],
+          "answer": "基本例：We should smile and talk to the visitors first. They will feel happy and want to join us.（18語）\n発展例：Let's show shy visitors how to make a leaf because it will help them join our activity without feeling worried.（20語）",
+          "explanation": "来場者が恥ずかしがって参加できないという直前の問題に対し、具体的な行動とその効果を示す。",
+          "scoring": "【4点】□ 15語以上：1点。□ 会話の流れに合う具体的な提案：1点。□ 提案の理由または期待される効果：1点。□ 文法・綴りに大きな崩れがなく意味が通る：1点。\n空白で区切られた英単語を1語とし、短縮形は1語、句読点は数えない。無意味な繰り返しは語数に含めない。\n許容内容：笑顔で声をかける、一緒に葉を作る、作り方を見せる、友達と一緒に参加するよう誘うなど。理由は because で書かなくてもよい。\nNG例：We should play soccer. は会話の問題に対応していない。提案のみで理由がない場合は理由点0点。14語以下は語数点0点。無解答・意味不明な語の羅列は0点。\n基本例：We should smile and talk to the visitors first. They will feel happy and want to join us.（18語）\n発展例：Let's show shy visitors how to make a leaf because it will help them join our activity without feeling worried.（20語）"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "title": "絵はがきの英作文",
+      "points": 4,
+      "stem": "あなたは中学生の春（Haru）です。先週の日曜日、学校の合唱発表会に参加しました。海外に住む友達のエミリー（Emily）に、そのときのことと今後の気持ちを伝える絵はがきを書きます。次の日本語メモの2つの内容を、どちらも含めて書きなさい。\n\n【日本語メモ】\n・先週の日曜日、クラスのみんなと歌って楽しかった。\n・来年もその発表会に参加したい。\n\nDear Emily,\n\n[解答欄]\n\nYour friend,\nHaru",
+      "figure_spec": "絵はがき風の長方形枠を配置する。宛名・住所欄は不要。左上にDear Emily,、左下にYour friend, Haruを印刷し、その間に英文記入用の罫線を4行設ける。日本語メモは絵はがきの枠外に表示する。",
+      "questions": [
+        {
+          "id": "3-1",
+          "points": 4,
+          "type": "write",
+          "prompt": "日本語メモの2つの内容を、2文以上の英語で伝えなさい。Dear Emily, と Your friend, Haru は解答に書く必要はありません。",
+          "choices": [],
+          "answer": "基本例：I enjoyed singing with my classmates last Sunday. I want to join the event again next year.\n発展例：It was fun to sing with everyone in my class last Sunday. I hope I can take part in the singing event again next year.",
+          "explanation": "過去の体験には過去形を使い、来年の希望には want to や hope を使う。要点ごとに1文ずつ書くと整理しやすい。",
+          "scoring": "【4点】□ 先週の日曜日にクラスのみんなと歌って楽しかったこと：1点。□ 来年も発表会に参加したいこと：1点。□ 過去の体験と今後の希望を適切な時制・表現で区別している：1点。□ 2文以上の英文で、全体として意味が通る：1点。\n語数の下限なし。理由の追加は不要。\n許容表現：classmates / everyone in my class、enjoyed singing / had fun singing、join / take part in、want to / hope to など。\n意味が明確な軽微な綴り間違いは内容点を減点しない。\nNG例：I enjoyed playing tennis. は第1要点を満たさない。I joined the event last year. は第2要点を満たさない。1文だけの場合は2文以上の条件に対応する1点を与えない。\n基本例：I enjoyed singing with my classmates last Sunday. I want to join the event again next year.\n発展例：It was fun to sing with everyone in my class last Sunday. I hope I can take part in the singing event again next year."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "title": "物語文読解",
+      "points": 16,
+      "stem": "次の英文は、中学校の吹奏楽部に所属する健太（Kenta）が、学校の演奏会で経験したことについて書いたものです。英文を読んで、あとの問いに答えなさい。\n\n[1] I am a member of the school music club. I started playing the trumpet when I was in my first year of junior high school. At first, I could not make a good sound. I wanted to become a good player, so I practiced every day after school. Two years later, I was able to play many songs. I was very happy when our teacher, Mr. Mori, chose me to play a short part alone at our school concert.\n\n[2] One month before the concert, we began to practice a new song. I often played my part too fast. My friend Riku, who played the drums, said, \"Kenta, please listen to my sound.\" But I was only [A: think] about my own part. I thought that I had to play better than everyone else. I did not understand why Riku asked me to listen to him.\n\n[3] One afternoon, Mr. Mori stopped our practice. He asked me to sit near the door and listen to the other members. I was surprised, but I did what he said. From there, I could hear many different sounds. Some sounds were very soft, and others were strong. Each sound was important. [B], when the members did not play together, the song did not sound beautiful. I began to understand something important.\n\n[4] After practice, I talked with Riku. I said, \"I'm sorry. I didn't listen to you.\" He smiled and said, \"Let's practice together tomorrow.\" The next day, I listened carefully to his drums. I also listened to the other members. We practiced the same part three times. On the third try, we were able to play it well together. I felt that our sounds had become one.\n\n[5] On the day of the concert, I was very nervous. Before we started playing, Riku looked at me and smiled. I remembered our practice and listened to the sounds around me. When I played my part alone, I was not afraid. I knew that my friends were playing with me. After the concert, Mr. Mori said, \"You all played as one team today.\" I was glad to hear those words.\n\n[6] I have [C: learn] an important lesson from this experience. Playing music is not just about making a good sound by myself. It is also about listening to other people. Now, when I practice with younger members of our club, I always tell them [D] listening is as important as playing. I want to enjoy making music with others for many years.\n\n【語注】trumpet：トランペット　drums：ドラム　soft：ここでは音が小さい、穏やかな　nervous：緊張した　lesson：ここでは教訓　experience：経験",
+      "figure_spec": "",
+      "questions": [
+        {
+          "id": "4-1",
+          "points": 1,
+          "type": "term",
+          "prompt": "第2段落の [A: think] を、文の意味が通るように適切な形に変えて書きなさい。",
+          "choices": [],
+          "answer": "thinking",
+          "explanation": "was thinking で過去進行形を作る。自分の演奏部分のことだけを考えていたという意味。",
+          "scoring": ""
+        },
+        {
+          "id": "4-2",
+          "points": 2,
+          "type": "term",
+          "prompt": "第6段落の [C: learn] を、文の意味が通るように適切な形に変えて書きなさい。",
+          "choices": [],
+          "answer": "learned / learnt",
+          "explanation": "have + 過去分詞で現在完了形を作る。learned と learnt はどちらも正しい過去分詞である。",
+          "scoring": ""
+        },
+        {
+          "id": "4-3",
+          "points": 2,
+          "type": "describe",
+          "prompt": "次の質問に、本文の内容に合うように主語と動詞を含む英文で答えなさい。\nWhen did Kenta start playing the trumpet?",
+          "choices": [],
+          "answer": "He started playing it when he was in his first year of junior high school.",
+          "explanation": "第1段落の I started playing the trumpet when I was in my first year of junior high school. が根拠。質問に合わせて主語を変える。",
+          "scoring": "【2点】□ 中学校1年生のときという内容が正しい：1点。□ 主語と動詞を含む意味の通る英文：1点。\n許容例：He started playing the trumpet in his first year of junior high school. / He was in his first year of junior high school when he started playing it.\nNG例：Two years ago. は求める時期を明確に示さず、主語と動詞もないため0点。In his first year of junior high school. は内容点1点のみ。"
+        },
+        {
+          "id": "4-4",
+          "points": 2,
+          "type": "describe",
+          "prompt": "次の質問に、本文の内容に合うように主語と動詞を含む英文で答えなさい。\nHow many times did Kenta and Riku practice the same part on the day after they talked?",
+          "choices": [],
+          "answer": "They practiced it three times.",
+          "explanation": "第4段落の We practiced the same part three times. が根拠。",
+          "scoring": "【2点】□ 3回という内容が正しい：1点。□ 主語と動詞を含む意味の通る英文：1点。\n許容例：They practiced the same part three times. / Kenta and Riku practiced it three times.\nNG例：Three times. は内容点1点のみ。They practiced it twice. は回数が誤っているため0点。"
+        },
+        {
+          "id": "4-5",
+          "points": 1,
+          "type": "choice",
+          "prompt": "第3段落の [B] に入る最も適切な語を選びなさい。",
+          "choices": [
+            "ア However",
+            "イ First",
+            "ウ For example",
+            "エ Finally"
+          ],
+          "answer": "ア",
+          "explanation": "それぞれの音は大切だが、そろわないと美しく聞こえないという対比を表す。",
+          "scoring": ""
+        },
+        {
+          "id": "4-6",
+          "points": 2,
+          "type": "choice",
+          "prompt": "第6段落の [D] に入る最も適切な語を選びなさい。",
+          "choices": [
+            "ア what",
+            "イ who",
+            "ウ that",
+            "エ where"
+          ],
+          "answer": "ウ",
+          "explanation": "tell + 人 + that + 主語・動詞で「人に〜ということを伝える」を表す。",
+          "scoring": ""
+        },
+        {
+          "id": "4-7",
+          "points": 2,
+          "type": "describe",
+          "prompt": "第2段落で、陸が健太にしてほしいと頼んだことは何ですか。また、そのとき健太は何についてだけ考えていましたか。それぞれ日本語で書きなさい。",
+          "choices": [],
+          "answer": "頼んだこと：陸のドラムの音を聞くこと。\n健太が考えていたこと：自分の演奏する部分のこと。",
+          "explanation": "第2段落の please listen to my sound と I was only thinking about my own part が根拠。",
+          "scoring": "【2点】□ 陸の音・ドラムの音を聞くこと：1点。□ 自分の演奏部分だけを考えていたこと：1点。\n許容例：陸の演奏をよく聞く、自分のパートのこと。\nNG例：もっと速く演奏すること、演奏会の日程を考えること。"
+        },
+        {
+          "id": "4-8",
+          "points": 2,
+          "type": "describe",
+          "prompt": "第6段落で、健太は演奏するうえで何が大切だと学びましたか。自分の音と他の人の音の両方に触れて、日本語で書きなさい。",
+          "choices": [],
+          "answer": "自分がよい音を出すことだけでなく、他の人の演奏を聞くことも大切だということ。",
+          "explanation": "第6段落の Playing music is not just about making a good sound by myself. It is also about listening to other people. が根拠。",
+          "scoring": "【2点】□ 自分がよい音を出すこと・自分の演奏：1点。□ 他の人の音や演奏を聞くこと：1点。\n許容例：自分の演奏と同じように、仲間の演奏を聞くことも重要である。\nNG例：誰よりも上手に演奏すること。自分の音だけを聞くこと。他の人の演奏を聞くことだけを書いた場合は1点。"
+        },
+        {
+          "id": "4-9",
+          "points": 2,
+          "type": "choice",
+          "prompt": "本文の内容と一致する英文を1つ選びなさい。",
+          "choices": [
+            "ア Kenta could make a good trumpet sound when he first started playing.",
+            "イ Mr. Mori asked Kenta to practice alone near the door.",
+            "ウ Riku was too angry to practice with Kenta again.",
+            "エ Kenta listened to the sounds around him during the concert."
+          ],
+          "answer": "エ",
+          "explanation": "第5段落の I remembered our practice and listened to the sounds around me. と一致する。アは第1段落、イは第3段落、ウは第4段落の内容に反する。",
+          "scoring": ""
+        }
+      ]
+    }
+  ]
+};
+var LABELS = ["ア","イ","ウ","エ"];
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function nl2br(s){return esc(s).replace(/\n/g,"<br>");}
+/* 選択肢シャッフル: 元の選択肢（先頭の記号を除く）を並べ替え、正答記号を更新 */
+function shuffled(q, seed, majorNo, idx){
+  var items = q.choices.map(function(c){ return {text:c.replace(/^[アイウエ]\s*/,""), orig:c.charAt(0)}; });
+  var rnd = mulberry32(seed*100003 + majorNo*1009 + idx*37 + 11);
+  for(var i=items.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=items[i]; items[i]=items[j]; items[j]=t; }
+  var ansLabel = "";
+  items.forEach(function(it,k){ it.label = LABELS[k]; if(it.orig===q.answer) ansLabel = LABELS[k]; });
+  return {items:items, answer:ansLabel};
+}
+function majorByNo(n){ return DATA.majors.filter(function(m){return m.no===n;})[0]; }
+function qById(m,id){ return m.questions.filter(function(q){return q.id===id;})[0]; }
+function qIndex(m,id){ return m.questions.findIndex(function(q){return q.id===id;}); }
+
+function headHTML(kind, seed){
+  return '<div class="head"><div><div class="title">英語 予想テスト'+(kind==="a"?"（解答・採点基準）":"")+'</div>'
+    + '<div class="sub">静岡県公立高校入試 形式　50分・50点　セット番号 '+seed+'</div></div>'
+    + (kind==="q" ? '<div class="namebox"><span>名前</span><span class="score">／50点</span></div>' : '')
+    + '</div>';
+}
+function footHTML(seed, page, total){
+  return '<div class="foot"><span>静岡県公立高校入試 英語 予想テスト（オリジナル問題）</span><span>セット '+seed+'　'+page+' / '+total+' ページ</span></div>';
+}
+function choicesHTML(sh, one){
+  return '<div class="choices'+(one?' one':'')+'">'
+    + sh.items.map(function(it){ return '<div>'+it.label+'　'+esc(it.text)+'</div>'; }).join("") + '</div>';
+}
+function itemHead(q, label){
+  return '<div class="item"><span class="no">'+label+'</span>（'+q.points+'点）'+nl2br(q.prompt);
+}
+/* --- 図: Tシャツ / 箱 --- */
+function tshirtSVG(text){
+  var blue = text.indexOf("青")>=0, bird = text.indexOf("鳥")>=0;
+  var fill = blue ? "#7aa7d9" : "#ffffff";
+  var s = '<svg width="96" height="64" viewBox="0 0 120 86">';
+  s += '<path d="M38 12 L18 26 L30 40 L38 34 L38 76 L82 76 L82 34 L90 40 L102 26 L82 12 Q60 24 38 12 Z" fill="'+fill+'" stroke="#1a1a1a" stroke-width="1.6"/>';
+  if(bird){
+    s += '<path d="M42 66 L52 54 Q50 42 62 40 Q66 32 74 34 L84 38 L75 42 Q78 54 68 60 Q54 68 42 66 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>';
+    s += '<path d="M54 52 Q62 46 68 50 Q62 58 54 56 Z" fill="#cfe3f2" stroke="#1a1a1a" stroke-width="1"/>';
+    s += '<circle cx="71" cy="38" r="1.8" fill="#1a1a1a"/>';
+  } else {
+    s += '<path d="M60 40 L64 51 L76 51 L66 58 L70 70 L60 62 L50 70 L54 58 L44 51 L56 51 Z" fill="#f4c542" stroke="#1a1a1a" stroke-width="1.2"/>';
+  }
+  return s + '</svg>';
+}
+function boxesSVG(n){
+  var s = '<svg width="124" height="44" viewBox="0 0 150 62">';
+  for(var i=0;i<n;i++){
+    var col=i%5, row=Math.floor(i/5), x=8+col*28, y=6+row*28;
+    s += '<rect x="'+x+'" y="'+y+'" width="22" height="22" fill="#e8dcc3" stroke="#1a1a1a" stroke-width="1.3"/>';
+    s += '<line x1="'+x+'" y1="'+(y+7)+'" x2="'+(x+22)+'" y2="'+(y+7)+'" stroke="#1a1a1a" stroke-width="1"/>';
+    s += '<line x1="'+(x+11)+'" y1="'+y+'" x2="'+(x+11)+'" y2="'+(y+7)+'" stroke="#1a1a1a" stroke-width="1"/>';
+  }
+  return s + '</svg>';
+}
+function figGridHTML(sh, kind){
+  return '<div class="figgrid">' + sh.items.map(function(it){
+    var fig = kind==="shirt" ? tshirtSVG(it.text) : boxesSVG(parseInt(it.text,10));
+    return '<div class="figcell"><div class="lab">'+it.label+'</div>'+fig+'<div class="cap">'+esc(it.text)+'</div></div>';
+  }).join("") + '</div>';
+}
+function ruledHTML(lines){
+  var s='<div class="ruled">'; for(var i=0;i<lines;i++) s+='<div></div>'; return s+'</div>';
+}
+function stemHTML(m){
+  /* 語注を分離 */
+  var parts = m.stem.split("\n\n【語注】");
+  var body = parts[0], vocab = parts[1] || "";
+  var lines = body.split("\n");
+  var out = '<div class="stem">';
+  lines.forEach(function(ln){
+    if(!ln.trim()) return;
+    var mm = ln.match(/^(Misaki|Ben):\s*(.*)$/);
+    if(mm) out += '<div class="dlg"><b>'+mm[1]+':</b>'+esc(mm[2])+'</div>';
+    else out += '<p>'+esc(ln)+'</p>';
+  });
+  if(vocab) out += '<div class="vocab">【語注】'+esc(vocab)+'</div>';
+  return out + '</div>';
+}
+
+/* ================= 問題ページ ================= */
+function questionPages(seed){
+  var pages = [];
+  var m1=majorByNo(1), m2=majorByNo(2), m3=majorByNo(3), m4=majorByNo(4);
+  /* --- p1 大問1 --- */
+  var p = headHTML("q",seed);
+  p += '<h3 class="q">1　放送による問題<span class="pts">（14点）</span></h3>';
+  p += '<div class="stem"><p>(1) 放送を聞いて、A〜Dの質問の答えとして最も適切なものをア〜エから選び、記号を書きなさい。会話と質問は2回ずつ読まれます。</p></div>';
+  ["1-1","1-2","1-3","1-4"].forEach(function(id){
+    var q=qById(m1,id), sh=shuffled(q,seed,1,qIndex(m1,id));
+    p += itemHead(q, id.split("-")[1]+".") + '<span class="ansbox"></span>';
+    if(id==="1-1") p += figGridHTML(sh,"shirt");
+    else if(id==="1-4") p += figGridHTML(sh,"box");
+    else p += choicesHTML(sh,false);
+    p += '</div>';
+  });
+  p += '<div class="stem"><p>(2) まず質問1〜3が読まれ、次にスピーチが2回読まれます。質問の答えになるように、空欄に入る語句を書きなさい。</p></div>';
+  ["1-5","1-6","1-7"].forEach(function(id){
+    var q=qById(m1,id);
+    var prompt = q.prompt.replace(/\(\s+\)/g,"(　　　　　　)");
+    p += '<div class="item"><span class="no">'+id.split("-")[1]+'.</span>（'+q.points+'点）'+nl2br(prompt)+'</div>';
+  });
+  pages.push(p);
+  /* --- p2 大問2 本文＋2-1〜2-8 --- */
+  p = headHTML("q",seed);
+  p += '<h3 class="q">2　対話文読解・英作文<span class="pts">（16点）</span></h3>';
+  p += stemHTML(m2);
+  ["2-1","2-2","2-3"].forEach(function(id){
+    var q=qById(m2,id);
+    p += itemHead(q, id.split("-")[1]+".");
+    if(q.type==="choice"){
+      var sh=shuffled(q,seed,2,qIndex(m2,id));
+      p += '<span class="ansbox"></span>' + choicesHTML(sh, q.choices.some(function(c){return c.length>34;}));
+    } else if(id==="2-6"){
+      p += ruledHTML(1);
+    } else if(id==="2-7"){
+      p += '<div>I want <span class="ansline" style="min-width:110mm"></span> .</div>';
+    }
+    p += '</div>';
+  });
+  pages.push(p);
+  /* --- p3 日記＋2-9〜2-11＋大問3 --- */
+  p = headHTML("q",seed);
+  p += '<div class="small">大問2の続き（本文は前のページ）</div>';
+  ["2-4","2-5","2-6","2-7","2-8"].forEach(function(id){
+    var q=qById(m2,id);
+    p += itemHead(q, id.split("-")[1]+".");
+    if(q.type==="choice"){
+      var sh=shuffled(q,seed,2,qIndex(m2,id));
+      p += '<span class="ansbox"></span>' + choicesHTML(sh, q.choices.some(function(c){return c.length>34;}));
+    } else if(id==="2-6"){
+      p += ruledHTML(1);
+    } else if(id==="2-7"){
+      p += '<div>I want <span class="ansline" style="min-width:110mm"></span> .</div>';
+    }
+    p += '</div>';
+  });
+  p += '<div class="diary"><div class="dtitle">美咲の日記（9・10で使う）</div>'
+     + 'Today, Ben and I decided to make a big tree with colored paper for our school festival. '
+     + 'Our classmates will make [F] leaves in all. Visitors can make leaves, too. '
+     + 'Ben will bring the paper to our classroom [G].</div>';
+  ["2-9","2-10"].forEach(function(id){
+    var q=qById(m2,id), sh=shuffled(q,seed,2,qIndex(m2,id));
+    p += itemHead(q, id.split("-")[1]+".") + '<span class="ansbox"></span>' + choicesHTML(sh,false) + '</div>';
+  });
+  var q211=qById(m2,"2-11");
+  p += itemHead(q211,"11.") + ruledHTML(3) + '</div>';
+  pages.push(p);
+  /* --- p4 大問4 本文 --- */
+  p = headHTML("q",seed);
+  p += '<h3 class="q">3　絵はがきの英作文<span class="pts">（4点）</span></h3>';
+  p += '<div class="stem"><p>あなたは中学生の春（Haru）です。先週の日曜日、学校の合唱発表会に参加しました。海外に住む友達のエミリー（Emily）に、そのときのことと今後の気持ちを伝える絵はがきを書きます。次の日本語メモの2つの内容を、どちらも含めて2文以上の英語で書きなさい。</p>'
+     + '<p>【日本語メモ】<br>・先週の日曜日、クラスのみんなと歌って楽しかった。<br>・来年もその発表会に参加したい。</p></div>';
+  p += '<div class="postcard"><div>Dear Emily,</div>' + ruledHTML(4)
+     + '<div style="text-align:right">Your friend,<br>Haru</div></div>';
+  p += '<h3 class="q">4　物語文読解<span class="pts">（16点）</span></h3>';
+  p += stemHTML(m4);
+  pages.push(p);
+  /* --- p5 大問4 設問 --- */
+  p = headHTML("q",seed);
+  p += '<div class="small">大問4の設問（本文は前のページ）</div>';
+  m4.questions.forEach(function(q){
+    p += itemHead(q, q.id.split("-")[1]+".");
+    if(q.type==="choice"){
+      var sh=shuffled(q,seed,4,qIndex(m4,q.id));
+      p += '<span class="ansbox"></span>' + choicesHTML(sh, q.choices.some(function(c){return c.length>30;}));
+    } else if(q.id==="4-1"||q.id==="4-2"){
+      p += '<div><span class="ansline"></span></div>';
+    } else {
+      p += ruledHTML(2);
+    }
+    p += '</div>';
+  });
+  pages.push(p);
+  return pages;
+}
+
+/* ================= 解答ページ ================= */
+function answerItemHTML(m, q, seed){
+  var ans = q.answer;
+  if(q.type==="choice") ans = shuffled(q,seed,m.no,qIndex(m,q.id)).answer;
+  var s = '<div class="item"><span class="no">'+q.id+'</span>（'+q.points+'点）<span class="ans">'+nl2br(ans)+'</span>'
+        + '<div class="small">'+nl2br(q.explanation)+'</div>';
+  if(q.scoring) s += '<div class="partial"><b>採点チェックリスト</b>\n'+esc(q.scoring)+'</div>';
+  return s + '</div>';
+}
+function answerPages(seed){
+  var pages=[];
+  var m1=majorByNo(1), m2=majorByNo(2), m3=majorByNo(3), m4=majorByNo(4);
+  var scriptParts = m1.stem.split("(2) 質問1〜3を先に1回読み、その後スピーチを2回読む。");
+  var p = headHTML("a",seed);
+  p += '<table class="score"><tr><th>大問</th><th>1 リスニング</th><th>2 対話文</th><th>3 絵はがき</th><th>4 物語文</th><th>合計</th></tr>'
+     + '<tr><td>配点</td><td>14</td><td>16</td><td>4</td><td>16</td><td>50</td></tr>'
+     + '<tr><td>得点</td><td></td><td></td><td></td><td></td><td></td></tr></table>';
+  p += '<h3 class="q">1　放送による問題<span class="pts">（14点）</span></h3>';
+  m1.questions.forEach(function(q){ p += answerItemHTML(m1,q,seed); });
+  p += '<div class="small">放送台本 (1)（読み上げ用。話者名は読まない）</div><div class="script">'
+     + esc(scriptParts[0].replace("【放送台本・解答側専用】\n\n","")) + '</div>';
+  pages.push(p);
+  p = headHTML("a",seed);
+  p += '<div class="small">放送台本 (2)（質問1〜3を先に1回、スピーチを2回読む）</div><div class="script">'
+     + esc("(2) 質問1〜3を先に1回読み、その後スピーチを2回読む。" + (scriptParts[1]||"")) + '</div>';
+  p += '<h3 class="q">2　対話文読解・英作文<span class="pts">（16点）</span></h3>';
+  m2.questions.forEach(function(q){ p += answerItemHTML(m2,q,seed); });
+  pages.push(p);
+  p = headHTML("a",seed);
+  p += '<h3 class="q">3　絵はがきの英作文<span class="pts">（4点）</span></h3>';
+  m3.questions.forEach(function(q){ p += answerItemHTML(m3,q,seed); });
+  p += '<h3 class="q">4　物語文読解<span class="pts">（16点）</span></h3>';
+  m4.questions.forEach(function(q){ p += answerItemHTML(m4,q,seed); });
+  pages.push(p);
+  return pages;
+}
+
+function renderSet(seed){
+  return {q: questionPages(seed), a: answerPages(seed)};
+}
+function render(){
+  var seed = Math.max(1, parseInt(document.getElementById("seed").value,10)||1);
+  var count = parseInt(document.getElementById("count").value,10);
+  var sets = [];
+  for(var i=0;i<count;i++) sets.push({seed:seed+i, pages:renderSet(seed+i)});
+  var html = "";
+  sets.forEach(function(s){
+    s.pages.q.forEach(function(pg,idx){
+      html += '<div class="sheet question">'+pg+footHTML(s.seed,idx+1,s.pages.q.length+s.pages.a.length)+'</div>';
+    });
+  });
+  sets.forEach(function(s){
+    s.pages.a.forEach(function(pg,idx){
+      html += '<div class="sheet answer">'+pg+footHTML(s.seed,s.pages.q.length+idx+1,s.pages.q.length+s.pages.a.length)+'</div>';
+    });
+  });
+  document.getElementById("pages").innerHTML = html;
+}
+
+/* ================= リスニング再生 ================= */
+var SCRIPT1 = [
+  {label:"A", lines:[["Girl","What shall we put on our class T-shirts?"],["Boy","How about a picture of a star?"],["Girl","I like the picture of a bird better. How much is a T-shirt?"],["Boy","The white one is eight hundred yen, and the blue one is one thousand yen."],["Girl","Let's choose the blue one with a bird."],["Boy","OK."],["Q","Which T-shirt will they choose?"]]},
+  {label:"B", lines:[["Boy","When is our next tennis club meeting?"],["Girl","It was on Tuesday, but our teacher changed the day."],["Boy","Is it on Wednesday now?"],["Girl","No. It's on Thursday. Please come to the tennis court at four."],["Boy","All right."],["Q","When will the tennis club meeting start?"]]},
+  {label:"C", lines:[["Girl","Dad, can you come to our school concert on Saturday?"],["Man","Yes. Does it start at ten?"],["Girl","The doors open at ten, but the concert starts thirty minutes later."],["Man","Where is it?"],["Girl","In the school gym."],["Q","Where and when will the concert start?"]]},
+  {label:"D", lines:[["Boy","We need some things for the school festival."],["Girl","We already have ten pencils and six boxes."],["Boy","Do we have any scissors?"],["Girl","Yes, we have four pairs of scissors. But we need three more boxes."],["Boy","I'll bring them tomorrow."],["Q","How many boxes will the boy bring tomorrow?"]]}
+];
+var SCRIPT2_Q = ["Question 1. What does Yui enjoy doing in the art club?",
+  "Question 2. Where did the club members show their pictures last Sunday?",
+  "Question 3. Why does Yui want to make more pictures of animals?"];
+var SCRIPT2_SPEECH = "Hello, everyone. I'm Yui. I'm a member of the art club. We meet three times a week after school. "
+  + "I enjoy drawing animals in the club. Last Sunday, we showed our pictures at the town library. "
+  + "Many people came to see them. A little boy stopped in front of my picture of a cat. "
+  + "He smiled and said that he liked it very much. I was really happy. "
+  + "I want to make more pictures of animals because they make children happy. Thank you for listening.";
+var PITCH = {Girl:1.25, Boy:0.9, Man:0.75, Q:1.0, Yui:1.15};
+function pickVoice(){
+  var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  return vs.filter(function(v){return v.lang==="en-US";})[0]
+      || vs.filter(function(v){return v.lang && v.lang.indexOf("en")===0;})[0] || null;
+}
+function speakQueue(items, doneMsg){
+  var status = document.getElementById("listenstatus");
+  if(!window.speechSynthesis){ status.textContent = "このブラウザは音声再生（speechSynthesis）に対応していません。解答ページの台本を読み上げてください。"; return; }
+  speechSynthesis.cancel();
+  var voice = pickVoice(), total = items.length, done = 0;
+  status.textContent = "再生中…（0 / "+total+"）";
+  items.forEach(function(it){
+    var u = new SpeechSynthesisUtterance(it.text);
+    u.lang = "en-US"; u.rate = 0.9; u.pitch = PITCH[it.who] || 1.0;
+    if(voice) u.voice = voice;
+    u.onend = function(){ done++; status.textContent = done>=total ? doneMsg : "再生中…（"+done+" / "+total+"）"; };
+    u.onerror = function(){ status.textContent = "再生でエラーが発生しました。もう一度ボタンを押すか、台本を読み上げてください。"; };
+    speechSynthesis.speak(u);
+  });
+}
+function playPart1(){
+  var items = [];
+  SCRIPT1.forEach(function(conv){
+    for(var r=0;r<2;r++) conv.lines.forEach(function(ln){ items.push({who:ln[0], text:ln[1]}); });
+  });
+  speakQueue(items, "(1) の再生が終わりました。");
+}
+function playPart2(){
+  var items = SCRIPT2_Q.map(function(t){ return {who:"Q", text:t}; });
+  for(var r=0;r<2;r++) items.push({who:"Yui", text:SCRIPT2_SPEECH});
+  speakQueue(items, "(2) の再生が終わりました。");
+}
+
+/* ================= 自己検算 ================= */
+function wordCount(s){ return s.trim().split(/\s+/).length; }
+function selfTest(){
+  var errs = [];
+  var declared = DATA.majors.map(function(m){return m.points;}).join("/");
+  if(declared!=="14/16/4/16") errs.push("大問配点 "+declared);
+  var total = 0, nq = 0, ids = {};
+  DATA.majors.forEach(function(m){
+    var s = m.questions.reduce(function(a,q){return a+q.points;},0);
+    if(s!==m.points) errs.push("大問"+m.no+"配点 "+s+"≠"+m.points);
+    total += s; nq += m.questions.length;
+    m.questions.forEach(function(q){ if(ids[q.id]) errs.push("id重複 "+q.id); ids[q.id]=1; });
+  });
+  if(total!==50) errs.push("合計 "+total);
+  if(nq!==28) errs.push("小問数 "+nq);
+  var basic = wordCount("We should smile and talk to the visitors first. They will feel happy and want to join us.");
+  var adv = wordCount("Let's show shy visitors how to make a leaf because it will help them join our activity without feeling worried.");
+  if(basic!==18 || adv!==20) errs.push("模範語数 "+basic+"/"+adv);
+  for(var seed=1; seed<=300; seed++){
+    var r = renderSet(seed);
+    if(r.q.length!==5 || r.a.length!==3) { errs.push("seed"+seed+" ページ数 "+r.q.length+"+"+r.a.length); break; }
+    var all = r.q.join("") + r.a.join("");
+    if(all.indexOf("NaN")>=0 || all.indexOf("undefined")>=0) { errs.push("seed"+seed+" NaN/undefined"); break; }
+    var bad = false;
+    DATA.majors.forEach(function(m){ m.questions.forEach(function(q,idx){
+      if(q.type==="choice"){
+        var sh = shuffled(q,seed,m.no,idx);
+        if(LABELS.indexOf(sh.answer)<0) bad = true;
+        var texts = sh.items.map(function(it){return it.text;}).sort().join("|");
+        var orig = q.choices.map(function(c){return c.replace(/^[アイウエ]\s*/,"");}).sort().join("|");
+        if(texts!==orig) bad = true;
+      }
+    });});
+    if(bad) { errs.push("seed"+seed+" 選択肢シャッフル異常"); break; }
+  }
+  var b = document.getElementById("testbanner");
+  b.style.display = "block";
+  if(errs.length===0){
+    b.textContent = "自己検算PASS：セット番号1〜300で配点50点（大問別14/16/4/16）・小問28問・1セット問題5ページ＋解答3ページ・選択肢シャッフルと正答記号の一致・NaNなし・英作文模範の語数（基本例18語／発展例20語、15語以上）を確認しました。";
+  } else {
+    b.style.background = "#fde8e8"; b.style.borderColor = "#c33";
+    b.textContent = "自己検算で問題を検出：" + errs.join(" / ");
+  }
+}
+
+document.getElementById("seed").addEventListener("change", render);
+document.getElementById("count").addEventListener("change", render);
+document.getElementById("regen").addEventListener("click", function(){
+  document.getElementById("seed").value = 1 + Math.floor(Math.random()*9999);
+  render();
+});
+document.querySelectorAll("[data-print-btn]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.body.setAttribute("data-print", btn.getAttribute("data-print-btn"));
+    window.print();
+  });
+});
+document.getElementById("play1").addEventListener("click", playPart1);
+document.getElementById("play2").addEventListener("click", playPart2);
+document.getElementById("stopplay").addEventListener("click", function(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  document.getElementById("listenstatus").textContent = "停止しました。";
+});
+if(window.speechSynthesis && speechSynthesis.onvoiceschanged!==undefined){
+  speechSynthesis.onvoiceschanged = function(){};
+}
+render();
+selfTest();
+</script>
+</body>
+</html>
