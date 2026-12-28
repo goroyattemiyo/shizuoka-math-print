@@ -1621,7 +1621,15 @@ function pickVoice(){
 function speakQueue(items, doneMsg){
   var status = document.getElementById("listenstatus");
   if(!window.speechSynthesis){ status.textContent = "このブラウザは音声再生（speechSynthesis）に対応していません。解答ページの台本を読み上げてください。"; return; }
-  speechSynthesis.cancel();
+  if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+  // 長い1発話はChrome系で途中で止まることがあるため、文単位に割ってから積む
+  var splitItems = [];
+  items.forEach(function(it){
+    var guarded = it.text.replace(/\b(Mr|Mrs|Ms|Dr)\./g, "$1\u0001");
+    var parts = guarded.match(/[^.!?]+[.!?]+["']?\s*|[^.!?]+$/g) || [guarded];
+    parts.forEach(function(t){ t = t.replace(/\u0001/g, ".").trim(); if(t) splitItems.push({who:it.who, text:t}); });
+  });
+  items = splitItems;
   var voice = pickVoice(), total = items.length, done = 0;
   status.textContent = "再生中…（0 / "+total+"）";
   items.forEach(function(it){
