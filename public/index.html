@@ -25,47 +25,467 @@
   .note{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-top:22px;
     font-size:13.5px; line-height:1.8; }
   .note h2{ font-size:15px; margin:0 0 6px; color:var(--accent); }
+  /* ===== プリント作成（教科横断） ===== */
+  .builder{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-top:22px; }
+  .builder h2{ font-size:18px; margin:0 0 4px; color:var(--accent); }
+  .builder .desc{ font-size:13.5px; line-height:1.7; margin:0 0 12px; }
+  .builder .controls{ display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; background:#f2f6fa;
+    border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:12px; font-size:13.5px; }
+  .builder .controls label{ font-weight:bold; }
+  .builder .controls input[type=number]{ width:72px; padding:4px 6px; font-size:14px; }
+  .builder button{ font-size:13px; padding:5px 12px; border:1px solid #9db8cc; background:#fff; border-radius:6px; cursor:pointer; }
+  .builder button:hover:not(:disabled){ background:#e8f1f8; }
+  .builder button:disabled{ opacity:.45; cursor:not-allowed; }
+  .builder button.primary{ background:var(--accent); color:#fff; border-color:var(--accent); font-weight:bold; }
+  .builder .summary{ font-weight:bold; }
+  .builder .listen-note{ display:none; font-size:13px; background:#fff8e6; border:1px solid #e3cf8f;
+    border-radius:8px; padding:8px 12px; margin-bottom:12px; line-height:1.6; }
+  .subj{ border:1px solid var(--line); border-left:5px solid var(--c,#999); border-radius:8px; padding:10px 14px; margin-bottom:12px; }
+  .subj-head{ display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
+  .subj-head h3{ margin:0; font-size:16px; color:var(--c,#333); }
+  .subj-head .stat{ font-size:12.5px; color:#555; }
+  .subj-head .spacer{ flex:1; }
+  .subj .loading{ font-size:13px; color:#666; padding:8px 0 2px; }
+  .subj .failed{ font-size:13px; color:#a33; padding:8px 0 2px; line-height:1.6; }
+  .major{ margin-top:10px; }
+  .major-head{ display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-size:13.5px; font-weight:bold;
+    background:#f7f9fb; border-radius:5px; padding:4px 8px; }
+  .major-head button{ font-size:11.5px; padding:2px 8px; }
+  .qlist{ display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:2px 18px; margin:6px 0 2px; }
+  .qlist label{ display:flex; gap:6px; align-items:flex-start; font-size:13px; line-height:1.45; padding:3px 4px; border-radius:4px; cursor:pointer; }
+  .qlist label:hover{ background:#f2f6fa; }
+  .qlist input{ margin-top:2px; flex:none; }
+  .qlist .qid{ font-weight:bold; flex:none; }
+  .qlist .qmeta{ flex:none; color:#666; font-size:12px; white-space:nowrap; }
+  .qlist .qlabel{ color:#333; }
+  .hidden-frames{ display:none; }
+  #printArea{ display:none; }
+  body.preview #printArea{ display:block; max-width:210mm; margin:18px auto; background:#fff;
+    box-shadow:0 2px 10px rgba(0,0,0,.18); padding:12mm; }
+  .cross-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:14px;
+    border-bottom:2.5px solid #1a1a1a; padding-bottom:5px; margin-bottom:10px;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif; color:#1a1a1a; }
+  .cross-head .t{ font-size:16pt; font-weight:bold; }
+  .cross-head .s{ font-size:10pt; margin-top:2px; }
+  .cross-head .boxes{ display:flex; gap:8px; font-size:10.5pt; flex:none; }
+  .cross-head .boxes span{ border:1px solid #1a1a1a; padding:3px 10px; min-width:34mm; }
+  .cross-head .boxes span.score{ min-width:22mm; text-align:right; }
+  @media print{
+    @page{ size:A4; margin:10mm; }
+    body{ background:#fff; }
+    .wrap{ display:none; }
+    #printArea, body.preview #printArea{ display:block; max-width:none; margin:0; padding:0; box-shadow:none; background:#fff; }
+    .cross-part + .cross-part{ page-break-before:always; break-before:page; }
+    .cross-subject + .cross-subject{ page-break-before:always; break-before:page; }
+    .cross-subject .eigo-sheet:last-child,
+    .cross-subject .shakai-sheet:last-child{ page-break-after:auto !important; break-after:auto !important; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>静岡県公立高校入試 予想テスト（印刷用）</h1>
   <p class="lead">静岡県公立高校入試（各教科50分・50点）の大問の並びと配点に合わせた<b>オリジナル予想テスト</b>です（過去問の転載ではありません）。
-  教科を選ぶと、セット番号・人数分を指定して、問題用紙と解答・採点基準をA4で印刷できます。複数人で同時に解くときは、人数分を選ぶと数値や選択肢の並びが1人ずつ違う問題用紙が出ます（解答は最後にまとまります）。</p>
+  教科を選ぶと、セット番号・人数分を指定して、問題用紙と解答・採点基準をA4で印刷できます。複数人で同時に解くときは、人数分を選ぶと数値や選択肢の並びが1人ずつ違う問題用紙が出ます（解答は最後にまとまります）。各教科ページには、テスト形式とは別に好きな問題だけを選んで印刷できる<b>問題選択モード</b>もあります。国語・英語・理科・社会は本文・題材が2周期分あり、セット番号で周期が切り替わります。</p>
 
   <div class="grid">
     <a class="card" href="kokugo.html" style="--c:#b5541d">
       <h2>国語<span class="badge ok">公開中</span></h2>
       <div class="form">50分・50点・大問5題</div>
-      <p>小説15／説明文13／原稿・表現9／古文7／条件作文6。記述だけで22点分あるのが静岡の特徴です。</p>
+      <p>小説15／説明文13／原稿・表現9／古文7／条件作文6。記述だけで22点分あるのが静岡の特徴です。本文2周期分で、セット番号で切り替わります。問題選択モードあり。</p>
     </a>
     <a class="card" href="math.html" style="--c:#0b5fa5">
       <h2>数学<span class="badge ok">公開中</span></h2>
       <div class="form">50分・50点・大問7題</div>
-      <p>計算12／小問6／方程式5／空間図形7／データ3／関数8／平面図形9。セット番号で数値と型が切り替わります。</p>
+      <p>計算12／小問6／方程式5／空間図形7／データ3／関数8／平面図形9。セット番号で数値と型が切り替わります。問題選択モードあり。</p>
     </a>
     <a class="card" href="eigo.html" style="--c:#6a3fa0">
       <h2>英語<span class="badge ok">公開中</span></h2>
       <div class="form">50分・50点・大問4題</div>
-      <p>リスニング14／対話文＋英作文16／絵はがき英作文4／物語文16。英語を書く問題が半分超です。リスニングは再生ボタン付きです。</p>
+      <p>リスニング14／対話文＋英作文16／絵はがき英作文4／物語文16。英語を書く問題が半分超です。本文2周期分で、セット番号で切り替わります。リスニングは再生ボタン付き。問題選択モードあり。</p>
     </a>
     <a class="card" href="rika.html" style="--c:#1c7a4d">
       <h2>理科<span class="badge ok">公開中</span></h2>
       <div class="form">50分・50点・大問6題</div>
-      <p>小問集合6＋生物・化学・地学・物理が各11。分野を捨てられない構成で、計算と記述で差がつきます。セット番号で計算の数値が切り替わります。</p>
+      <p>小問集合6＋生物・化学・地学・物理が各11。分野を捨てられない構成で、計算と記述で差がつきます。2周期分で、セット番号で周期と計算の数値が切り替わります。問題選択モードあり。</p>
     </a>
     <a class="card" href="shakai.html" style="--c:#8a6d1a">
       <h2>社会<span class="badge ok">公開中</span></h2>
       <div class="form">50分・50点・大問4題</div>
-      <p>日本の歴史18／日本の地理11〜12／世界9〜11／公民10〜11。資料読み取りと短い説明記述が中心です。</p>
+      <p>日本の歴史18／日本の地理11〜12／世界9〜11／公民10〜11。資料読み取りと短い説明記述が中心です。2周期分で、セット番号で周期と数値が切り替わります。問題選択モードあり。</p>
     </a>
   </div>
+
+  <section class="builder" id="builder">
+    <h2>プリント作成（教科横断）</h2>
+    <p class="desc">5教科の問題から、好きな問題だけを選んで1枚のプリントにできます。
+    「数学の計算＋理科の計算＋英語の英作文」のような組み合わせも可能です。
+    問題を選んで、印刷ボタンを押してください。教科ごとに改ページされ、「両方」では問題が全部先に、解答・採点基準が後にまとまります。セット番号を変えると、国語・英語・理科・社会の問題一覧もその周期のものに切り替わります（選択した問題は番号で引き継がれます）。</p>
+    <div class="controls">
+      <label for="crossSeed">セット番号</label>
+      <input type="number" id="crossSeed" value="1" min="1" step="1">
+      <button type="button" id="crossSeedBtn">数値を変える</button>
+      <span>|</span>
+      <button type="button" id="crossAllBtn">全体を全選択</button>
+      <button type="button" id="crossNoneBtn">全体を全解除</button>
+      <span class="summary" id="crossSummary">選択中：0問・0点</span>
+    </div>
+    <div class="listen-note" id="listenNote">英語のリスニング問題が選ばれています。音声の再生はこのページではできません。
+    <a href="eigo.html" target="_blank" rel="noopener">英語ページ</a>の問題選択モードで同じ問題を選んで再生してください（台本は解答・採点基準の側に印刷されます）。</div>
+    <div id="crossSubjects"></div>
+    <div class="controls">
+      <button type="button" class="primary" id="printQBtn" disabled>問題のみ印刷</button>
+      <button type="button" class="primary" id="printABtn" disabled>解答・採点のみ印刷</button>
+      <button type="button" class="primary" id="printBothBtn" disabled>両方印刷</button>
+      <button type="button" id="previewBtn" disabled>プレビュー</button>
+      <span class="summary" id="crossSummary2">選択中：0問・0点</span>
+    </div>
+  </section>
 
   <div class="note">
     <h2>使い方</h2>
     印刷はA4・余白「少なめ」推奨です。セット番号を変えると内容の違うテストになります。
-    途中を書く問題には解答欄があり、解答・採点基準には部分点の付け方（要素チェックリスト）まで書いてあります。白紙にしない練習に使ってください。国語・英語は現在、本文1周期分で、セット番号では選択肢の並びが変わります（本文の追加を予定しています）。
+    途中を書く問題には解答欄があり、解答・採点基準には部分点の付け方（要素チェックリスト）まで書いてあります。白紙にしない練習に使ってください。国語・英語・理科・社会は本文・題材が2周期分あり、セット番号で周期が切り替わります（理科・社会は計算の数値も切り替わります）。各教科ページの「問題選択モード」では、その教科の問題だけを選んで印刷できます。<br>「プリント作成」では、5教科の問題から好きな問題だけを選んで教科横断のプリントが作れます。セット番号は全教科共通で、変えると問題一覧がその周期のものに切り替わり、計算の数値や選択肢の並びも変わります。英語のリスニングを選んだ場合、音声再生は英語ページ側で行ってください。
   </div>
 </div>
+<div class="hidden-frames" id="crossFrames" aria-hidden="true"></div>
+<div id="printArea"></div>
+<script>
+(function(){
+  "use strict";
+  var SUBJECTS=[
+    {code:"kokugo", label:"国語", color:"#b5541d", file:"kokugo.html", local:"shizuoka-kokugo-print.html", cycles:2},
+    {code:"math",   label:"数学", color:"#0b5fa5", file:"math.html",   local:"shizuoka-math-print.html", cycles:0},
+    {code:"eigo",   label:"英語", color:"#6a3fa0", file:"eigo.html",   local:"shizuoka-eigo-print.html", cycles:2},
+    {code:"rika",   label:"理科", color:"#1c7a4d", file:"rika.html",   local:"shizuoka-rika-print.html", cycles:2},
+    {code:"shakai", label:"社会", color:"#8a6d1a", file:"shakai.html", local:"shizuoka-shakai-print.html", cycles:2}
+  ];
+  var TYPE_LABEL={term:"用語",choice:"選択",calc:"計算",describe:"説明記述",write:"記述"};
+  var state={}; /* code -> {api, questions:[], selected:{id:true}, status} */
+  SUBJECTS.forEach(function(s){ state[s.code]={def:s,api:null,frame:null,questions:[],selected:{},status:"loading"}; });
+
+  function esc(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function seed(){ return Math.max(1,parseInt(document.getElementById("crossSeed").value,10)||1); }
+  /* 周期数cyclesは教科側CYCLESの長さと一致させること（cycle 3追加時は3に） */
+  function cycleOf(s,sd){ return s.cycles?((sd-1)%s.cycles)+1:0; }
+  function listFor(s,sd){
+    var st=state[s.code];
+    /* 数学のlistQuestionsはseed引数を取らず自ページの入力欄を見るため、先に合わせる */
+    try{
+      var doc=st.frame && st.frame.contentDocument;
+      var inp=doc && doc.getElementById("seed");
+      if(inp) inp.value=sd;
+    }catch(e){}
+    return st.api.listQuestions(sd);
+  }
+  /* セット番号変更時: 全教科の問題一覧をそのseed（周期）で再取得して再描画。
+     選択状態は問題id単位で保持し、周期が変わっても同じidの選択は引き継ぐ。
+     現在の周期に無いidの選択は保持したまま、集計・印刷からは外れる。 */
+  function refreshLists(){
+    var sd=seed();
+    SUBJECTS.forEach(function(s){
+      var st=state[s.code];
+      if(st.status!=="ok"||!st.api) return;
+      try{
+        var qs=listFor(s,sd);
+        if(qs && qs.length){ st.questions=qs; renderSubject(s); }
+      }catch(e){}
+    });
+    refresh();
+  }
+  function cleanLabel(q){
+    var l=String(q.label||"").replace(/\s+/g," ").trim();
+    /* 英語のlabelは「1-1（2点・選択）本文…」形式なので先頭の重複を除く */
+    l=l.replace(new RegExp("^"+q.id.replace("-","\\-")+"（[^）]*）"),"");
+    return l;
+  }
+  function totals(){
+    var count=0,points=0,per={};
+    SUBJECTS.forEach(function(s){
+      var st=state[s.code],c=0,p=0;
+      st.questions.forEach(function(q){ if(st.selected[q.id]){ c++; p+=q.points; } });
+      per[s.code]={count:c,points:p}; count+=c; points+=p;
+    });
+    return {count:count,points:points,per:per};
+  }
+  function refresh(){
+    var t=totals();
+    var txt="選択中："+t.count+"問・"+t.points+"点";
+    document.getElementById("crossSummary").textContent=txt;
+    document.getElementById("crossSummary2").textContent=txt;
+    ["printQBtn","printABtn","printBothBtn","previewBtn"].forEach(function(id){
+      document.getElementById(id).disabled=(t.count===0);
+    });
+    SUBJECTS.forEach(function(s){
+      var cy=document.getElementById("cycle-"+s.code);
+      if(cy) cy.textContent=s.cycles?"（第"+cycleOf(s,seed())+"周期）":"";
+      var el=document.getElementById("stat-"+s.code);
+      if(!el) return;
+      var st=state[s.code];
+      if(st.status==="ok"){
+        el.textContent="全"+st.questions.length+"問中 "+t.per[s.code].count+"問・"+t.per[s.code].points+"点を選択中";
+      }
+    });
+    var listen=false;
+    state.eigo.questions.forEach(function(q){
+      if(state.eigo.selected[q.id] && q.majorNo===1) listen=true;
+    });
+    document.getElementById("listenNote").style.display=listen?"block":"none";
+  }
+  function setSelected(code,ids,on){
+    var st=state[code];
+    ids.forEach(function(id){ if(on) st.selected[id]=true; else delete st.selected[id]; });
+    var boxes=document.querySelectorAll('input[data-subj="'+code+'"]');
+    Array.prototype.forEach.call(boxes,function(b){ b.checked=!!st.selected[b.getAttribute("data-qid")]; });
+    refresh();
+  }
+
+  function renderSubject(s){
+    var st=state[s.code];
+    var host=document.getElementById("subj-"+s.code);
+    if(st.status==="loading"){
+      host.innerHTML='<div class="loading">問題一覧を読み込んでいます…</div>';
+      return;
+    }
+    if(st.status==="failed"){
+      host.innerHTML='<div class="failed">問題一覧を読み込めませんでした（'+esc(s.file)+'／'+esc(s.local)+
+        ' が見つからないか、読み込みに失敗しました）。この教科は選べませんが、他の教科はそのまま使えます。'+
+        '教科ページを直接開いて問題選択モードを使うこともできます。</div>';
+      return;
+    }
+    var majors=[],byNo={};
+    st.questions.forEach(function(q){
+      if(!byNo[q.majorNo]){ byNo[q.majorNo]={no:q.majorNo,title:q.majorTitle,qs:[]}; majors.push(byNo[q.majorNo]); }
+      byNo[q.majorNo].qs.push(q);
+    });
+    var html="";
+    majors.forEach(function(m){
+      var pts=m.qs.reduce(function(a,q){return a+q.points;},0);
+      html+='<div class="major"><div class="major-head"><span>大問'+m.no+'　'+esc(m.title)+
+        '（'+m.qs.length+'問・'+pts+'点）</span>'+
+        '<button type="button" data-act="major-all" data-subj="'+s.code+'" data-major="'+m.no+'">全選択</button>'+
+        '<button type="button" data-act="major-none" data-subj="'+s.code+'" data-major="'+m.no+'">全解除</button></div>'+
+        '<div class="qlist">';
+      m.qs.forEach(function(q){
+        var type=TYPE_LABEL[q.type]||q.type||"";
+        html+='<label><input type="checkbox" data-subj="'+s.code+'" data-qid="'+esc(q.id)+'"'+
+          (st.selected[q.id]?" checked":"")+'>'+
+          '<span class="qid">'+esc(q.id)+'</span>'+
+          '<span class="qmeta">'+q.points+'点'+(type?"・"+esc(type):"")+'</span>'+
+          '<span class="qlabel">'+esc(cleanLabel(q))+'</span></label>';
+      });
+      html+='</div></div>';
+    });
+    host.innerHTML=html;
+    Array.prototype.forEach.call(host.querySelectorAll("input[type=checkbox]"),function(b){
+      b.addEventListener("change",function(){
+        var code=b.getAttribute("data-subj"),id=b.getAttribute("data-qid");
+        if(b.checked) state[code].selected[id]=true; else delete state[code].selected[id];
+        refresh();
+      });
+    });
+    Array.prototype.forEach.call(host.querySelectorAll("button[data-act]"),function(b){
+      b.addEventListener("click",function(){
+        var code=b.getAttribute("data-subj"),no=parseInt(b.getAttribute("data-major"),10);
+        var ids=state[code].questions.filter(function(q){return q.majorNo===no;})
+          .map(function(q){return q.id;});
+        setSelected(code,ids,b.getAttribute("data-act")==="major-all");
+      });
+    });
+    refresh();
+  }
+
+  function buildShell(){
+    var host=document.getElementById("crossSubjects");
+    host.innerHTML=SUBJECTS.map(function(s){
+      return '<div class="subj" style="--c:'+s.color+'">'+
+        '<div class="subj-head"><h3>'+s.label+'<span id="cycle-'+s.code+'"></span></h3>'+
+        '<span class="stat" id="stat-'+s.code+'">読み込み中…</span><span class="spacer"></span>'+
+        '<button type="button" data-subj-all="'+s.code+'">教科を全選択</button>'+
+        '<button type="button" data-subj-none="'+s.code+'">教科を全解除</button></div>'+
+        '<div id="subj-'+s.code+'"></div></div>';
+    }).join("");
+    SUBJECTS.forEach(function(s){ renderSubject(s); });
+    Array.prototype.forEach.call(host.querySelectorAll("button[data-subj-all]"),function(b){
+      b.addEventListener("click",function(){
+        var code=b.getAttribute("data-subj-all");
+        setSelected(code,state[code].questions.map(function(q){return q.id;}),true);
+      });
+    });
+    Array.prototype.forEach.call(host.querySelectorAll("button[data-subj-none]"),function(b){
+      b.addEventListener("click",function(){
+        var code=b.getAttribute("data-subj-none");
+        setSelected(code,state[code].questions.map(function(q){return q.id;}),false);
+      });
+    });
+  }
+
+  function loadSubject(s){
+    var st=state[s.code];
+    var frame=document.createElement("iframe");
+    st.frame=frame;
+    frame.title=s.label+"（問題一覧の読み込み用）";
+    document.getElementById("crossFrames").appendChild(frame);
+    var triedLocal=false, done=false;
+    var timer=setTimeout(function(){ fail(); },15000);
+    function fail(){
+      if(done) return;
+      if(!triedLocal){ triedLocal=true; frame.src=s.local; arm(); return; }
+      done=true; clearTimeout(timer);
+      st.status="failed";
+      var el=document.getElementById("stat-"+s.code);
+      if(el) el.textContent="読み込み失敗";
+      renderSubject(s);
+    }
+    function arm(){
+      /* onloadが来ない場合の保険 */
+      clearTimeout(timer);
+      timer=setTimeout(function(){ check()||fail(); },8000);
+    }
+    function check(){
+      try{
+        var api=frame.contentWindow && frame.contentWindow.__printAPI;
+        if(api && typeof api.listQuestions==="function" && typeof api.renderSelected==="function"){
+          st.api=api;
+          var qs=listFor(s,seed());
+          if(qs && qs.length){
+            done=true; clearTimeout(timer);
+            st.questions=qs; st.status="ok";
+            renderSubject(s); applyPreset(s.code);
+            return true;
+          }
+        }
+      }catch(e){ /* 同一オリジンでない等。フォールバックへ */ }
+      return false;
+    }
+    frame.addEventListener("load",function(){
+      /* 教科ページ側の初期化完了を少し待ってから確認する */
+      var n=0;
+      (function poll(){
+        if(done) return;
+        if(check()) return;
+        if(++n<20){ setTimeout(poll,250); return; }
+        fail();
+      })();
+    });
+    frame.src=s.file;
+    arm();
+  }
+
+  /* URLパラメータ ?seed=3&select=math:1-1,rika:3-2&preview=both */
+  var preset={}, presetPreview=null;
+  (function parseParams(){
+    try{
+      var p=new URLSearchParams(window.location.search);
+      if(p.get("seed")) document.getElementById("crossSeed").value=Math.max(1,parseInt(p.get("seed"),10)||1);
+      (p.get("select")||"").split(",").forEach(function(x){
+        var m=x.trim().match(/^([a-z]+):(.+)$/);
+        if(m && state[m[1]]){ (preset[m[1]]=preset[m[1]]||[]).push(m[2]); }
+      });
+      if(p.get("preview")) presetPreview=p.get("preview");
+    }catch(e){}
+  })();
+  function applyPreset(code){
+    if(preset[code] && preset[code].length){
+      setSelected(code,preset[code],true);
+      delete preset[code];
+    }
+    if(presetPreview && SUBJECTS.every(function(s){return state[s.code].status!=="loading";})){
+      var mode=presetPreview; presetPreview=null;
+      buildPrint(mode);
+      document.body.classList.add("preview");
+    }
+  }
+
+  function headHTML(kind,t,sd){
+    var parts=SUBJECTS.filter(function(s){return t.per[s.code].count>0;})
+      .map(function(s){return s.label+" "+t.per[s.code].count+"問・"+t.per[s.code].points+"点";}).join("／");
+    return '<div class="cross-head"><div>'+
+      '<div class="t">教科横断プリント'+(kind==="a"?"（解答・採点基準）":"")+'</div>'+
+      '<div class="s">静岡県公立高校入試形式　セット番号 '+sd+'　選択 '+t.count+'問・'+t.points+'点　（'+esc(parts)+'）</div></div>'+
+      '<div class="boxes"><span>名前</span><span class="score">　／'+t.points+'点</span></div></div>';
+  }
+  function buildPrint(mode){
+    var sd=seed(), t=totals();
+    if(t.count===0) return null;
+    var rendered={};
+    SUBJECTS.forEach(function(s){
+      var st=state[s.code];
+      var ids=st.questions.filter(function(q){return st.selected[q.id];}).map(function(q){return q.id;});
+      if(ids.length && st.api) rendered[s.code]=st.api.renderSelected(ids,sd);
+    });
+    function part(kind){
+      var secs=SUBJECTS.filter(function(s){return rendered[s.code];}).map(function(s){
+        var r=rendered[s.code];
+        return '<section class="cross-subject" data-subject="'+s.code+'">'+
+          (kind==="a"?r.answerHTML:r.questionHTML)+'</section>';
+      }).join("");
+      return '<div class="cross-part" data-kind="'+kind+'">'+headHTML(kind,t,sd)+secs+'</div>';
+    }
+    var html="";
+    if(mode==="q"||mode==="both") html+=part("q");
+    if(mode==="a"||mode==="both") html+=part("a");
+    document.getElementById("printArea").innerHTML=html;
+    return {count:t.count,points:t.points,seed:sd,per:t.per,
+      rendered:Object.keys(rendered).map(function(c){
+        return {subject:c,count:rendered[c].count,points:rendered[c].points}; })};
+  }
+  function doPrint(mode){
+    if(buildPrint(mode)) window.print();
+  }
+
+  document.getElementById("crossSeedBtn").addEventListener("click",function(){
+    var el=document.getElementById("crossSeed");
+    el.value=(parseInt(el.value,10)||1)+1;
+    refreshLists();
+  });
+  document.getElementById("crossSeed").addEventListener("change",refreshLists);
+  document.getElementById("crossAllBtn").addEventListener("click",function(){
+    SUBJECTS.forEach(function(s){
+      setSelected(s.code,state[s.code].questions.map(function(q){return q.id;}),true);
+    });
+  });
+  document.getElementById("crossNoneBtn").addEventListener("click",function(){
+    SUBJECTS.forEach(function(s){
+      setSelected(s.code,state[s.code].questions.map(function(q){return q.id;}),false);
+    });
+  });
+  document.getElementById("printQBtn").addEventListener("click",function(){ doPrint("q"); });
+  document.getElementById("printABtn").addEventListener("click",function(){ doPrint("a"); });
+  document.getElementById("printBothBtn").addEventListener("click",function(){ doPrint("both"); });
+  document.getElementById("previewBtn").addEventListener("click",function(){
+    if(buildPrint("both")){
+      document.body.classList.toggle("preview");
+      if(document.body.classList.contains("preview")){
+        document.getElementById("printArea").scrollIntoView();
+      }
+    }
+  });
+
+  buildShell();
+  refresh();
+  SUBJECTS.forEach(loadSubject);
+
+  /* 検証・連携用 */
+  window.__crossPrint={
+    state:function(){
+      var out={};
+      SUBJECTS.forEach(function(s){
+        out[s.code]={status:state[s.code].status,questions:state[s.code].questions.length,
+          cycle:cycleOf(s,seed()),
+          titles:state[s.code].questions.reduce(function(a,q){
+            if(a.indexOf(q.majorTitle)<0)a.push(q.majorTitle); return a; },[]),
+          selected:Object.keys(state[s.code].selected).length};
+      });
+      out.totals=totals();
+      return out;
+    },
+    select:function(code,ids,on){ setSelected(code,ids,on!==false); },
+    setSeed:function(v){ document.getElementById("crossSeed").value=v; refreshLists(); },
+    build:buildPrint
+  };
+})();
+</script>
 </body>
 </html>
