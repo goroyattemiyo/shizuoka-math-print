@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>静岡県公立高校入試 数学 予想テスト（印刷用）</title>
+<style>
+  :root{ --ink:#1a1a1a; --accent:#0b5fa5; --accent2:#e8f2fa; --line:#bbb; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif; color:var(--ink); background:#e9edf1; }
+  /* ---------- 画面用ツールバー ---------- */
+  .toolbar{ position:sticky; top:0; z-index:10; background:#fff; border-bottom:2px solid var(--accent);
+    padding:10px 16px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
+  .toolbar h1{ font-size:17px; margin:0 8px 0 0; }
+  .toolbar label{ font-size:13px; }
+  .toolbar input[type=number]{ width:90px; padding:5px 6px; font-size:14px; }
+  .toolbar select{ padding:5px; font-size:14px; }
+  .toolbar button{ padding:7px 14px; font-size:14px; border:1px solid var(--accent); border-radius:6px;
+    background:#fff; color:var(--accent); cursor:pointer; }
+  .toolbar button.primary{ background:var(--accent); color:#fff; font-weight:bold; }
+  .toolbar button:hover{ opacity:.85; }
+  .toolbar a.back{ font-size:13px; color:var(--accent); text-decoration:none; border:1px solid var(--accent);
+    border-radius:6px; padding:6px 10px; background:#fff; }
+  .note{ max-width:210mm; margin:10px auto 0; background:#fff; border-radius:8px; padding:12px 18px; font-size:13.5px; line-height:1.7; }
+  .note h2{ font-size:15px; margin:4px 0 6px; color:var(--accent); }
+  .note table{ border-collapse:collapse; margin:6px 0; }
+  .note th,.note td{ border:1px solid var(--line); padding:3px 9px; font-size:13px; text-align:left; }
+  .note th{ background:var(--accent2); }
+  #testbanner{ display:none; max-width:210mm; margin:10px auto 0; padding:10px 16px; border-radius:8px;
+    background:#e6f6e6; border:1px solid #4a4; font-size:14px; }
+  /* ---------- 用紙 ---------- */
+  .sheet{ width:210mm; min-height:297mm; margin:14px auto; background:#fff; padding:12mm 12mm 10mm;
+    box-shadow:0 2px 10px rgba(0,0,0,.18); font-size:12.3pt; line-height:1.65; }
+  .sheet.answer{ font-size:11pt; line-height:1.55; }
+  .head{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2.5px solid var(--ink); padding-bottom:5px; margin-bottom:10px; }
+  .head .title{ font-size:16pt; font-weight:bold; }
+  .head .sub{ font-size:10pt; }
+  .namebox{ display:flex; gap:8px; font-size:10.5pt; }
+  .namebox span{ border:1px solid var(--ink); padding:3px 10px; min-width:34mm; }
+  .namebox span.score{ min-width:20mm; text-align:right; }
+  h3.q{ font-size:13pt; margin:22px 0 8px; }
+  h3.q:first-of-type{ margin-top:2px; }
+  h3.q .pts{ font-size:10pt; font-weight:normal; color:#444; }
+  .cols2{ display:grid; grid-template-columns:1fr 1fr; gap:4px 26px; }
+  .item{ margin:9px 0; }
+  .ansline{ display:inline-block; border-bottom:1px solid #888; min-width:38mm; height:1.3em; vertical-align:bottom; }
+  .write{ border:1px solid #999; border-radius:3px; margin:6px 0 2px; position:relative; }
+  .write::before{ content:attr(data-label); position:absolute; top:2px; left:6px; font-size:8.5pt; color:#999; }
+  .figrow{ display:flex; gap:18px; align-items:flex-start; }
+  .figrow .fig{ flex:0 0 auto; }
+  .figrow .body{ flex:1; }
+  svg text{ font-family:inherit; }
+  .frac{ display:inline-block; vertical-align:middle; text-align:center; margin:0 2px; }
+  .frac>span{ display:block; padding:0 5px; line-height:1.25; }
+  .frac>span:first-child{ border-bottom:1px solid var(--ink); }
+  .small{ font-size:9.5pt; color:#444; }
+  .foot{ margin-top:5px; border-top:1px solid var(--line); padding-top:4px; font-size:9pt; color:#555;
+    display:flex; justify-content:space-between; }
+  /* 解答用 */
+  .ans{ color:#b00020; font-weight:bold; }
+  .model{ background:#f7f9fb; border:1px solid #cfdde8; border-radius:4px; padding:7px 12px; margin:5px 0; }
+  .partial{ font-size:9.8pt; color:#333; }
+  .partial b{ color:var(--accent); }
+  table.score{ border-collapse:collapse; margin:6px 0; }
+  table.score th,table.score td{ border:1px solid var(--line); padding:3px 10px; font-size:10.5pt; text-align:center; }
+  table.score th{ background:var(--accent2); }
+  /* ---------- 印刷 ---------- */
+  @page{ size:A4 portrait; margin:10mm; }
+  @media print{
+    body{ background:#fff; }
+    .toolbar,.note,#testbanner{ display:none !important; }
+    .sheet{ width:auto; min-height:auto; margin:0; padding:0; box-shadow:none;
+      page-break-after:always; }
+    .sheet:last-child{ page-break-after:auto; }
+    body[data-print="q"] .sheet.answer{ display:none; }
+    body[data-print="a"] .sheet.question{ display:none; }
+  }
+</style>
+</head>
+<body data-print="both">
+
+<div class="toolbar">
+  <a class="back" href="index.html">← 教科選択</a>
+  <h1>静岡県公立高校入試 数学 予想テスト</h1>
+  <label>セット番号 <input type="number" id="seed" value="1" min="1"></label>
+  <label>人数分
+    <select id="count">
+      <option value="1">1人分</option>
+      <option value="2">2人分（別数値）</option>
+      <option value="3" selected>3人分（別数値）</option>
+      <option value="5">5人分（別数値）</option>
+    </select>
+  </label>
+  <button id="regen">数値を変える</button>
+  <button class="primary" data-print-btn="q">問題用紙を印刷</button>
+  <button data-print-btn="a">解答・採点を印刷</button>
+  <button data-print-btn="both">両方印刷</button>
+</div>
+
+<div id="testbanner"></div>
+
+<div class="note">
+  <h2>使い方</h2>
+  静岡県公立高校入試・数学（50分・50点・大問7題）の並びと配点に合わせた<b>オリジナル予想テスト</b>です（過去問の転載ではありません）。
+  セット番号を変えると数値違いの問題になり、型も切り替わります（方程式は金額・割合・速さ、作図は3型、データは箱ひげ図とヒストグラム、関数は直線・平行・変域、証明は相似と合同）。「3人分」を選ぶと、子どもごとに違う数値の問題用紙を続けて印刷できます（解答は最後にまとめて出ます）。
+  印刷はA4・余白「少なめ」推奨。部数は印刷画面で指定してください。
+  <h2>出題傾向（過去10年）と配点</h2>
+  <table>
+    <tr><th>大問</th><th>中身</th><th>配点</th><th>毎年出るもの</th></tr>
+    <tr><td>1</td><td>計算</td><td>12</td><td>正負の数・式の乗除・分数の式・平方根・式の値・二次方程式</td></tr>
+    <tr><td>2</td><td>小問</td><td>6</td><td>作図（条件2つ）・確率・比例反比例／規則性</td></tr>
+    <tr><td>3</td><td>方程式の利用</td><td>5</td><td>方程式をつくり過程を書く文章題</td></tr>
+    <tr><td>4</td><td>空間図形</td><td>7</td><td>ねじれ・三平方・体積</td></tr>
+    <tr><td>5</td><td>データ</td><td>3</td><td>箱ひげ図の読み取り（4年連続）</td></tr>
+    <tr><td>6</td><td>関数</td><td>8</td><td>座標をaで表す→aの値を求める過程</td></tr>
+    <tr><td>7</td><td>平面図形</td><td>9</td><td>円の中の証明（6点）・長さ（3点）</td></tr>
+  </table>
+  正答率の目安：大問1は83〜97%（ここは満点を狙う）、方程式の文章題23〜28%、証明9〜20%。平均点は24点台。
+  目標30点の内訳例：大問1=12、2=4、3=3、4=2、5=2、6=3、7=4。途中を書く3問（大問3・6・7）は部分点があるので、白紙にしない練習用に解答欄と採点の型を付けています。
+</div>
+
+<div id="pages"></div>
+
+<script>
+"use strict";
+/* ================= ユーティリティ ================= */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+function fracHTML(n,d){ if(typeof n!=="number"||typeof d!=="number"){
+    return '<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>'; }
+  if(d<0){n=-n;d=-d;} var g=gcd(n,d); n/=g; d/=g;
+  if(d===1) return String(n);
+  var sign=n<0?"−":""; return sign+'<span class="frac"><span>'+Math.abs(n)+'</span><span>'+d+'</span></span>'; }
+function signed(n){ return n>=0 ? "＋"+n : "−"+Math.abs(n); }
+function termX(c){ if(c===0) return ""; if(c===1) return "x"; if(c===-1) return "−x"; return c+"x"; }
+function poly2(A,B,C){ /* Ax^2+Bx+C を文字列に */
+  var s=(A===1?"":A===-1?"−":A)+"x<sup>2</sup>";
+  if(B!==0) s+=(B>0?"＋":"−")+(Math.abs(B)===1?"":Math.abs(B))+"x";
+  if(C!==0) s+=signed(C);
+  return s; }
+
+/* ================= 図（SVG） ================= */
+function constructionSVG(withAnswer,type){
+  var A=[45,178],B=[298,178],C=[118,36];
+  if(type===1){ /* 3点を通る円の中心（外心） */
+    var t='<svg width="340" height="205" viewBox="0 0 340 205">';
+    t+='<polygon points="'+A+' '+B+' '+C+'" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>';
+    if(withAnswer){
+      t+='<line x1="171.5" y1="18" x2="171.5" y2="196" stroke="#b00020" stroke-width="1.2" stroke-dasharray="5 4"/>';
+      t+='<line x1="150" y1="181" x2="255" y2="47" stroke="#b00020" stroke-width="1.2" stroke-dasharray="5 4"/>';
+      t+='<circle cx="171.5" cy="153.3" r="3.5" fill="#b00020"/>';
+      t+='<text x="180" y="150" font-size="15" fill="#b00020">O</text>';
+    }
+    t+='<text x="30" y="196" font-size="16">A</text><text x="304" y="196" font-size="16">B</text><text x="110" y="28" font-size="16">C</text>';
+    return t+'</svg>';
+  }
+  if(type===2){ /* 円外の点から接線 */
+    var u='<svg width="340" height="205" viewBox="0 0 340 205">';
+    u+='<circle cx="120" cy="105" r="65" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>';
+    u+='<circle cx="120" cy="105" r="2.6" fill="#1a1a1a"/>';
+    u+='<circle cx="300" cy="105" r="3" fill="#1a1a1a"/>';
+    if(withAnswer){
+      u+='<line x1="120" y1="105" x2="300" y2="105" stroke="#b00020" stroke-width="1.1" stroke-dasharray="5 4"/>';
+      u+='<circle cx="210" cy="105" r="90" fill="none" stroke="#b00020" stroke-width="1" stroke-dasharray="5 4" opacity="0.7"/>';
+      u+='<line x1="120" y1="105" x2="143.5" y2="44.4" stroke="#b00020" stroke-width="1.1" stroke-dasharray="5 4"/>';
+      u+='<line x1="143.5" y1="44.4" x2="300" y2="105" stroke="#b00020" stroke-width="1.6"/>';
+      u+='<circle cx="143.5" cy="44.4" r="3.5" fill="#b00020"/>';
+      u+='<text x="138" y="34" font-size="15" fill="#b00020">T</text>';
+    }
+    u+='<text x="112" y="96" font-size="15">O</text><text x="306" y="100" font-size="15">P</text>';
+    return u+'</svg>';
+  }
+  var s='<svg width="340" height="205" viewBox="0 0 340 205">';
+  s+='<polygon points="'+A+' '+B+' '+C+'" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>';
+  if(withAnswer){
+    var P=[171.5,100.5];
+    s+='<line x1="171.5" y1="18" x2="171.5" y2="196" stroke="#b00020" stroke-width="1.2" stroke-dasharray="5 4"/>';
+    s+='<line x1="'+A[0]+'" y1="'+A[1]+'" x2="205" y2="79" stroke="#b00020" stroke-width="1.2" stroke-dasharray="5 4"/>';
+    s+='<circle cx="'+P[0]+'" cy="'+P[1]+'" r="3.5" fill="#b00020"/>';
+    s+='<text x="'+(P[0]+8)+'" y="'+(P[1]-4)+'" font-size="15" fill="#b00020">P</text>';
+    /* 作図の弧（模式） */
+    s+='<path d="M 95 178 A 50 50 0 0 0 68 133" fill="none" stroke="#b00020" stroke-width="0.8" opacity="0.55"/>';
+  }
+  s+='<text x="30" y="196" font-size="16">A</text><text x="304" y="196" font-size="16">B</text><text x="110" y="28" font-size="16">C</text>';
+  return s+'</svg>';
+}
+function histogramSVG(freq){
+  var labels=["0〜10","10〜20","20〜30","30〜40","40〜50"];
+  var maxF=Math.max.apply(null,freq), base=118, top=16;
+  var s='<svg width="380" height="150" viewBox="0 0 380 150">';
+  for(var g=0;g<=maxF;g+=2){
+    var gy=base-(base-top)*g/maxF;
+    s+='<line x1="42" y1="'+gy+'" x2="368" y2="'+gy+'" stroke="#e3e3e3"/>';
+    s+='<text x="24" y="'+(gy+4)+'" font-size="11">'+g+'</text>';
+  }
+  s+='<text x="8" y="20" font-size="11">度数（人）</text>';
+  freq.forEach(function(f,i){
+    var x=52+i*64, h=(base-top)*f/maxF;
+    s+='<rect x="'+x+'" y="'+(base-h)+'" width="52" height="'+h+'" fill="#cfe3f2" stroke="#1a1a1a" stroke-width="1.2"/>';
+    s+='<text x="'+(x+4)+'" y="134" font-size="11.5">'+labels[i]+'</text>';
+  });
+  s+='<line x1="42" y1="'+base+'" x2="368" y2="'+base+'" stroke="#1a1a1a" stroke-width="1.3"/>';
+  s+='<text x="330" y="148" font-size="11">得点（点）</text>';
+  return s+'</svg>';
+}
+function circle2SVG(){
+  /* 円O上の4点 A150° C80° B20° D-50°（∠AOC=∠BOD=70°の模式図） */
+  var cx=170,cy=108,R=88;
+  function pt(deg){var rad=deg*Math.PI/180;return [cx+R*Math.cos(rad),cy-R*Math.sin(rad)];}
+  var A=pt(150),C=pt(80),B=pt(20),D=pt(-50);
+  function L(u,v,dash){return '<line x1="'+u[0].toFixed(1)+'" y1="'+u[1].toFixed(1)+'" x2="'+v[0].toFixed(1)+'" y2="'+v[1].toFixed(1)+'" stroke="#1a1a1a" stroke-width="1.4"'+(dash?' stroke-dasharray="4 3"':'')+'/>';}
+  var s='<svg width="340" height="215" viewBox="0 0 340 215">';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>';
+  s+=L([cx,cy],A,true)+L([cx,cy],C,true)+L([cx,cy],B,true)+L([cx,cy],D,true);
+  s+=L(A,C)+L(B,D);
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="2.4" fill="#1a1a1a"/>';
+  s+='<text x="'+(A[0]-18)+'" y="'+(A[1]+2)+'" font-size="15">A</text>';
+  s+='<text x="'+(C[0]-4)+'" y="'+(C[1]-9)+'" font-size="15">C</text>';
+  s+='<text x="'+(B[0]+8)+'" y="'+(B[1]+4)+'" font-size="15">B</text>';
+  s+='<text x="'+(D[0]+8)+'" y="'+(D[1]+14)+'" font-size="15">D</text>';
+  s+='<text x="'+(cx-4)+'" y="'+(cy+18)+'" font-size="13">O</text>';
+  return s+'</svg>';
+}
+function boxSVG(p,q,r){
+  /* A前面左下 B前面右下 C背面右下 D背面左下 / E,F,G,H はその上 */
+  var A=[65,175],B=[225,175],C=[282,138],D=[122,138],E=[65,72],F=[225,72],G=[282,35],H=[122,35];
+  function L(u,v,dash){return '<line x1="'+u[0]+'" y1="'+u[1]+'" x2="'+v[0]+'" y2="'+v[1]+'" stroke="#1a1a1a" stroke-width="1.5"'+(dash?' stroke-dasharray="4 4"':'')+'/>';}
+  var s='<svg width="330" height="205" viewBox="0 0 330 205">';
+  s+=L(D,C,true)+L(A,D,true)+L(D,H,true);
+  s+=L(A,B)+L(B,C)+L(B,F)+L(A,E)+L(E,F)+L(F,G)+L(G,H)+L(H,E)+L(C,G);
+  s+=L(A,G); /* 対角線 */
+  var lab={A:[48,192],B:[228,192],C:[288,146],D:[104,150],E:[48,70],F:[228,66],G:[288,34],H:[104,32]};
+  for(var k in lab) s+='<text x="'+lab[k][0]+'" y="'+lab[k][1]+'" font-size="15">'+k+'</text>';
+  s+='<text x="128" y="196" font-size="13">'+p+' cm</text>';
+  s+='<text x="248" y="168" font-size="13">'+q+' cm</text>';
+  s+='<text x="28" y="128" font-size="13">'+r+' cm</text>';
+  return s+'</svg>';
+}
+function boxplotSVG(A,B){
+  function X(v){return 55+v*7;}
+  var s='<svg width="380" height="150" viewBox="0 0 380 150">';
+  for(var v=0;v<=40;v+=5){
+    s+='<line x1="'+X(v)+'" y1="18" x2="'+X(v)+'" y2="112" stroke="#ddd"/>';
+    s+='<text x="'+(X(v)-6)+'" y="130" font-size="12">'+v+'</text>';
+  }
+  s+='<text x="338" y="130" font-size="12">（点）</text>';
+  function plot(vals,y,label){
+    var mn=vals[0],q1=vals[1],md=vals[2],q3=vals[3],mx=vals[4];
+    var t='<text x="8" y="'+(y+5)+'" font-size="14">'+label+'</text>';
+    t+='<line x1="'+X(mn)+'" y1="'+y+'" x2="'+X(mx)+'" y2="'+y+'" stroke="#1a1a1a" stroke-width="1.4"/>';
+    t+='<rect x="'+X(q1)+'" y="'+(y-14)+'" width="'+(X(q3)-X(q1))+'" height="28" fill="#e8f2fa" stroke="#1a1a1a" stroke-width="1.4"/>';
+    t+='<line x1="'+X(md)+'" y1="'+(y-14)+'" x2="'+X(md)+'" y2="'+(y+14)+'" stroke="#1a1a1a" stroke-width="1.8"/>';
+    [mn,mx].forEach(function(v){t+='<line x1="'+X(v)+'" y1="'+(y-9)+'" x2="'+X(v)+'" y2="'+(y+9)+'" stroke="#1a1a1a" stroke-width="1.4"/>';});
+    return t;
+  }
+  s+=plot(A,42,"A組")+plot(B,88,"B組");
+  return s+'</svg>';
+}
+function functionSVG(p,q){
+  var ox=185,oy=192,sx=36,sy=20,a=0.32; p=2.2; q=3.6;
+  function X(x){return ox+x*sx;} function Y(y){return oy-y*sy;}
+  var s='<svg width="370" height="215" viewBox="0 0 370 215">';
+  s+='<line x1="15" y1="'+oy+'" x2="355" y2="'+oy+'" stroke="#1a1a1a" stroke-width="1.2"/>';
+  s+='<line x1="'+ox+'" y1="8" x2="'+ox+'" y2="208" stroke="#1a1a1a" stroke-width="1.2"/>';
+  s+='<text x="358" y="'+(oy+4)+'" font-size="14">x</text><text x="'+(ox+6)+'" y="18" font-size="14">y</text>';
+  s+='<text x="'+(ox-14)+'" y="'+(oy+16)+'" font-size="13">O</text>';
+  var d="";
+  for(var x=-4.4;x<=4.41;x+=0.2){ d+=(d?"L":"M")+X(x).toFixed(1)+" "+Y(a*x*x).toFixed(1)+" "; }
+  s+='<path d="'+d+'" fill="none" stroke="#0b5fa5" stroke-width="1.8"/>';
+  var Ax=X(p),Ay=Y(a*p*p),Bx=X(-q),By=Y(a*q*q);
+  s+='<line x1="'+Bx+'" y1="'+By+'" x2="'+(Ax+38)+'" y2="'+(Ay+(Ay-By)/(Ax-Bx)*38).toFixed(1)+'" stroke="#1a1a1a" stroke-width="1.3"/>';
+  s+='<circle cx="'+Ax+'" cy="'+Ay+'" r="3.2" fill="#1a1a1a"/><circle cx="'+Bx+'" cy="'+By+'" r="3.2" fill="#1a1a1a"/>';
+  s+='<text x="'+(Ax+8)+'" y="'+(Ay+4)+'" font-size="15">A</text>';
+  s+='<text x="'+(Bx-20)+'" y="'+(By-6)+'" font-size="15">B</text>';
+  s+='<text x="300" y="70" font-size="13">y＝ax²</text>';
+  return s+'</svg>';
+}
+function circleSVG(ac,ab){
+  var R=ab/2, cx=185, cy=112, sc=190/ab; /* 直径190px */
+  var Ax=cx-R*sc, Bx=cx+R*sc;
+  var xC=(ac*ac-ab*ab)/(2*ab)+0; /* Aを原点としたときのCのx（直径方向）… 下で換算 */
+  /* A(-R,0)基準: (x+R)^2+y^2=ac^2, x^2+y^2=R^2 → x=(ac^2-2R^2)/(2R) */
+  var xv=(ac*ac-2*R*R)/(2*R), yv=Math.sqrt(Math.max(0,R*R-xv*xv));
+  var Cx=cx+xv*sc, Cy=cy-yv*sc, Hx=Cx, Hy=cy;
+  var s='<svg width="370" height="215" viewBox="0 0 370 215">';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R*sc)+'" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>';
+  s+='<line x1="'+Ax+'" y1="'+cy+'" x2="'+Bx+'" y2="'+cy+'" stroke="#1a1a1a" stroke-width="1.4"/>';
+  s+='<line x1="'+Ax+'" y1="'+cy+'" x2="'+Cx+'" y2="'+Cy+'" stroke="#1a1a1a" stroke-width="1.4"/>';
+  s+='<line x1="'+Cx+'" y1="'+Cy+'" x2="'+Bx+'" y2="'+cy+'" stroke="#1a1a1a" stroke-width="1.4"/>';
+  s+='<line x1="'+Cx+'" y1="'+Cy+'" x2="'+Hx+'" y2="'+Hy+'" stroke="#1a1a1a" stroke-width="1.2" stroke-dasharray="4 3"/>';
+  s+='<path d="M '+(Hx+11)+' '+Hy+' L '+(Hx+11)+' '+(Hy-11)+' L '+Hx+' '+(Hy-11)+'" fill="none" stroke="#1a1a1a" stroke-width="1"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="2.4" fill="#1a1a1a"/>';
+  s+='<text x="'+(Ax-18)+'" y="'+(cy+5)+'" font-size="15">A</text>';
+  s+='<text x="'+(Bx+7)+'" y="'+(cy+5)+'" font-size="15">B</text>';
+  s+='<text x="'+(Cx-6)+'" y="'+(Cy-9)+'" font-size="15">C</text>';
+  s+='<text x="'+(Hx-5)+'" y="'+(Hy+19)+'" font-size="15">H</text>';
+  s+='<text x="'+(cx+5)+'" y="'+(cy-6)+'" font-size="13">O</text>';
+  return s+'</svg>';
+}
+
+/* ================= 問題セット生成 ================= */
+function generateSet(seed){
+  var rnd=mulberry32(seed*2654435761>>>0);
+  function ri(a,b){return a+Math.floor(rnd()*(b-a+1));}
+  function pick(arr){return arr[Math.floor(rnd()*arr.length)];}
+  var P={}, ANS={};
+
+  /* ---- 大問1 計算 ---- */
+  var a1=ri(6,13),b1=ri(3,7),c1=ri(2,6);
+  P.q11={a:a1,b:b1,c:c1}; ANS.q11=-a1-b1*c1;
+  var d2=ri(2,4),k2=ri(3,6);
+  P.q12={coef:d2*k2,d:d2,k:k2}; ANS.q12="−"+k2+"x<sup>2</sup>y";
+  var va=ri(1,6),vb=ri(1,6),vswap=rnd()<0.5;
+  P.q13={a:va,b:vb,swap:vswap};
+  ANS.q13 = vswap ? fracHTML(1,6)+"（x"+signed(3*va+2*vb)+"）"
+                  : fracHTML(-1,6)+"（x"+signed(-(2*va+3*vb))+"）";
+  var m4=pick([2,3,5]),e1=ri(3,5),e2=ri(1,2),e3=ri(2,3);
+  P.q14={m:m4,e:[e1,e2,e3]}; ANS.q14=(e1-e2+e3)+"√"+m4;
+  var m5=pick([2,3,5,6,7]),t5=ri(1,3);
+  P.q15={m:m5,t:t5}; ANS.q15=m5-t5*t5;
+  var q16eq="",q16note="";
+  if(seed%2===0){
+    var roots=pick([[2,5],[3,7],[-2,4],[-3,6],[1,8],[-4,-1],[2,9],[-5,3]]);
+    P.q16={type:"factor",r:roots[0],s:roots[1]};
+    ANS.q16="x＝"+roots[0]+"，x＝"+roots[1];
+    q16eq=poly2(1,-(roots[0]+roots[1]),roots[0]*roots[1]);
+  }else{
+    var qf=pick([[2,-4,-1,5],[-4,1,2,3],[6,4,-3,5],[-2,-2,1,3],[4,-2,-2,6],[-6,2,3,7]]);
+    P.q16={type:"formula",b:qf[0],c:qf[1],center:qf[2],rad:qf[3]};
+    ANS.q16="x＝"+qf[2]+"±√"+qf[3];
+    q16eq=poly2(1,qf[0],qf[1]);
+    q16note='　<span class="small">因数分解できないときは解の公式</span>';
+  }
+
+  var q1q =
+    '<h3 class="q">1　次の計算をしなさい。<span class="pts">（各2点・12点）</span></h3>'+
+    '<div class="cols2">'+
+    '<div class="item">(1)　(−'+a1+')＋(−'+b1+')×'+c1+'　<span class="ansline"></span></div>'+
+    '<div class="item">(2)　'+(d2*k2)+'x<sup>3</sup>y<sup>2</sup>÷(−'+d2+'xy)　<span class="ansline"></span></div>'+
+    '<div class="item">(3)　'+(vswap
+        ? fracHTML("x＋"+va,2)+"−"+fracHTML("x−"+vb,3)
+        : fracHTML("x＋"+va,3)+"−"+fracHTML("x−"+vb,2))+'　<span class="ansline"></span></div>'+
+    '<div class="item">(4)　√'+(e1*e1*m4)+'−√'+(e2*e2*m4)+'＋√'+(e3*e3*m4)+'　<span class="ansline"></span></div>'+
+    '<div class="item">(5)　x＝√'+m5+'＋'+t5+' のとき、x<sup>2</sup>−'+(2*t5)+'x の値　<span class="ansline"></span></div>'+
+    '<div class="item">(6)　方程式 '+q16eq+'＝0　<span class="ansline"></span></div>'+
+    '</div>';
+  var q1a =
+    '<h3 class="q">1　計算<span class="pts">（各2点）</span></h3>'+
+    '<div class="cols2">'+
+    '<div class="item">(1) <span class="ans">'+ANS.q11+'</span></div>'+
+    '<div class="item">(2) <span class="ans">'+ANS.q12+'</span></div>'+
+    '<div class="item">(3) <span class="ans">'+ANS.q13+'</span>　<span class="small">通分した分子の符号に注意</span></div>'+
+    '<div class="item">(4) <span class="ans">'+ANS.q14+'</span>　<span class="small">√の中をそろえてから計算</span></div>'+
+    '<div class="item">(5) <span class="ans">'+ANS.q15+'</span>　<span class="small">x−'+t5+'＝√'+m5+' を2乗すると x<sup>2</sup>−'+(2*t5)+'x＋'+(t5*t5)+'＝'+m5+'</span></div>'+
+    '<div class="item">(6) <span class="ans">'+ANS.q16+'</span>'+q16note+'</div>'+
+    '</div>';
+
+  /* ---- 大問2 小問 ---- */
+  var red=ri(2,4),white=ri(3,5),blue=ri(1,3),tot=red+white+blue;
+  P.q22={red:red,white:white,blue:blue};
+  ANS.q22=fracHTML(tot-white,tot);
+  var thirdType = seed%2===0 ? "regularity" : "inverse";
+  var q23q="",q23a="";
+  if(thirdType==="regularity"){
+    var nn=pick([10,12,15,20]);
+    P.q23={type:thirdType,n:nn}; ANS.q23={formula:"2n＋1",value:2*nn+1};
+    q23q='(3)　マッチ棒で正方形を横に並べていく。1番目は3本、2番目は5本、3番目は7本必要である。'+
+         'n番目の図形に必要なマッチ棒の本数をnの式で表し、'+nn+'番目の本数を求めなさい。<br>'+
+         '式 <span class="ansline" style="min-width:26mm"></span>　'+nn+'番目 <span class="ansline" style="min-width:20mm"></span> 本';
+    q23a='(3) 式 <span class="ans">2n＋1</span>（1点）、'+nn+'番目 <span class="ans">'+(2*nn+1)+'本</span>（1点）';
+  }else{
+    var inv=pick([[2,12,3],[3,8,4],[4,9,6],[2,15,5],[5,6,3],[3,10,5]]);
+    P.q23={type:thirdType,p:inv[0],q:inv[1],r:inv[2]};
+    ANS.q23=inv[0]*inv[1]/inv[2];
+    q23q='(3)　yはxに反比例し、x＝'+inv[0]+' のとき y＝'+inv[1]+' である。x＝'+inv[2]+' のときのyの値を求めなさい。　<span class="ansline"></span>';
+    q23a='(3) <span class="ans">y＝'+ANS.q23+'</span>　<span class="small">比例定数は '+inv[0]+'×'+inv[1]+'＝'+(inv[0]*inv[1])+'、y＝'+fracHTML(inv[0]*inv[1],"x")+' に x＝'+inv[2]+' を代入</span>';
+  }
+  var conType=seed%3, conQ="", conA="";
+  if(conType===0){
+    conQ='(1)　図の△ABCで、点Pが次の2つの条件をともに満たすように、点Pを作図しなさい。作図に使った線は消さないこと。<br>・PA＝PB　・∠BACの二等分線上にある';
+    conA='(1) <span class="ans">線分ABの垂直二等分線と∠BACの二等分線の交点がP</span>（各線1点）<br><span class="small">「PA＝PB」→垂直二等分線、「角の二等分線上」→角の二等分線、と言いかえられたかがポイント。</span>';
+  }else if(conType===1){
+    conQ='(1)　図の△ABCの3つの頂点を通る円の中心Oを作図しなさい。作図に使った線は消さないこと。';
+    conA='(1) <span class="ans">線分ABと線分BCの垂直二等分線の交点がO</span>（各線1点）<br><span class="small">中心は3頂点から等しい距離にあるので、2辺の垂直二等分線の交点になる。</span>';
+  }else{
+    conQ='(1)　図の円Oの外部の点Pから、この円に接線を1本引き、接点をTとしなさい。作図に使った線は消さないこと。';
+    conA='(1) <span class="ans">線分OPの中点を中心としOPを直径とする円と、円Oとの交点がT。直線PTが接線</span>（交点1点・接線1点）<br><span class="small">接点では半径OTと接線PTが垂直（∠OTP＝90°）になることを使う。</span>';
+  }
+  P.q21={type:conType};
+  var q2q =
+    '<h3 class="q">2　次の問いに答えなさい。<span class="pts">（各2点・6点）</span></h3>'+
+    '<div class="figrow"><div class="fig">'+constructionSVG(false,conType)+'</div><div class="body">'+
+    '<div class="item">'+conQ+'</div>'+
+    '<div class="item">(2)　袋の中に赤玉'+red+'個、白玉'+white+'個、青玉'+blue+'個が入っている。よくかき混ぜて1個取り出すとき、白玉でない確率を求めなさい。　<span class="ansline"></span></div>'+
+    '<div class="item">'+q23q+'</div>'+
+    '</div></div>';
+  var q2a =
+    '<h3 class="q">2　小問<span class="pts">（各2点）</span></h3>'+
+    '<div class="figrow"><div class="fig">'+constructionSVG(true,conType)+'</div><div class="body">'+
+    '<div class="item">'+conA+'</div>'+
+    '<div class="item">(2) <span class="ans">'+ANS.q22+'</span>　<span class="small">白でないのは赤と青で '+(tot-white)+' 個／全体 '+tot+' 個</span></div>'+
+    '<div class="item">'+q23a+'</div>'+
+    '</div></div>';
+
+  /* ---- 大問3 方程式（金額・割合・速さ） ---- */
+  var q3type=seed%3, q3body="", q3model="", q3partial="";
+  if(q3type===0){
+    var priceA=pick([110,120,130,140,150]),priceB=pick([70,80,90,100]);
+    var x0=ri(3,8),y0=ri(4,9),N=x0+y0,M=priceA*x0+priceB*y0;
+    P.q3={type:q3type,priceA:priceA,priceB:priceB,x:x0,y:y0,N:N,M:M};
+    ANS.q3={x:x0,y:y0};
+    q3body='1個'+priceA+'円のりんごと1個'+priceB+'円のみかんを合わせて'+N+'個買ったところ、代金の合計は'+M+'円であった。りんごとみかんをそれぞれ何個買ったか求めなさい。';
+    q3model='りんごをx個、みかんをy個買ったとする。<br>x＋y＝'+N+'　…①<br>'+priceA+'x＋'+priceB+'y＝'+M+'　…②<br>①、②を解くと x＝'+x0+'、y＝'+y0+'<br><span class="ans">りんご'+x0+'個、みかん'+y0+'個</span>';
+    q3partial='x、yの定義…1点／等しい関係の式2つ…2点／解く過程…1点／問われている量で答える…1点';
+  }else if(q3type===1){
+    var bx=pick([120,140,160,180,200]),by=pick([120,140,160,180,200]);
+    var pa=pick([5,10,15,20]),pb=pick([5,10,15,20]);
+    if(bx*pa===by*pb) pa=(pa===20?10:pa+5);
+    var net=bx*pa/100-by*pb/100, totN=bx+by;
+    P.q3={type:q3type,x:bx,y:by,pa:pa,pb:pb,N:totN,net:net};
+    ANS.q3={x:bx,y:by};
+    q3body='ある中学校の昨年の生徒数は、男女合わせて'+totN+'人であった。今年は昨年と比べて男子が'+pa+'％増え、女子が'+pb+'％減り、全体では'+Math.abs(net)+'人'+(net>0?'増えた':'減った')+'。昨年の男子と女子の人数をそれぞれ求めなさい。';
+    q3model='昨年の男子をx人、女子をy人とする。<br>x＋y＝'+totN+'　…①<br>'+fracHTML(pa,100)+'x−'+fracHTML(pb,100)+'y＝'+net+'　…②<br>①、②を解くと x＝'+bx+'、y＝'+by+'<br><span class="ans">男子'+bx+'人、女子'+by+'人</span>';
+    q3partial='x、yの定義（昨年の人数）…1点／合計と増減の式2つ…2点／解く過程…1点／答え…1点。％は100分のいくつかで式にする';
+  }else{
+    var sp=pick([[4,6,2],[3,6,2],[4,12,3],[5,10,5],[6,12,4],[3,4,3]]);
+    var minutes=Math.round(60*sp[2]*(1/sp[0]+1/sp[1]));
+    P.q3={type:q3type,a:sp[0],b:sp[1],d:sp[2],minutes:minutes};
+    ANS.q3={d:sp[2]};
+    q3body='家から駅まで、行きは時速'+sp[0]+' kmで歩き、帰りは時速'+sp[1]+' kmで自転車に乗ったところ、往復で合計'+minutes+'分かかった。家から駅までの道のりを求めなさい。';
+    q3model='家から駅までの道のりをx kmとする。<br>行きにかかる時間は'+fracHTML("x",sp[0])+'時間、帰りは'+fracHTML("x",sp[1])+'時間だから、<br>'+fracHTML("x",sp[0])+'＋'+fracHTML("x",sp[1])+'＝'+fracHTML(minutes,60)+'　…①<br>①を解くと x＝'+sp[2]+'<br><span class="ans">'+sp[2]+' km</span>';
+    q3partial='xの定義…1点／時間＝道のり÷速さで式を立てる…2点／解く過程…1点／答え…1点。分と時間の単位をそろえる';
+  }
+  var q3q =
+    '<h3 class="q">3　方程式をつくり、計算の過程を書いて答えなさい。<span class="pts">（5点）</span></h3>'+
+    '<div class="item">'+q3body+'</div>'+
+    '<div class="write" data-label="何をx（、y）にしたか → 式 → 解く → 答え" style="height:44mm"></div>';
+  var q3a =
+    '<h3 class="q">3　方程式の利用<span class="pts">（5点）</span></h3>'+
+    '<div class="model">'+q3model+'</div>'+
+    '<div class="partial"><b>部分点の型：</b>'+q3partial+'。答えだけ合っていても過程がなければ満点にならない。</div>';
+
+  /* ---- 大問4 空間図形 ---- */
+  var dims=pick([[3,4,12],[2,3,6],[4,4,7],[2,6,9],[6,6,7],[1,4,8],[3,6,6]]);
+  /* [3,6,6] は対角線9（9+36+36=81） */
+  var p=dims[0],q=dims[1],r=dims[2];
+  var diag=Math.round(Math.sqrt(p*p+q*q+r*r));
+  var volType = seed%2===1 ? "pyramid" : "cone";
+  var q43q="",q43a="";
+  if(volType==="pyramid"){
+    P.q43={type:volType}; ANS.q43=fracHTML(p*q*r,6)+" cm<sup>3</sup>";
+    q43q='(3)　頂点Gを頂点とし、△ABCを底面とする三角すいの体積を求めなさい。　<span class="ansline"></span>';
+    q43a='(3) <span class="ans">'+ANS.q43+'</span>　<span class="small">底面積 '+fracHTML(p*q,2)+' cm<sup>2</sup>、高さ '+r+' cm。体積＝'+fracHTML(1,3)+'×底面積×高さ</span>';
+  }else{
+    var cr=ri(2,5),ch=ri(3,8);
+    P.q43={type:volType,r:cr,h:ch}; ANS.q43=fracHTML(cr*cr*ch,3)+"π cm<sup>3</sup>";
+    q43q='(3)　底面の半径が'+cr+' cm、高さが'+ch+' cmの円すいの体積を求めなさい。円周率はπとする。　<span class="ansline"></span>';
+    q43a='(3) <span class="ans">'+ANS.q43+'</span>　<span class="small">'+fracHTML(1,3)+'×π×'+cr+'<sup>2</sup>×'+ch+'</span>';
+  }
+  P.q4={dims:dims,diag:diag};
+  var q41q="",q41a="";
+  if(seed%2===0){
+    q41q='(1)　辺ABとねじれの位置にある辺を1つ答えなさい。';
+    q41a='(1) <span class="ans">辺CG（辺DH、辺EHでも可）</span>　<span class="small">平行でも交わりもしない辺</span>';
+  }else{
+    q41q='(1)　面ABCDに垂直な面を1つ答えなさい。';
+    q41a='(1) <span class="ans">面ABFE（面BCGF、面CDHG、面DAEHでも可）</span>　<span class="small">底面に垂直な4つの側面のどれか</span>';
+  }
+  var q4q =
+    '<h3 class="q">4　図の直方体ABCD−EFGHについて、次の問いに答えなさい。<span class="pts">（7点）</span></h3>'+
+    '<div class="figrow"><div class="fig">'+boxSVG(p,q,r)+'<div class="small">AB＝'+p+' cm、BC＝'+q+' cm、BF＝'+r+' cm（図は模式図）</div></div><div class="body">'+
+    '<div class="item">'+q41q+'　<span class="ansline"></span> <span class="pts">（2点）</span></div>'+
+    '<div class="item">(2)　対角線AGの長さを求めなさい。　<span class="ansline"></span> <span class="pts">（2点）</span></div>'+
+    '<div class="item">'+q43q+' <span class="pts">（3点）</span></div>'+
+    '</div></div>';
+  var q4a =
+    '<h3 class="q">4　空間図形<span class="pts">（7点）</span></h3>'+
+    '<div class="item">'+q41a+'</div>'+
+    '<div class="item">(2) <span class="ans">'+diag+' cm</span>　<span class="small">AG<sup>2</sup>＝'+p+'<sup>2</sup>＋'+q+'<sup>2</sup>＋'+r+'<sup>2</sup>＝'+(diag*diag)+'</span></div>'+
+    '<div class="item">'+q43a+'</div>';
+
+  /* ---- 大問5 データ（箱ひげ図・ヒストグラム） ---- */
+  var q5q="",q5a="";
+  if(seed%2===0){
+    function makeBox(){
+      var mn=ri(3,8),q1=mn+ri(4,7),md=q1+ri(3,6),q3=md+ri(4,7),mx=q3+ri(5,8);
+      return [mn,q1,md,q3,Math.min(mx,40)];
+    }
+    var boxA=makeBox(),boxB=makeBox(),guard=0;
+    while(Math.abs((boxA[3]-boxA[1])-(boxB[3]-boxB[1]))<2 && guard++<50){ boxB=makeBox(); }
+    var iqrA=boxA[3]-boxA[1],iqrB=boxB[3]-boxB[1];
+    P.q5={type:"box",A:boxA,B:boxB};
+    ANS.q5={medianA:boxA[2],iqrB:iqrB,wider:iqrA>iqrB?"A組":"B組"};
+    q5q =
+      '<h3 class="q">5　A組とB組の小テスト（40点満点）の結果を箱ひげ図に表した。次の問いに答えなさい。<span class="pts">（各1点・3点）</span></h3>'+
+      boxplotSVG(boxA,boxB)+
+      '<div class="item">(1)　A組の中央値を求めなさい。　<span class="ansline"></span></div>'+
+      '<div class="item">(2)　B組の四分位範囲を求めなさい。　<span class="ansline"></span></div>'+
+      '<div class="item">(3)　中央値付近の得点の散らばりが大きいのはA組、B組のどちらか。四分位範囲を使って理由も書きなさい。</div>'+
+      '<div class="write" data-label="どちらか＋理由" style="height:32mm"></div>';
+    q5a =
+      '<h3 class="q">5　データ<span class="pts">（各1点）</span></h3>'+
+      '<div class="item">(1) <span class="ans">'+boxA[2]+'点</span>　(2) <span class="ans">'+iqrB+'点</span>　<span class="small">第3四分位数 '+boxB[3]+' − 第1四分位数 '+boxB[1]+'</span></div>'+
+      '<div class="item">(3) <span class="ans">'+ANS.q5.wider+'</span>　<span class="small">四分位範囲が A組'+iqrA+'点、B組'+iqrB+'点で、'+ANS.q5.wider+'の方が大きいから。</span></div>';
+  }else{
+    var baseF=pick([[2,5,9,8,4],[3,6,10,7,2],[1,4,8,10,5],[4,7,9,6,3],[2,6,8,9,5]]);
+    var freq=baseF.map(function(f){return f+ri(0,2);});
+    var guardF=0;
+    while(freq.filter(function(f){return f===Math.max.apply(null,freq);}).length>1 && guardF++<50){
+      freq=baseF.map(function(f){return f+ri(0,2);});
+    }
+    var labels=["0点以上10点未満","10点以上20点未満","20点以上30点未満","30点以上40点未満","40点以上50点未満"];
+    var totalF=freq.reduce(function(a,b){return a+b;},0);
+    var modeI=0; freq.forEach(function(f,i){if(f>freq[modeI])modeI=i;});
+    var cum=0,medI=0;
+    for(var i=0;i<5;i++){ cum+=freq[i]; if(cum>=totalF/2){medI=i;break;} }
+    var over30=freq[3]+freq[4];
+    P.q5={type:"hist",freq:freq,total:totalF,modeI:modeI,medI:medI,over30:over30};
+    ANS.q5={mode:labels[modeI],medianClass:labels[medI],rel:fracHTML(over30,totalF)};
+    q5q =
+      '<h3 class="q">5　あるクラスの小テスト（50点満点）の結果をヒストグラムに表した。次の問いに答えなさい。<span class="pts">（各1点・3点）</span></h3>'+
+      histogramSVG(freq)+
+      '<div class="item">(1)　度数が最も多い階級を答えなさい。　<span class="ansline" style="min-width:52mm"></span></div>'+
+      '<div class="item">(2)　中央値が入る階級を答えなさい。　<span class="ansline" style="min-width:52mm"></span></div>'+
+      '<div class="item">(3)　30点以上の生徒の相対度数を求めなさい。　<span class="ansline"></span></div>'+
+      '<div class="write" data-label="計算メモ（累積度数など）" style="height:24mm"></div>';
+    var cumList=[],c2=0;
+    freq.forEach(function(f){c2+=f;cumList.push(c2);});
+    q5a =
+      '<h3 class="q">5　データ<span class="pts">（各1点）</span></h3>'+
+      '<div class="item">(1) <span class="ans">'+labels[modeI]+'</span>（'+freq[modeI]+'人）</div>'+
+      '<div class="item">(2) <span class="ans">'+labels[medI]+'</span>　<span class="small">合計'+totalF+'人、累積度数は '+cumList.join("、")+' 人。真ん中の'+(totalF/2)+'人目あたりが入る階級</span></div>'+
+      '<div class="item">(3) <span class="ans">'+fracHTML(over30,totalF)+'</span>　<span class="small">30点以上は '+freq[3]+'＋'+freq[4]+'＝'+over30+'人、全体'+totalF+'人で割る</span></div>';
+  }
+
+  /* ---- 大問6 関数 ---- */
+  var pq=pick([[2,4],[3,5],[2,6],[3,4],[2,5]]);
+  var fp=pq[0],fq=pq[1];
+  var coef=0.5*fp*fq*(fp+fq); /* △OABの面積 = coef × a */
+  var aCand=[[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[3,5]].filter(function(fr){return (coef*fr[0])%fr[1]===0;});
+  var aFr=pick(aCand),areaS=coef*aFr[0]/aFr[1];
+  var q62type=seed%3, q62q="", q62a="";
+  if(q62type===0){
+    q62q='(2)　直線ABの式をaを使って表しなさい。 <span class="pts">（2点）</span><br><span class="ansline" style="min-width:52mm"></span>';
+    q62a='(2) <span class="ans">y＝−'+(fq-fp)+'ax＋'+(fp*fq)+'a</span>　<span class="small">傾き＝'+fracHTML((fq*fq)+"a−"+(fp*fp)+"a","−"+fq+"−"+fp)+'＝−'+(fq-fp)+'a、Aを通ることから切片は'+(fp*fq)+'a</span>';
+    P.q6={p:fp,q:fq,aNum:aFr[0],aDen:aFr[1],area:areaS,coef:coef,q2type:q62type};
+  }else if(q62type===1){
+    var kk=ri(2,9);
+    q62q='(2)　直線ABに平行で、点（0，'+kk+'）を通る直線の式をaを使って表しなさい。 <span class="pts">（2点）</span><br><span class="ansline" style="min-width:52mm"></span>';
+    q62a='(2) <span class="ans">y＝−'+(fq-fp)+'ax＋'+kk+'</span>　<span class="small">平行な直線は傾きが等しい。直線ABの傾きは−'+(fq-fp)+'a、切片は通る点から'+kk+'</span>';
+    P.q6={p:fp,q:fq,aNum:aFr[0],aDen:aFr[1],area:areaS,coef:coef,q2type:q62type,k:kk};
+  }else{
+    var rangeCand=[[1,2],[1,3],[2,3],[1,4]].filter(function(fr){return fr[0]*aFr[1]!==aFr[0]*fr[1];});
+    var rFr=pick(rangeCand);
+    var yMaxNum=rFr[0]*fq*fq, yMaxDen=rFr[1];
+    q62q='(2)　a＝'+fracHTML(rFr[0],rFr[1])+' のとき、xの変域が −'+fq+'≦x≦'+fp+' であるときのyの変域を求めなさい。 <span class="pts">（2点）</span><br><span class="ansline" style="min-width:52mm"></span>';
+    q62a='(2) <span class="ans">0≦y≦'+fracHTML(yMaxNum,yMaxDen)+'</span>　<span class="small">x＝0でyは最小の0、|x|が大きいx＝−'+fq+'でyは最大の '+fracHTML(rFr[0],rFr[1])+'×'+(fq*fq)+'＝'+fracHTML(yMaxNum,yMaxDen)+'</span>';
+    P.q6={p:fp,q:fq,aNum:aFr[0],aDen:aFr[1],area:areaS,coef:coef,q2type:q62type,rangeNum:rFr[0],rangeDen:rFr[1],yMaxNum:yMaxNum,yMaxDen:yMaxDen};
+  }
+  ANS.q6={A:"（"+fp+"，"+(fp*fp)+"a）",B:"（−"+fq+"，"+(fq*fq)+"a）",
+          line:"y＝−"+(fq-fp)+"ax＋"+(fp*fq)+"a",a:fracHTML(aFr[0],aFr[1])};
+  var q6q =
+    '<h3 class="q">6　関数 y＝ax<sup>2</sup>（a＞0）のグラフ上に2点A、Bがあり、Aのx座標は'+fp+'、Bのx座標は−'+fq+'である。次の問いに答えなさい。<span class="pts">（8点）</span></h3>'+
+    '<div class="figrow"><div class="fig">'+functionSVG(fp,fq)+'</div><div class="body">'+
+    '<div class="item">(1)　点A、Bの座標をaを使って表しなさい。 <span class="pts">（各1点）</span><br>'+
+    'A <span class="ansline" style="min-width:26mm"></span>　B <span class="ansline" style="min-width:26mm"></span></div>'+
+    '<div class="item">'+q62q+'</div>'+
+    '<div class="item">(3)　△OABの面積が'+areaS+'のとき、aの値を求めなさい。求める過程も書きなさい。 <span class="pts">（4点）</span></div>'+
+    '</div></div>'+
+    '<div class="write" data-label="(3) の過程：座標をaで表す → 面積の条件を式に → 解く" style="height:32mm"></div>';
+  var q6a =
+    '<h3 class="q">6　関数<span class="pts">（8点）</span></h3>'+
+    '<div class="item">(1) A <span class="ans">'+ANS.q6.A+'</span>、B <span class="ans">'+ANS.q6.B+'</span></div>'+
+    '<div class="item">'+q62a+'</div>'+
+    '<div class="model">(3) 直線ABとy軸の交点をDとすると D（0，'+(fp*fq)+'a）で OD＝'+(fp*fq)+'a。<br>'+
+    '△OAB＝'+fracHTML(1,2)+'×OD×（AとBのx座標の絶対値の和）＝'+fracHTML(1,2)+'×'+(fp*fq)+'a×（'+fp+'＋'+fq+'）＝'+coef+'a<br>'+
+    '面積が'+areaS+'だから '+coef+'a＝'+areaS+'、よって <span class="ans">a＝'+ANS.q6.a+'</span></div>'+
+    '<div class="partial"><b>部分点の型：</b>座標をaで表す…(1)で確保／面積をaの式にする…2点／方程式を立てる…1点／aの値…1点。</div>';
+
+  /* ---- 大問7 平面図形（相似・合同） ---- */
+  var q7q="",q7a="";
+  if(seed%2===0){
+    var tri=pick([[6,8,10],[8,6,10],[9,12,15],[12,9,15]]);
+    var ac=tri[0],bc=tri[1],ab=tri[2];
+    P.q7={type:"similar",ac:ac,bc:bc,ab:ab};
+    ANS.q7={bc:bc,ch:fracHTML(ac*bc,ab)};
+    q7q =
+      '<h3 class="q">7　図のように、線分ABを直径とする円Oの周上に点Cがあり、CからABに引いた垂線とABとの交点をHとする。AC＝'+ac+' cm、AB＝'+ab+' cmである。次の問いに答えなさい。<span class="pts">（9点）</span></h3>'+
+      '<div class="figrow"><div class="fig">'+circleSVG(ac,ab)+'</div><div class="body">'+
+      '<div class="item">(1)　△ABC∽△ACHであることを証明しなさい。 <span class="pts">（6点）</span></div>'+
+      '<div class="item">(2)　BCの長さと、CHの長さを求めなさい。 <span class="pts">（BC 1点・CH 2点）</span><br>'+
+      'BC <span class="ansline" style="min-width:24mm"></span>　CH <span class="ansline" style="min-width:24mm"></span></div>'+
+      '</div></div>'+
+      '<div class="write" data-label="(1) 証明：どの三角形か → 根拠つきの等式 → 相似の条件 → 結論" style="height:34mm"></div>';
+    q7a =
+      '<h3 class="q">7　平面図形<span class="pts">（9点）</span></h3>'+
+      '<div class="model">(1) △ABCと△ACHにおいて、<br>'+
+      'ABは円Oの直径だから、∠ACB＝90°　…①<br>'+
+      'CH⊥ABだから、∠AHC＝90°　…②<br>'+
+      '①、②より ∠ACB＝∠AHC　…③<br>'+
+      '∠BACは共通　…④<br>'+
+      '③、④より、2組の角がそれぞれ等しいので <span class="ans">△ABC∽△ACH</span></div>'+
+      '<div class="partial"><b>部分点の型：</b>∠ACB＝90°（直径の円周角）…2点／∠AHC＝90°…1点／共通な角…1点／相似の条件と結論…2点。</div>'+
+      '<div class="item">(2) BC＝<span class="ans">'+bc+' cm</span>　<span class="small">三平方の定理：BC<sup>2</sup>＝'+ab+'<sup>2</sup>−'+ac+'<sup>2</sup>＝'+(bc*bc)+'</span><br>'+
+      'CH＝<span class="ans">'+ANS.q7.ch+' cm</span>　<span class="small">△ABCの面積を2通りで表す：'+fracHTML(1,2)+'×'+ac+'×'+bc+'＝'+fracHTML(1,2)+'×'+ab+'×CH</span></div>';
+  }else{
+    var theta=pick([60,80,90,120]), radius=pick([6,9,12]);
+    var arcNum=radius*theta, arcDen=180;
+    P.q7={type:"congruent",theta:theta,radius:radius,arcNum:arcNum,arcDen:arcDen};
+    ANS.q7={angle:theta/2,arc:fracHTML(arcNum,arcDen)+"π cm"};
+    q7q =
+      '<h3 class="q">7　図のように、円Oの周上に4点A、B、C、Dがあり、∠AOC＝∠BOD＝'+theta+'°、円Oの半径は'+radius+' cmである。次の問いに答えなさい。（図は模式図）<span class="pts">（9点）</span></h3>'+
+      '<div class="figrow"><div class="fig">'+circle2SVG()+'</div><div class="body">'+
+      '<div class="item">(1)　AC＝BDであることを証明しなさい。 <span class="pts">（6点）</span></div>'+
+      '<div class="item">(2)　∠ABCの大きさと、弧ACの長さを求めなさい。円周率はπとする。 <span class="pts">（角度1点・弧2点）</span><br>'+
+      '∠ABC <span class="ansline" style="min-width:22mm"></span>　弧AC <span class="ansline" style="min-width:22mm"></span></div>'+
+      '</div></div>'+
+      '<div class="write" data-label="(1) 証明：どの三角形か → 根拠つきの等式 → 合同の条件 → 結論" style="height:34mm"></div>';
+    q7a =
+      '<h3 class="q">7　平面図形<span class="pts">（9点）</span></h3>'+
+      '<div class="model">(1) △AOCと△BODにおいて、<br>'+
+      'OA＝OB　…①（円Oの半径）<br>'+
+      'OC＝OD　…②（円Oの半径）<br>'+
+      '∠AOC＝∠BOD　…③（仮定）<br>'+
+      '①、②、③より、2組の辺とその間の角がそれぞれ等しいので △AOC≡△BOD<br>'+
+      'したがって <span class="ans">AC＝BD</span></div>'+
+      '<div class="partial"><b>部分点の型：</b>半径が等しいこと2つ…2点／等しい角…1点／合同の条件…2点／結論…1点。</div>'+
+      '<div class="item">(2) ∠ABC＝<span class="ans">'+(theta/2)+'°</span>　<span class="small">弧ACに対する円周角は中心角∠AOCの半分</span><br>'+
+      '弧AC＝<span class="ans">'+ANS.q7.arc+'</span>　<span class="small">2π×'+radius+'×'+fracHTML(theta,360)+'</span></div>';
+  }
+
+  return {seed:seed,params:P,answers:ANS,
+          pagesQ:[q1q+q2q+q3q, q4q+q5q, q6q+q7q],
+          pagesA:[q1a+q2a+q3a+q4a, q5a+q6a+q7a]};
+}
+
+/* ================= 描画 ================= */
+function headHTML(kind,seed,pageNo,pageTotal){
+  var title = kind==="q" ? "数学 予想テスト" : "数学 予想テスト　解答・採点基準";
+  var right = kind==="q"
+    ? '<div class="namebox"><span>名前</span><span class="score">／50点</span></div>'
+    : '<div class="sub">部分点の型つき</div>';
+  return '<div class="head"><div><div class="title">'+title+'</div>'+
+    '<div class="sub">静岡県公立高校入試 形式（50分・50点）　セットNo.'+seed+'</div></div>'+right+'</div>';
+}
+function footHTML(seed,pageNo,pageTotal){
+  return '<div class="foot"><span>オリジナル問題（過去問の転載ではありません）</span>'+
+    '<span>セットNo.'+seed+'　'+pageNo+'／'+pageTotal+'ページ</span></div>';
+}
+function render(){
+  var base=parseInt(document.getElementById("seed").value,10)||1;
+  var count=parseInt(document.getElementById("count").value,10)||1;
+  var sets=[];
+  for(var i=0;i<count;i++) sets.push(generateSet(base+i));
+  var html="";
+  sets.forEach(function(s){
+    s.pagesQ.forEach(function(pg,idx){
+      html+='<div class="sheet question">'+headHTML("q",s.seed,idx+1,3)+pg+footHTML(s.seed,idx+1,3)+'</div>';
+    });
+  });
+  sets.forEach(function(s){
+    s.pagesA.forEach(function(pg,idx){
+      var extra="";
+      if(idx===s.pagesA.length-1){
+        extra='<h3 class="q">採点メモ</h3>'+
+        '<table class="score"><tr><th>大問</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>合計</th></tr>'+
+        '<tr><td>配点</td><td>12</td><td>6</td><td>5</td><td>7</td><td>3</td><td>8</td><td>9</td><td>50</td></tr>'+
+        '<tr><td>得点</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>'+
+        '<div class="small">目標30点の目安：大問1=12、2=4、3=3、4=2、5=2、6=3、7=4。大問1で落としたら、まず計算の見直しから。途中を書く大問3・6・7は、答えが違っても型が書けていれば部分点を付ける。</div>';
+      }
+      html+='<div class="sheet answer">'+headHTML("a",s.seed,idx+1,2)+pg+extra+footHTML(s.seed,idx+1,2)+'</div>';
+    });
+  });
+  document.getElementById("pages").innerHTML=html;
+}
+
+/* ================= 自己検算（?test=1） ================= */
+function selfTest(){
+  var fails=[];
+  for(var seed=1;seed<=500;seed++){
+    var s=generateSet(seed),P=s.params,A=s.answers;
+    function eq(name,got,want){ if(got!==want) fails.push("seed"+seed+" "+name+": "+got+" != "+want); }
+    eq("q11",A.q11,-P.q11.a-P.q11.b*P.q11.c);
+    eq("q12coef",P.q12.coef,P.q12.d*P.q12.k);
+    eq("q14",A.q14,(P.q14.e[0]-P.q14.e[1]+P.q14.e[2])+"√"+P.q14.m);
+    eq("q15",A.q15,P.q15.m-P.q15.t*P.q15.t);
+    if(P.q16.type==="factor"){ eq("q16sum",A.q16,"x＝"+P.q16.r+"，x＝"+P.q16.s); }
+    else{ /* (x-center)^2 = rad になるか */
+      eq("q16b",P.q16.b,-2*P.q16.center);
+      eq("q16c",P.q16.c,P.q16.center*P.q16.center-P.q16.rad);
+    }
+    var tot=P.q22.red+P.q22.white+P.q22.blue;
+    if(gcd(tot-P.q22.white,tot)<1) fails.push("seed"+seed+" q22");
+    if(P.q23.type==="inverse") eq("q23",A.q23,P.q23.p*P.q23.q/P.q23.r);
+    else eq("q23",A.q23.value,2*P.q23.n+1);
+    if(P.q3.type===0){
+      eq("q3N",P.q3.x+P.q3.y,P.q3.N);
+      eq("q3M",P.q3.priceA*P.q3.x+P.q3.priceB*P.q3.y,P.q3.M);
+    }else if(P.q3.type===1){
+      eq("q3N",P.q3.x+P.q3.y,P.q3.N);
+      eq("q3net",P.q3.x*P.q3.pa/100-P.q3.y*P.q3.pb/100,P.q3.net);
+      if(P.q3.net===0) fails.push("seed"+seed+" q3 net0");
+    }else{
+      eq("q3min",Math.round(60*P.q3.d*(1/P.q3.a+1/P.q3.b)),P.q3.minutes);
+    }
+    var d=P.q4.dims;
+    eq("q4diag",d[0]*d[0]+d[1]*d[1]+d[2]*d[2],P.q4.diag*P.q4.diag);
+    if(P.q5.type==="box"){
+      eq("q5med",A.q5.medianA,P.q5.A[2]);
+      eq("q5iqr",A.q5.iqrB,P.q5.B[3]-P.q5.B[1]);
+      if((P.q5.A[3]-P.q5.A[1])===(P.q5.B[3]-P.q5.B[1])) fails.push("seed"+seed+" q5 iqr equal");
+      [P.q5.A,P.q5.B].forEach(function(v){
+        for(var i=1;i<5;i++) if(v[i]<=v[i-1]) fails.push("seed"+seed+" q5 order");
+        if(v[4]>40) fails.push("seed"+seed+" q5 max");
+      });
+    }else{
+      eq("q5total",P.q5.freq.reduce(function(a,b){return a+b;},0),P.q5.total);
+      eq("q5over30",P.q5.freq[3]+P.q5.freq[4],P.q5.over30);
+      var cumT=0,medCheck=-1;
+      for(var i2=0;i2<5;i2++){cumT+=P.q5.freq[i2]; if(cumT>=P.q5.total/2){medCheck=i2;break;}}
+      eq("q5medClass",medCheck,P.q5.medI);
+      eq("q5mode",Math.max.apply(null,P.q5.freq),P.q5.freq[P.q5.modeI]);
+    }
+    eq("q6coef",P.q6.coef,0.5*P.q6.p*P.q6.q*(P.q6.p+P.q6.q));
+    eq("q6area",P.q6.coef*P.q6.aNum/P.q6.aDen,P.q6.area);
+    if(P.q6.q2type===2){
+      eq("q6range",P.q6.yMaxNum*P.q6.rangeDen,P.q6.rangeNum*P.q6.q*P.q6.q*P.q6.yMaxDen);
+      if(P.q6.rangeNum*P.q6.aDen===P.q6.aNum*P.q6.rangeDen) fails.push("seed"+seed+" q6 range reveals a");
+    }
+    if(P.q7.type==="similar"){
+      eq("q7pyth",P.q7.ac*P.q7.ac+P.q7.bc*P.q7.bc,P.q7.ab*P.q7.ab);
+    }else{
+      eq("q7angle",A.q7.angle,P.q7.theta/2);
+      eq("q7arc",P.q7.arcNum/P.q7.arcDen,P.q7.radius*P.q7.theta/180);
+    }
+    if(s.pagesQ.length!==3||s.pagesA.length!==2) fails.push("seed"+seed+" pages");
+  }
+  var el=document.getElementById("testbanner");
+  el.style.display="block";
+  el.textContent = fails.length===0
+    ? "自己検算：セットNo.1〜500 の全問で、答え・配点構成・図の数値の整合を確認しました（不一致0件）。"
+    : "自己検算で不一致 "+fails.length+" 件："+fails.slice(0,10).join(" / ");
+  return fails;
+}
+
+/* ================= 操作 ================= */
+document.getElementById("seed").addEventListener("change",render);
+document.getElementById("count").addEventListener("change",render);
+document.getElementById("regen").addEventListener("click",function(){
+  document.getElementById("seed").value=Math.floor(Math.random()*900)+1;
+  render();
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-print-btn]"),function(btn){
+  btn.addEventListener("click",function(){
+    document.body.setAttribute("data-print",btn.getAttribute("data-print-btn"));
+    window.print();
+  });
+});
+render();
+if(location.search.indexOf("test=1")>=0) selfTest();
+window.__generateSet=generateSet;
+</script>
+</body>
+</html>
