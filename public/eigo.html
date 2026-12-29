@@ -33,26 +33,27 @@
   #testbanner{ display:none; max-width:210mm; margin:10px auto 0; padding:10px 16px; border-radius:8px;
     background:#e6f6e6; border:1px solid #4a4; font-size:14px; }
   .sheet{ width:210mm; min-height:297mm; margin:14px auto; background:#fff; padding:12mm 12mm 10mm;
-    box-shadow:0 2px 10px rgba(0,0,0,.18); font-size:10.5pt; line-height:1.45; }
-  .sheet.answer{ font-size:8.4pt; line-height:1.32; }
-  .sheet.answer .item{ margin:3px 0; }
-  .head{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2.5px solid var(--ink); padding-bottom:5px; margin-bottom:10px; }
+    box-shadow:0 2px 10px rgba(0,0,0,.18); font-size:10.5pt; line-height:1.42; }
+  .sheet.answer{ font-size:8.2pt; line-height:1.25; }
+  .sheet.answer .item{ margin:2px 0; }
+  .sheet.answer .small{ font-size:8.2pt; }
+  .head{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2.5px solid var(--ink); padding-bottom:5px; margin-bottom:8px; }
   .head .title{ font-size:16pt; font-weight:bold; }
   .head .sub{ font-size:10pt; }
   .namebox{ display:flex; gap:8px; font-size:10.5pt; }
   .namebox span{ border:1px solid var(--ink); padding:3px 10px; min-width:34mm; }
   .namebox span.score{ min-width:20mm; text-align:right; }
-  h3.q{ font-size:12.5pt; margin:10px 0 6px; }
+  h3.q{ font-size:12.5pt; margin:8px 0 5px; }
   h3.q:first-of-type{ margin-top:2px; }
   h3.q .pts{ font-size:10pt; font-weight:normal; color:#444; }
-  .stem{ margin:5px 0 7px; font-size:10pt; line-height:1.38; }
-  .stem p{ margin:0 0 5px; text-align:justify; }
+  .stem{ margin:4px 0 6px; font-size:10pt; line-height:1.30; }
+  .stem p{ margin:0 0 4px; text-align:justify; }
   .dlg{ margin:1px 0; }
   .dlg b{ display:inline-block; min-width:52px; }
-  .vocab{ font-size:10pt; color:#333; border-top:1px dotted #999; padding-top:4px; margin-top:8px; }
-  .item{ margin:6px 0; }
+  .vocab{ font-size:9.5pt; color:#333; border-top:1px dotted #999; padding-top:3px; margin-top:6px; }
+  .item{ margin:4px 0; }
   .item .no{ font-weight:bold; }
-  .choices{ display:grid; grid-template-columns:1fr 1fr; gap:3px 22px; margin:5px 0 2px 18px; }
+  .choices{ display:grid; grid-template-columns:1fr 1fr; gap:2px 22px; margin:5px 0 2px 18px; }
   .choices.one{ grid-template-columns:1fr; }
   .ansbox{ display:inline-block; border:1px solid var(--ink); min-width:16mm; height:1.5em; vertical-align:middle; margin-left:8px; }
   .ansline{ display:inline-block; border-bottom:1px solid #888; min-width:62mm; height:1.35em; vertical-align:bottom; }
@@ -68,13 +69,13 @@
   .postcard{ border:1.5px solid var(--ink); border-radius:4px; padding:10px 16px 12px; margin:8px 0; }
   .postcard .ruled div{ height:7mm; }
   .small{ font-size:9.5pt; color:#444; }
-  .foot{ margin-top:3px; border-top:1px solid var(--line); padding-top:4px; font-size:9pt; color:#555;
+  .foot{ margin-top:2px; border-top:1px solid var(--line); padding-top:3px; font-size:9pt; color:#555;
     display:flex; justify-content:space-between; }
   .ans{ color:#b00020; font-weight:bold; }
   .model{ background:#f7f5fb; border:1px solid #d8cdea; border-radius:4px; padding:6px 11px; margin:4px 0; white-space:pre-line; }
-  .partial{ font-size:8.5pt; color:#333; white-space:pre-line; margin:2px 0 4px 14px; }
+  .partial{ font-size:8.3pt; color:#333; white-space:pre-line; margin:2px 0 4px 14px; }
   .partial b{ color:var(--accent); }
-  .script{ font-size:8.6pt; line-height:1.4; white-space:pre-line; column-count:2; column-gap:18px; border:1px solid #ccc; border-radius:4px; padding:8px 12px; margin:6px 0; }
+  .script{ font-size:8.4pt; line-height:1.36; white-space:pre-line; column-count:2; column-gap:18px; border:1px solid #ccc; border-radius:4px; padding:8px 12px; margin:6px 0; }
   table.score{ border-collapse:collapse; margin:6px 0; }
   table.score th,table.score td{ border:1px solid var(--line); padding:3px 10px; font-size:10.5pt; text-align:center; }
   table.score th{ background:var(--accent2); }
@@ -140,7 +141,7 @@
 <div class="note">
   <h2>使い方</h2>
   静岡県公立高校入試・英語（50分・50点・大問4題）の並びと配点に合わせた<b>オリジナル予想テスト</b>です（過去問の転載ではありません）。
-  セット番号で<b>本文の周期</b>（セット1・3・5…＝学校行事／セット2・4・6…＝地域・環境）と<b>選択肢の順序</b>が切り替わります。「3人分」を選ぶと本文・選択肢順の違う問題用紙を続けて印刷できます（解答は最後にまとめて出ます）。
+  セット番号で<b>本文の周期</b>（セット1・4・7…＝学校行事／セット2・5・8…＝地域・環境／セット3・6・9…＝将来・国際交流の3周期）と<b>選択肢の順序</b>が切り替わります。「3人分」を選ぶと本文・選択肢順の違う問題用紙を続けて印刷できます（解答は最後にまとめて出ます）。
   印刷はA4・余白「少なめ」推奨。部数は印刷画面で指定してください。
   <h2>リスニング（大問1）の再生</h2>
   問題用紙を配ってから、下のボタンで放送を再生してください。(1)は会話と質問を2回ずつ、(2)は質問を先に1回読んでからスピーチを2回読みます（本番の流れ）。
@@ -962,6 +963,405 @@ var CYCLES = [{
       ]
     }
   ]
+},
+{
+  "subject": "eigo",
+  "cycle": 3,
+  "majors": [
+    {
+      "no": 1,
+      "title": "放送による問題",
+      "points": 14,
+      "stem": "【放送台本・解答側専用】\n\n(1) A〜D：各会話と質問を2回ずつ読む。\n\n[A]\nGirl: I'm interested in working with animals. Which program should I choose for Career Day?\nBoy: There is a program at an animal hospital in the morning.\nGirl: I have an English class in the morning. Is there another program?\nBoy: Yes. You can learn about animals at the zoo at two thirty in the afternoon.\nGirl: That sounds perfect. I'll choose that one.\nQuestion: Which program will the girl choose?\n\n[B]\nBoy: I'd like to send a present to my friend in Canada.\nWoman: How about this notebook with a picture of a mountain? It's four hundred and fifty yen.\nBoy: Do you have one with a picture of the sea?\nWoman: Yes. The small one is three hundred and fifty yen, and the large one is six hundred and fifty yen.\nBoy: My friend likes writing long stories. I'll take the large one.\nQuestion: Which notebook will the boy buy?\n\n[C]\nWoman: We are going to have an online meeting with students in Australia on July fourteenth.\nBoy: I'm sorry, but I can't join the meeting on that day.\nWoman: How about July sixteenth?\nBoy: That's fine. What time will it start?\nWoman: At eleven fifteen in the morning.\nBoy: Great. I'll be ready before that time.\nQuestion: When will the online meeting start?\n\n[D]\nGirl: How many students are coming from other countries next month?\nBoy: There will be eleven students from Canada and sixteen from Australia.\nGirl: Are all of them going to visit our school?\nBoy: No. Four students from Australia will visit another school.\nGirl: I see. We should prepare name cards for the students who are coming here.\nQuestion: How many name cards do they need for the visiting students?\n\n(2) 質問1〜3を先に1回読み、その後スピーチを2回読む。\n\nQuestion 1: What does Kota want to be in the future?\nQuestion 2: Where did Kota meet a woman from France?\nQuestion 3: Why does Kota want to study English harder?\n\n[Speech]\nHello, everyone. I'm Kota. Today, I'd like to talk about my dream. I want to be a train driver in the future. I have loved trains since I was a little child. Last summer, I met a woman from France at the station near my house. She wanted to know which train to take. I tried to help her, but I couldn't explain everything in English. A station worker came and helped us. The woman smiled and thanked us. I was happy, but I wanted to speak English better. Now, I practice speaking English every evening. I want to study English harder because I want to help people from other countries. Thank you for listening.",
+      "figure_spec": "1-1：職業体験プログラムのカード4枚。ア＝動物病院・午前、イ＝動物病院・午後2時30分、ウ＝動物園・午前、エ＝動物園・午後2時30分。動物病院は建物と十字マーク、動物園は動物と柵の簡易イラストを使用し、日本語ラベルを併記する。1-2：ノートのイラスト4枚。ア＝山の絵・450円、イ＝海の絵・小型・350円、ウ＝海の絵・大型・650円、エ＝海の絵・大型・450円。絵柄・サイズ・価格を明記する。1-3：カレンダー風カード4枚。ア＝7月14日・午前11時15分、イ＝7月16日・午前11時15分、ウ＝7月16日・午後1時15分、エ＝7月14日・午後1時15分。曜日は表示しない。1-4：名札の簡易イラストと枚数を組み合わせた4択カード。ア＝12枚、イ＝19枚、ウ＝23枚、エ＝27枚。1-5〜1-7：英文の空欄記入欄。放送台本は問題用紙に印刷しない。",
+      "questions": [
+        {
+          "id": "1-1",
+          "points": 2,
+          "type": "choice",
+          "prompt": "(1) Aの会話と質問を聞き、女子が選ぶ職業体験プログラムを選びなさい。",
+          "choices": [
+            "ア 動物病院・午前",
+            "イ 動物病院・午後2時30分",
+            "ウ 動物園・午前",
+            "エ 動物園・午後2時30分"
+          ],
+          "answer": "エ",
+          "explanation": "女子は午前中に英語の授業があるため、午後2時30分から動物園で行われるプログラムを選んだ。",
+          "scoring": ""
+        },
+        {
+          "id": "1-2",
+          "points": 2,
+          "type": "choice",
+          "prompt": "(1) Bの会話と質問を聞き、男子が買うノートを選びなさい。",
+          "choices": [
+            "ア 山の絵・450円",
+            "イ 海の絵・小型・350円",
+            "ウ 海の絵・大型・650円",
+            "エ 海の絵・大型・450円"
+          ],
+          "answer": "ウ",
+          "explanation": "男子は海の絵が付いたノートを希望し、最後に the large one を選んでいる。大型の海の絵のノートは650円である。",
+          "scoring": ""
+        },
+        {
+          "id": "1-3",
+          "points": 2,
+          "type": "choice",
+          "prompt": "(1) Cの会話と質問を聞き、オンライン交流会の開始日時を選びなさい。",
+          "choices": [
+            "ア 7月14日・午前11時15分",
+            "イ 7月16日・午前11時15分",
+            "ウ 7月16日・午後1時15分",
+            "エ 7月14日・午後1時15分"
+          ],
+          "answer": "イ",
+          "explanation": "交流会は7月14日から16日に変更された。開始時刻は eleven fifteen in the morning である。",
+          "scoring": ""
+        },
+        {
+          "id": "1-4",
+          "points": 2,
+          "type": "choice",
+          "prompt": "(1) Dの会話と質問を聞き、学校を訪れる生徒のために必要な名札の枚数を選びなさい。",
+          "choices": [
+            "ア 12枚",
+            "イ 19枚",
+            "ウ 23枚",
+            "エ 27枚"
+          ],
+          "answer": "ウ",
+          "explanation": "カナダから11人、オーストラリアから16人が来るが、そのうちオーストラリアの4人は別の学校を訪れる。11＋16－4＝23人なので、名札は23枚必要である。",
+          "scoring": ""
+        },
+        {
+          "id": "1-5",
+          "points": 2,
+          "type": "term",
+          "prompt": "(2) Question 1: What does Kota want to be in the future?\nHe wants to be a (                 ).",
+          "choices": [],
+          "answer": "train driver",
+          "explanation": "I want to be a train driver in the future. が根拠である。",
+          "scoring": ""
+        },
+        {
+          "id": "1-6",
+          "points": 2,
+          "type": "term",
+          "prompt": "(2) Question 2: Where did Kota meet a woman from France?\nHe met her at the (                 ) near his house.",
+          "choices": [],
+          "answer": "station",
+          "explanation": "Last summer, I met a woman from France at the station near my house. が根拠である。",
+          "scoring": ""
+        },
+        {
+          "id": "1-7",
+          "points": 2,
+          "type": "term",
+          "prompt": "(2) Question 3: Why does Kota want to study English harder?\nBecause he wants to (                 ) from other countries.",
+          "choices": [],
+          "answer": "help people",
+          "explanation": "スピーチの最後の because I want to help people from other countries が根拠である。",
+          "scoring": ""
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "title": "対話文読解・英作文",
+      "points": 16,
+      "stem": "次の英文は、中学生の彩（Aya）とニュージーランドから来た留学生のダニエル（Daniel）が、将来の夢について海外の中学生と交流する計画を話し合っている場面です。英文を読んで、あとの問いに答えなさい。\n\nAya: Daniel, our English teacher told us about the online meeting with students in New Zealand. Are you excited about it?\nDaniel: Yes. Some of the students go to my old school. I'm looking forward to seeing them again.\nAya: We are going to talk about our future dreams at the meeting, right?\nDaniel: That's right. Have you decided what you want to be?\nAya: I want to be a nurse. My aunt works at a hospital, and she often tells me about her work.\nDaniel: [A] Why are you interested in that job?\nAya: When I was sick last winter, a nurse talked to me kindly. I felt much better after talking with her. I want to help people like she did.\nDaniel: That's wonderful. I want to design houses in the future. My father sometimes takes me to see the houses he has designed.\nAya: I didn't know that. What kind of houses do you want to design?\nDaniel: I want to make houses [B] are easy for older people to live in.\nAya: That's a nice dream. I think the students in New Zealand will have many different dreams, too.\nDaniel: Yes. We should prepare some questions for them before the meeting.\nAya: How about asking each student why they are interested in their future job?\nDaniel: Good idea. We can learn a lot from their answers.\nAya: Our teacher asked us to prepare nine questions for the meeting. We have already written two questions.\nDaniel: Then we need to write some more. I'll make a list of our questions tonight and send it to you.\nAya: [C]\nDaniel: Sure. I'll send it by e-mail before dinner.\nAya: Thanks. I can read it this evening and add my ideas.\nDaniel: Great. We also need to practice speaking English. How about practicing in the computer room on Wednesday after lunch?\nAya: OK. I want to know [D: think / what / about / other students / their future].\nDaniel: Me, too. But some of our classmates haven't decided what they want to be yet. They may not know what to talk about at the meeting.\nAya: I think they can talk about things they enjoy doing now.\nDaniel: That's true. What advice can we give them?\nAya: [E]\n\n【語注】look forward to：〜を楽しみにする　nurse：看護師　design：設計する　list：一覧　future job：将来の職業",
+      "figure_spec": "2-9・2-10では同一の日記を枠内に表示する。日記本文：Daniel and I talked about our online meeting with students in New Zealand. We still need to write [F] more questions for the meeting. We are going to practice speaking English in the computer room on [G]. FとGの選択肢はそれぞれ独立して表示する。",
+      "questions": [
+        {
+          "id": "2-1",
+          "points": 1,
+          "type": "choice",
+          "prompt": "[A] に入る最も適切な英文を選びなさい。",
+          "choices": [
+            "ア I don't know your name.",
+            "イ You should go home now.",
+            "ウ I have already finished my homework.",
+            "エ That's interesting."
+          ],
+          "answer": "エ",
+          "explanation": "彩が看護師になりたいと話したことを受け、ダニエルは関心を示し、続けてその理由を尋ねている。",
+          "scoring": ""
+        },
+        {
+          "id": "2-2",
+          "points": 1,
+          "type": "choice",
+          "prompt": "彩が看護師になりたいと思ったきっかけとして最も適切な英文を選びなさい。",
+          "choices": [
+            "ア She designed a new hospital with her aunt.",
+            "イ A nurse talked to her kindly when she was sick.",
+            "ウ Her teacher told her to work at a hospital.",
+            "エ She met a nurse in New Zealand."
+          ],
+          "answer": "イ",
+          "explanation": "彩は病気になったとき、看護師に優しく話しかけてもらい、気持ちが楽になった経験を述べている。",
+          "scoring": ""
+        },
+        {
+          "id": "2-3",
+          "points": 1,
+          "type": "choice",
+          "prompt": "[B] に入る最も適切な語を選びなさい。",
+          "choices": [
+            "ア which",
+            "イ when",
+            "ウ where",
+            "エ who"
+          ],
+          "answer": "ア",
+          "explanation": "先行詞 houses は物を表す。空欄の後ろには are が続くので、主格の関係代名詞 which が適切である。",
+          "scoring": ""
+        },
+        {
+          "id": "2-4",
+          "points": 1,
+          "type": "choice",
+          "prompt": "本文中の their answers（We can learn a lot from their answers.）の their が指す人々を選びなさい。",
+          "choices": [
+            "ア 彩のおばと看護師",
+            "イ 彩とダニエルの父親",
+            "ウ ニュージーランドの交流相手の生徒たち",
+            "エ 彩の学校の英語の先生たち"
+          ],
+          "answer": "ウ",
+          "explanation": "直前ではニュージーランドの生徒たちに将来の職業について質問する計画を話し合っている。その質問に答える生徒たちを指す。",
+          "scoring": ""
+        },
+        {
+          "id": "2-5",
+          "points": 1,
+          "type": "choice",
+          "prompt": "本文中の add my ideas の意味として最も適切なものを選びなさい。",
+          "choices": [
+            "ア 自分の考えを忘れる",
+            "イ 相手の考えを否定する",
+            "ウ 自分の考えを変える",
+            "エ 自分の考えを付け加える"
+          ],
+          "answer": "エ",
+          "explanation": "add は「加える」という意味である。ダニエルから送られた質問の一覧に、自分の考えを付け加えることを表す。",
+          "scoring": ""
+        },
+        {
+          "id": "2-6",
+          "points": 2,
+          "type": "write",
+          "prompt": "[C] に入る、質問の一覧を電子メールで送ってくれるようダニエルに頼む適切な英文を1文書きなさい。",
+          "choices": [],
+          "answer": "基本例：Can you send it by e-mail?\n発展例：Could you send me the list by e-mail, please?",
+          "explanation": "直後の Sure. I'll send it by e-mail before dinner. から、電子メールで送るよう依頼したことが分かる。Can you や Could you を使って依頼を表す。",
+          "scoring": "【2点】□ 質問の一覧を電子メールで送ってほしいという依頼が伝わる：1点。□ 英文として成立し、文法・綴りに大きな誤りがない：1点。\n語数の下限なし。理由の明記は不要。\n許容例：Please send me the list by e-mail. / Will you send it to me by email? / Can you e-mail me the list?\nit は質問の一覧を指すものとして認める。email と e-mail はどちらも可。\nNG例：Can you call me? は電子メールで送るという依頼を満たさないため内容点0点。Can you sends it by e-mail? は内容点1点、文法点0点。無解答・意味不明な語の羅列は0点。\n基本例：Can you send it by e-mail?\n発展例：Could you send me the list by e-mail, please?"
+        },
+        {
+          "id": "2-7",
+          "points": 2,
+          "type": "term",
+          "prompt": "[D] 内の語句をすべて1回ずつ使い、意味の通る英文になるように並べかえなさい。I want to know に続く部分だけを書きなさい。",
+          "choices": [],
+          "answer": "what other students think about their future",
+          "explanation": "間接疑問文では疑問詞の後ろを主語＋動詞の語順にする。what other students think about their future で「ほかの生徒たちが自分たちの将来について何を考えているか」という意味になる。",
+          "scoring": ""
+        },
+        {
+          "id": "2-8",
+          "points": 1,
+          "type": "choice",
+          "prompt": "ダニエルの将来の夢について、本文の内容と一致する英文を選びなさい。",
+          "choices": [
+            "ア He wants to teach English at his old school.",
+            "イ He wants to design houses for older people to live in easily.",
+            "ウ He wants to work with Aya's aunt.",
+            "エ He wants to become a nurse in New Zealand."
+          ],
+          "answer": "イ",
+          "explanation": "I want to make houses which are easy for older people to live in. と述べている。",
+          "scoring": ""
+        },
+        {
+          "id": "2-9",
+          "points": 1,
+          "type": "choice",
+          "prompt": "彩の日記の [F] に入る最も適切な語を選びなさい。",
+          "choices": [
+            "ア seven",
+            "イ nine",
+            "ウ eleven",
+            "エ thirteen"
+          ],
+          "answer": "ア",
+          "explanation": "必要な質問は9個で、すでに2個書いている。9－2＝7個が残っている。",
+          "scoring": ""
+        },
+        {
+          "id": "2-10",
+          "points": 1,
+          "type": "choice",
+          "prompt": "彩の日記の [G] に入る最も適切な語句を選びなさい。",
+          "choices": [
+            "ア Monday before lunch",
+            "イ Tuesday after school",
+            "ウ Wednesday after lunch",
+            "エ Thursday before school"
+          ],
+          "answer": "ウ",
+          "explanation": "ダニエルは in the computer room on Wednesday after lunch と提案し、彩も同意している。",
+          "scoring": ""
+        },
+        {
+          "id": "2-11",
+          "points": 4,
+          "type": "write",
+          "prompt": "[E] に入る彩の発言を、15語以上の英語で書きなさい。将来の職業がまだ決まっていない生徒が交流会で話す内容について、具体的な助言と、その理由または期待される効果を含めること。2文以上になってもよい。",
+          "choices": [],
+          "answer": "基本例：They can talk about their favorite subjects. Other students may have the same interests and give them new ideas.（19語）\n発展例：I think they should introduce something they enjoy doing because talking about their interests may help them find future dreams.（20語）",
+          "explanation": "将来の職業が決まっていなくても、好きなことや得意なことを話題にできる。具体的な助言と、その助言によって得られる効果を示す。",
+          "scoring": "【4点】□ 15語以上：1点。□ 将来の職業が未定の生徒に対する、交流会で話す内容についての具体的な助言：1点。□ 助言の理由または期待される効果：1点。□ 文法・綴りに大きな崩れがなく意味が通る：1点。\n空白で区切られた英単語を1語とし、短縮形は1語、句読点は数えない。無意味な繰り返しは語数に含めない。\n許容内容：好きな教科、趣味、得意なこと、これから挑戦したいこと、興味のある活動などについて話す。理由は because を使わなくてもよい。\nNG例：They should stay at home. は交流会で話す内容についての助言になっていない。助言だけで理由や効果がない場合は理由点0点。14語以下は語数点0点。無解答・意味不明な語の羅列は0点。\n基本例：They can talk about their favorite subjects. Other students may have the same interests and give them new ideas.（19語）\n発展例：I think they should introduce something they enjoy doing because talking about their interests may help them find future dreams.（20語）"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "title": "絵はがきの英作文",
+      "points": 4,
+      "stem": "あなたは中学生の優斗（Yuto）です。先月、国際交流イベントで海外から来た生徒たちと日本の文化を紹介し合いました。そのイベントで知り合った友達のソフィア（Sophia）に、体験と将来の目標を伝える絵はがきを書きます。次の日本語メモの2つの内容を、どちらも含めて書きなさい。\n\n【日本語メモ】\n・先月、海外から来た生徒たちに折り紙の作り方を教えた。\n・将来、英語で日本の文化を紹介できるようになりたい。\n\nDear Sophia,\n\n[解答欄]\n\nYour friend,\nYuto\n\n【語注】origami：折り紙　culture：文化",
+      "figure_spec": "絵はがき風の長方形枠を配置する。宛名・住所欄は不要。左上にDear Sophia,、左下にYour friend, Yutoを印刷し、その間に英文記入用の罫線を4行設ける。日本語メモと語注は枠外に表示する。装飾を加える場合は折り紙の鶴の小さな白黒イラストとし、解答欄を圧迫しないこと。",
+      "questions": [
+        {
+          "id": "3-1",
+          "points": 4,
+          "type": "write",
+          "prompt": "日本語メモの2つの内容を、2文以上の英語で伝えなさい。Dear Sophia, と Your friend, Yuto は解答に書く必要はありません。",
+          "choices": [],
+          "answer": "基本例：I taught students from other countries how to make origami last month. I want to be able to introduce Japanese culture in English in the future.\n発展例：Last month, I showed students from other countries how to make origami. My dream is to become able to tell people about Japanese culture in English.",
+          "explanation": "先月の出来事には taught や showed などの過去形を使う。将来の目標には want to be able to や My dream is to ... などを使う。",
+          "scoring": "【4点】□ 先月、海外から来た生徒たちに折り紙の作り方を教えたこと：1点。□ 将来、英語で日本の文化を紹介できるようになりたいこと：1点。□ 過去の出来事と将来の目標を適切な時制・表現で区別している：1点。□ 2文以上の英文で、全体として意味が通る：1点。\n語数の下限なし。理由の追加は不要。\n許容表現：taught / showed、students from other countries / students from abroad、how to make origami / how to fold origami、introduce Japanese culture / tell people about Japanese culture、want to be able to / hope to be able to など。\n将来の目標として紹介したいという意味が明確であれば、be able to を使わない表現も認める。意味が明確な軽微な綴り間違いは内容点を減点しない。\nNG例：I learned origami from foreign students. は教えた相手と行動の方向が逆なので第1要点を満たさない。I want to learn French culture. は第2要点を満たさない。1文だけの場合は2文以上の条件に対応する1点を与えない。\n基本例：I taught students from other countries how to make origami last month. I want to be able to introduce Japanese culture in English in the future.\n発展例：Last month, I showed students from other countries how to make origami. My dream is to become able to tell people about Japanese culture in English."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "title": "物語文読解",
+      "points": 16,
+      "stem": "次の英文は、中学生の美紀（Miki）が、海外から来た生徒との交流を通して経験したことについて書いたものです。英文を読んで、あとの問いに答えなさい。\n\n[1] Last autumn, a student named Emma came to our school from Canada. She was going to stay in Japan for six weeks. Our English teacher asked me to help her during her first week at school. I was happy because I wanted to make a friend from another country. At the same time, I was worried about my English. I often got good scores on English tests, but I was not good at speaking English in front of other people.\n\n[2] Before Emma came to our school, I wrote a long English speech to introduce myself. I practiced it every night. On her first day, I tried to give the speech to her. She listened carefully and asked me some questions. However, I could not answer them well. I became nervous and stopped [A: speak]. Emma smiled at me and said, \"Don't worry. We have a lot of time to talk.\"\n\n[3] The next day, Emma and I ate lunch together. She wanted to know the names of some Japanese foods. I tried to explain them in English, but I did not know all the words I needed. Then I drew some pictures on a piece of paper. Emma looked at the pictures and understood my explanation. She drew a picture of a Canadian food and told me about it. We enjoyed talking for twenty-five minutes. I was surprised that we could understand each other without using many difficult English words.\n\n[4] After that, I stopped trying to make every English sentence perfect. I began to use short sentences and ask questions when I did not understand something. [B], I became less afraid of making mistakes. Emma also wanted to learn Japanese, so we made small cards with English and Japanese words on them. We made fourteen cards during her stay.\n\n[5] On Emma's last day at our school, she gave me a letter. In the letter, she wrote, \"Thank you for talking with me every day. You helped me enjoy my life in Japan.\" I had never [C: receive] a letter in English before. I read it many times after I got home.\n\n[6] I learned something important from my time with Emma. We do not always need perfect English to communicate with others. What matters is our wish to understand each other. Now, I want to be a person [D] helps people from different countries become friends. I have started studying English in a new way. I hope to visit Emma in Canada someday.\n\n【語注】stay：滞在する　introduce oneself：自己紹介する　explanation：説明　perfect：完全な　receive：受け取る　communicate：意思を伝え合う　What matters is ...：大切なのは〜である",
+      "figure_spec": "",
+      "questions": [
+        {
+          "id": "4-1",
+          "points": 1,
+          "type": "term",
+          "prompt": "第2段落の [A: speak] を、文の意味が通るように適切な形に変えて書きなさい。",
+          "choices": [],
+          "answer": "speaking",
+          "explanation": "stop + 動名詞で「〜することをやめる」という意味になる。ここでは緊張して話すのをやめたことを表す。",
+          "scoring": ""
+        },
+        {
+          "id": "4-2",
+          "points": 1,
+          "type": "term",
+          "prompt": "第5段落の [C: receive] を、文の意味が通るように適切な形に変えて書きなさい。",
+          "choices": [],
+          "answer": "received",
+          "explanation": "had + 過去分詞で過去完了形を作る。receive は規則動詞であり、過去分詞は received である。",
+          "scoring": ""
+        },
+        {
+          "id": "4-3",
+          "points": 1,
+          "type": "describe",
+          "prompt": "次の質問に、本文の内容に合うように主語と動詞を含む英文で答えなさい。\nHow long was Emma going to stay in Japan?",
+          "choices": [],
+          "answer": "She was going to stay in Japan for six weeks.",
+          "explanation": "第1段落の She was going to stay in Japan for six weeks. が根拠である。",
+          "scoring": "【1点】□ 6週間という正しい滞在予定期間を、主語と動詞を含む意味の通る英文で答えている：1点。\n許容例：She was going to stay there for six weeks. / Emma planned to stay in Japan for six weeks.\nsix と 6 はどちらも認める。意味を損なわない軽微な綴り間違いは許容する。\nNG例：For six weeks. は主語と動詞がないため0点。She was going to stay there for six months. は期間が誤っているため0点。"
+        },
+        {
+          "id": "4-4",
+          "points": 1,
+          "type": "describe",
+          "prompt": "次の質問に、本文の内容に合うように主語と動詞を含む英文で答えなさい。\nHow many word cards did Miki and Emma make during Emma's stay?",
+          "choices": [],
+          "answer": "They made fourteen cards.",
+          "explanation": "第4段落の We made fourteen cards during her stay. が根拠である。",
+          "scoring": "【1点】□ 14枚という正しい枚数を、主語と動詞を含む意味の通る英文で答えている：1点。\n許容例：They made fourteen word cards. / Miki and Emma made 14 cards.\nfourteen と 14 はどちらも認める。意味を損なわない軽微な綴り間違いは許容する。\nNG例：Fourteen cards. は主語と動詞がないため0点。They made forty cards. は枚数が誤っているため0点。"
+        },
+        {
+          "id": "4-5",
+          "points": 2,
+          "type": "choice",
+          "prompt": "第4段落の [B] に入る最も適切な語句を選びなさい。",
+          "choices": [
+            "ア On the other hand",
+            "イ For example",
+            "ウ As a result",
+            "エ In fact"
+          ],
+          "answer": "ウ",
+          "explanation": "短い英文を使い、分からないことは質問するようになった結果、間違いを恐れなくなったという因果関係を表す。As a result は「その結果」という意味である。",
+          "scoring": ""
+        },
+        {
+          "id": "4-6",
+          "points": 2,
+          "type": "choice",
+          "prompt": "第6段落の [D] に入る最も適切な語を選びなさい。",
+          "choices": [
+            "ア who",
+            "イ when",
+            "ウ where",
+            "エ what"
+          ],
+          "answer": "ア",
+          "explanation": "先行詞 a person は人を表す。空欄の直後に helps があるので、主格の関係代名詞 who が適切である。",
+          "scoring": ""
+        },
+        {
+          "id": "4-7",
+          "points": 2,
+          "type": "describe",
+          "prompt": "第3段落で、美紀とエマは食べ物について相手に伝えるため、それぞれどのような工夫をしましたか。日本語で書きなさい。",
+          "choices": [],
+          "answer": "美紀：紙に日本の食べ物の絵を描いた。\nエマ：カナダの食べ物の絵を描いて、それについて話した。",
+          "explanation": "第3段落の Then I drew some pictures on a piece of paper. と She drew a picture of a Canadian food and told me about it. が根拠である。",
+          "scoring": "【2点】□ 美紀が日本の食べ物の絵を描いたこと：1点。□ エマがカナダの食べ物の絵を描いたこと：1点。\n許容例：美紀は日本の料理を絵で説明した。エマはカナダの料理を絵にして紹介した。\n紙に描いたことやエマが言葉でも説明したことの省略は可。\nNG例：美紀がカナダの食べ物を描き、エマが日本の食べ物を描いた。は人物と内容が逆なので0点。片方のみ正しければ1点。"
+        },
+        {
+          "id": "4-8",
+          "points": 2,
+          "type": "describe",
+          "prompt": "第6段落で、美紀は人と意思を伝え合うことについて何を学びましたか。英語の完全さと相手を理解しようとする気持ちの両方に触れて、日本語で書きなさい。",
+          "choices": [],
+          "answer": "人と意思を伝え合うために必ずしも完璧な英語は必要ではなく、お互いを理解しようとする気持ちが大切だということ。",
+          "explanation": "第6段落の We do not always need perfect English to communicate with others. What matters is our wish to understand each other. が根拠である。",
+          "scoring": "【2点】□ 意思を伝え合うために必ずしも完璧な英語は必要ではないこと：1点。□ お互いを理解しようとする気持ちが大切であること：1点。\n許容例：英語を間違えずに話すことよりも、相手と理解し合おうとすることが大切である。\nNG例：英語を勉強する必要はない。は本文の主張を過度に広げている。完璧な英語が必要である。は本文に反する。片方のみ正しければ1点。"
+        },
+        {
+          "id": "4-9",
+          "points": 4,
+          "type": "choice",
+          "prompt": "次のア〜カの英文のうち、本文の内容と一致するものを2つ選びなさい。解答の順序は問いません。",
+          "choices": [
+            "ア Miki was good at speaking English in front of other people before Emma came.",
+            "イ Emma came to Miki's school from New Zealand.",
+            "ウ Miki answered all of Emma's questions easily on the first day.",
+            "エ Miki and Emma enjoyed talking about food for twenty-five minutes.",
+            "オ Emma gave Miki a Japanese dictionary on her last day at school.",
+            "カ Miki hopes to visit Emma in Canada someday."
+          ],
+          "answer": "エ・カ",
+          "explanation": "エは第3段落の We enjoyed talking for twenty-five minutes. と一致する。カは第6段落の I hope to visit Emma in Canada someday. と一致する。アは第1段落、イは第1段落、ウは第2段落、オは第5段落の内容に反する。",
+          "scoring": "【4点】正答を2つ選ぶ問題。正答1つにつき2点、両方正解で4点。3つ以上選んだ場合は0点。選択の順序は問わない。"
+        }
+      ]
+    }
+  ]
 }
 ];
 var DATA = CYCLES[0];
@@ -1056,6 +1456,62 @@ function calendarSVG(text){
   s+='<text x="60" y="70" font-size="14" text-anchor="middle">午前 '+time+'</text>';
   return s+'</svg>';
 }
+
+function programSVG(text){
+  var zoo = text.indexOf("動物園")>=0;
+  var s='<svg width="96" height="64" viewBox="0 0 120 86">';
+  if(!zoo){
+    s+='<path d="M28 34 L60 14 L92 34 Z" fill="#d9534f" stroke="#1a1a1a" stroke-width="1.5"/>';
+    s+='<rect x="34" y="34" width="52" height="42" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>';
+    s+='<path d="M54 42 h12 v10 h10 v12 H66 v10 H54 V64 H44 V52 h10 Z" fill="#d9534f" stroke="#1a1a1a" stroke-width="1.1"/>';
+  } else {
+    s+='<path d="M22 70 Q20 46 40 42 L52 30 Q56 20 66 22 L76 26 L67 31 Q72 42 64 50 L66 70 L56 70 L53 56 L38 56 L36 70 Z" fill="#f2c879" stroke="#1a1a1a" stroke-width="1.4"/>';
+    s+='<circle cx="64" cy="27" r="1.8" fill="#1a1a1a"/>';
+    s+='<path d="M34 48 q6 4 12 0 M40 56 q6 4 12 0" fill="none" stroke="#1a1a1a" stroke-width="1"/>';
+    for(var i=0;i<6;i++){ var x=10+i*20; s+='<line x1="'+x+'" y1="66" x2="'+x+'" y2="80" stroke="#1a1a1a" stroke-width="2"/>'; }
+    s+='<line x1="4" y1="71" x2="116" y2="71" stroke="#1a1a1a" stroke-width="1.4"/>';
+  }
+  return s+'</svg>';
+}
+function notebookSVG(text){
+  var sea = text.indexOf("海")>=0, large = text.indexOf("大型")>=0;
+  var w = large?58:44, h = large?68:52, x=(120-w)/2+4, y=82-h;
+  var s='<svg width="96" height="64" viewBox="0 0 120 86">';
+  s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>';
+  for(var i=0;i<5;i++){ var cy=y+8+i*(h-14)/4; s+='<circle cx="'+x+'" cy="'+cy+'" r="2.6" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>'; }
+  if(sea){
+    s+='<path d="M'+(x+8)+' '+(y+h*0.62)+' q7 -8 14 0 q7 8 14 0 q7 -8 14 0" fill="none" stroke="#2f6fb2" stroke-width="2.2"/>';
+    s+='<path d="M'+(x+8)+' '+(y+h*0.78)+' q7 -8 14 0 q7 8 14 0 q7 -8 14 0" fill="none" stroke="#2f6fb2" stroke-width="2.2"/>';
+    s+='<circle cx="'+(x+w-13)+'" cy="'+(y+13)+'" r="6" fill="#f4c542" stroke="#1a1a1a" stroke-width="1"/>';
+  } else {
+    s+='<path d="M'+(x+7)+' '+(y+h-9)+' L'+(x+w/2)+' '+(y+13)+' L'+(x+w-7)+' '+(y+h-9)+' Z" fill="#9db8d2" stroke="#1a1a1a" stroke-width="1.3"/>';
+    s+='<path d="M'+(x+w/2-7)+' '+(y+25)+' L'+(x+w/2)+' '+(y+13)+' L'+(x+w/2+7)+' '+(y+25)+' L'+(x+w/2+2)+' '+(y+21)+' L'+(x+w/2-2)+' '+(y+25)+' Z" fill="#fff"/>';
+  }
+  return s+'</svg>';
+}
+function dateCardSVG(text){
+  var day = text.indexOf("16日")>=0 ? "16" : "14";
+  var time = text.indexOf("午後1時15分")>=0 ? "13:15" : "11:15";
+  var s='<svg width="96" height="64" viewBox="0 0 120 86">';
+  s+='<rect x="24" y="8" width="72" height="70" rx="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>';
+  s+='<rect x="24" y="8" width="72" height="17" fill="#6a3fa0"/>';
+  s+='<text x="60" y="21" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">7月</text>';
+  s+='<text x="60" y="55" font-size="27" text-anchor="middle" font-weight="bold">'+day+'</text>';
+  s+='<text x="60" y="73" font-size="14" text-anchor="middle">'+time+'</text>';
+  return s+'</svg>';
+}
+function namecardSVG(text){
+  var n = text.replace(/[^0-9]/g,"");
+  var s='<svg width="96" height="64" viewBox="0 0 120 86">';
+  s+='<rect x="18" y="22" width="84" height="52" rx="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>';
+  s+='<rect x="50" y="12" width="20" height="14" rx="3" fill="#c9c9c9" stroke="#1a1a1a" stroke-width="1.3"/>';
+  s+='<circle cx="40" cy="42" r="8" fill="#f2c879" stroke="#1a1a1a" stroke-width="1.2"/>';
+  s+='<path d="M28 66 Q40 52 52 66 Z" fill="#7aa7d9" stroke="#1a1a1a" stroke-width="1.2"/>';
+  s+='<line x1="60" y1="40" x2="94" y2="40" stroke="#999" stroke-width="2"/>';
+  s+='<line x1="60" y1="52" x2="94" y2="52" stroke="#bbb" stroke-width="2"/>';
+  s+='<text x="82" y="70" font-size="13" text-anchor="middle" font-weight="bold">'+n+'枚</text>';
+  return s+'</svg>';
+}
 function mapSVG(){
   var s='<svg width="208" height="156" viewBox="0 0 320 240" style="display:block;margin:4px auto">';
   s+='<rect x="2" y="2" width="316" height="236" fill="#fbfbf7" stroke="#999"/>';
@@ -1082,6 +1538,13 @@ function mapSVG(){
   return s+'</svg>';
 }
 function figKindFor(q){
+  if(DATA.cycle===3){
+    if(q.id==="1-1") return "program";
+    if(q.id==="1-2") return "notebook";
+    if(q.id==="1-3") return "datecard";
+    if(q.id==="1-4") return "namecard";
+    return "";
+  }
   if(DATA.cycle===2){
     if(q.id==="1-1") return "calendar";
     if(q.id==="1-2") return "bag";
@@ -1094,7 +1557,7 @@ function figKindFor(q){
 }
 function figGridHTML(sh, kind){
   return '<div class="figgrid">' + sh.items.map(function(it){
-    var fig = kind==="shirt" ? tshirtSVG(it.text) : kind==="bag" ? bagSVG(it.text) : kind==="calendar" ? calendarSVG(it.text) : kind==="bottle" ? bottlesSVG(parseInt(it.text,10)) : boxesSVG(parseInt(it.text,10));
+    var fig = kind==="shirt" ? tshirtSVG(it.text) : kind==="bag" ? bagSVG(it.text) : kind==="calendar" ? calendarSVG(it.text) : kind==="program" ? programSVG(it.text) : kind==="notebook" ? notebookSVG(it.text) : kind==="datecard" ? dateCardSVG(it.text) : kind==="namecard" ? namecardSVG(it.text) : kind==="bottle" ? bottlesSVG(parseInt(it.text,10)) : boxesSVG(parseInt(it.text,10));
     return '<div class="figcell"><div class="lab">'+it.label+'</div>'+fig+'<div class="cap">'+esc(it.text)+'</div></div>';
   }).join("") + '</div>';
 }
@@ -1103,6 +1566,12 @@ function ruledHTML(lines){
 }
 
 function diaryHTML(){
+  if(DATA.cycle===3){
+    return '<div class="diary"><div class="dtitle">彩の日記（9・10で使う）</div>'
+      + 'Daniel and I talked about our online meeting with students in New Zealand. '
+      + 'We still need to write [F] more questions for the meeting. '
+      + 'We are going to practice speaking English in the computer room on [G].</div>';
+  }
   if(DATA.cycle===2){
     return '<div class="diary"><div class="dtitle">直人の日記（9・10で使う）</div>'
       + 'Lisa and I are going to make recipe cards for a special event at the morning market. '
@@ -1185,7 +1654,7 @@ function questionPages(seed){
     } else if(id==="2-6"){
       p += ruledHTML(1);
     } else if(id==="2-7"){
-      p += '<div>I want <span class="ansline" style="min-width:110mm"></span> .</div>';
+      p += '<div>'+(DATA.cycle===3?'I want to know':'I want')+' <span class="ansline" style="min-width:110mm"></span> .</div>';
     }
     p += '</div>';
   });
@@ -1202,7 +1671,7 @@ function questionPages(seed){
     } else if(id==="2-6"){
       p += ruledHTML(1);
     } else if(id==="2-7"){
-      p += '<div>I want <span class="ansline" style="min-width:110mm"></span> .</div>';
+      p += '<div>'+(DATA.cycle===3?'I want to know':'I want')+' <span class="ansline" style="min-width:110mm"></span> .</div>';
     }
     p += '</div>';
   });
@@ -1372,7 +1841,7 @@ function selQuestionItemHTML(m, q, seed){
   } else if(q.id==="2-6"){
     s += ruledHTML(1);
   } else if(q.id==="2-7"){
-    s += '<div>I want <span class="ansline" style="min-width:110mm"></span> .</div>';
+    s += '<div>'+(DATA.cycle===3?'I want to know':'I want')+' <span class="ansline" style="min-width:110mm"></span> .</div>';
   } else if(q.id==="2-11"){
     s += ruledHTML(3);
   } else if(q.id==="4-1"||q.id==="4-2"){
@@ -1458,17 +1927,17 @@ function prefixClasses(html){
   });
 }
 var EIGO_FRAGMENT_CSS = '<style>'
-  + '.eigo-sheet{width:210mm;min-height:297mm;margin:14px auto;background:#fff;padding:12mm 12mm 10mm;box-shadow:0 2px 10px rgba(0,0,0,.18);font-size:10.5pt;line-height:1.45;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#1a1a1a;box-sizing:border-box}'
-  + '.eigo-sheet.eigo-answer{font-size:8.7pt;line-height:1.36}'
+  + '.eigo-sheet{width:210mm;min-height:297mm;margin:14px auto;background:#fff;padding:12mm 12mm 10mm;box-shadow:0 2px 10px rgba(0,0,0,.18);font-size:10.5pt;line-height:1.42;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#1a1a1a;box-sizing:border-box}'
+  + '.eigo-sheet.eigo-answer{font-size:8.2pt;line-height:1.25}'
   + '.eigo-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #1a1a1a;padding-bottom:5px;margin-bottom:10px}'
   + '.eigo-head .eigo-title{font-size:16pt;font-weight:bold}.eigo-head .eigo-sub{font-size:10pt}'
   + '.eigo-namebox{display:flex;gap:8px;font-size:10.5pt}.eigo-namebox span{border:1px solid #1a1a1a;padding:3px 10px;min-width:34mm}'
   + '.eigo-namebox span.eigo-score{min-width:20mm;text-align:right}'
   + '.eigo-sheet h3.eigo-q{font-size:12.5pt;margin:10px 0 6px}.eigo-sheet h3.eigo-q .eigo-pts{font-size:10pt;font-weight:normal;color:#444}'
-  + '.eigo-stem{margin:6px 0 8px;font-size:10.2pt;line-height:1.42}.eigo-stem p{margin:0 0 5px;text-align:justify}'
+  + '.eigo-stem{margin:4px 0 6px;font-size:10pt;line-height:1.30}.eigo-stem p{margin:0 0 4px;text-align:justify}'
   + '.eigo-dlg{margin:2px 0}.eigo-dlg b{display:inline-block;min-width:52px}'
   + '.eigo-vocab{font-size:10pt;color:#333;border-top:1px dotted #999;padding-top:4px;margin-top:8px}'
-  + '.eigo-item{margin:7px 0}.eigo-item .eigo-no{font-weight:bold}'
+  + '.eigo-item{margin:4px 0}.eigo-item .eigo-no{font-weight:bold}'
   + '.eigo-choices{display:grid;grid-template-columns:1fr 1fr;gap:3px 22px;margin:5px 0 2px 18px}.eigo-choices.eigo-one{grid-template-columns:1fr}'
   + '.eigo-ansbox{display:inline-block;border:1px solid #1a1a1a;min-width:16mm;height:1.5em;vertical-align:middle;margin-left:8px}'
   + '.eigo-ansline{display:inline-block;border-bottom:1px solid #888;min-width:62mm;height:1.35em;vertical-align:bottom}'
@@ -1480,11 +1949,11 @@ var EIGO_FRAGMENT_CSS = '<style>'
   + '.eigo-diary .eigo-dtitle{font-weight:bold;margin-bottom:4px}'
   + '.eigo-postcard{border:1.5px solid #1a1a1a;border-radius:4px;padding:10px 16px 12px;margin:8px 0}'
   + '.eigo-postcard .eigo-ruled div{height:7mm}'
-  + '.eigo-small{font-size:9.5pt;color:#444}'
+  + '.eigo-small{font-size:9.5pt;color:#444}.eigo-sheet.eigo-answer .eigo-small{font-size:8.2pt}'
   + '.eigo-foot{margin-top:3px;border-top:1px solid #bbb;padding-top:4px;font-size:9pt;color:#555;display:flex;justify-content:space-between}'
   + '.eigo-ans{color:#b00020;font-weight:bold}'
-  + '.eigo-partial{font-size:8.8pt;color:#333;white-space:pre-line;margin:2px 0 4px 14px}.eigo-partial b{color:#6a3fa0}'
-  + '.eigo-script{font-size:8.6pt;line-height:1.4;white-space:pre-line;column-count:2;column-gap:18px;border:1px solid #ccc;border-radius:4px;padding:8px 12px;margin:6px 0}'
+  + '.eigo-partial{font-size:8.3pt;color:#333;white-space:pre-line;margin:2px 0 4px 14px}.eigo-partial b{color:#6a3fa0}'
+  + '.eigo-script{font-size:8.4pt;line-height:1.36;white-space:pre-line;column-count:2;column-gap:18px;border:1px solid #ccc;border-radius:4px;padding:8px 12px;margin:6px 0}'
   + '@media print{.eigo-sheet{width:auto;min-height:auto;margin:0;padding:0;box-shadow:none;page-break-after:always}}'
   + '</style>';
 window.__printAPI = {
@@ -1661,7 +2130,7 @@ function playPart2(){
 function wordCount(s){ return s.trim().split(/\s+/).length; }
 function selfTest(){
   var errs = [];
-  var expectWords = {1:[18,20], 2:[17,20]};
+  var expectWords = {1:[18,20], 2:[17,20], 3:[19,20]};
   CYCLES.forEach(function(cyc){
     var declared = cyc.majors.map(function(m){return m.points;}).join("/");
     if(declared!=="14/16/4/16") errs.push("cycle"+cyc.cycle+"大問配点 "+declared);
@@ -1685,9 +2154,11 @@ function selfTest(){
     var r = renderSet(seed);
     if(r.q.length!==5 || r.a.length!==3) { errs.push("seed"+seed+" ページ数 "+r.q.length+"+"+r.a.length); break; }
     var all = r.q.join("") + r.a.join("");
+    if(r.q.join("").indexOf("放送台本")>=0 || r.q.join("").indexOf("[Speech]")>=0) { errs.push("seed"+seed+" 台本が問題側に出力"); break; }
+    if(r.a.join("").indexOf("放送台本")<0) { errs.push("seed"+seed+" 台本が解答側にない"); break; }
     if(all.indexOf("NaN")>=0 || all.indexOf("undefined")>=0) { errs.push("seed"+seed+" NaN/undefined"); break; }
     var bad = false;
-    if(DATA.cycle!==((seed-1)%2)+1) bad = true;
+    if(DATA.cycle!==((seed-1)%3)+1) bad = true;
     DATA.majors.forEach(function(m){ m.questions.forEach(function(q,idx){
       if(q.type==="choice"){
         var sh = shuffled(q,seed,m.no,idx);
@@ -1721,7 +2192,7 @@ function selfTest(){
     if(pat.length) patterns.push(pat);
   }
   patterns.forEach(function(pat,idx){
-   [7,8].forEach(function(selSeed){
+   [7,8,9].forEach(function(selSeed){
     DATA = dataForSeed(selSeed);
     selected = {}; pat.forEach(function(id){ selected[id]=true; });
     var list = selectedList();
@@ -1749,7 +2220,7 @@ function selfTest(){
   });
   selected = savedSelected;
   /* __printAPI の検証 */
-  [1,2].forEach(function(apiSeed){
+  [1,2,3].forEach(function(apiSeed){
     var apiList = window.__printAPI.listQuestions(apiSeed);
     if(window.__printAPI.subject!=="eigo" || apiList.length!==28) errs.push("API listQuestions seed"+apiSeed+" "+apiList.length);
     var apiR = window.__printAPI.renderSelected(["2-6","2-11","3-1"], apiSeed);
@@ -1758,7 +2229,7 @@ function selfTest(){
     var apiL = window.__printAPI.renderSelected(["1-1","1-5"], apiSeed);
     if(apiL.questionHTML.indexOf("放送台本")>=0 || apiL.answerHTML.indexOf("放送台本")<0) errs.push("API 台本 seed"+apiSeed);
   });
-  var api49 = window.__printAPI.renderSelected(["4-9"], 2);
+  var api49 = window.__printAPI.renderSelected(["4-9"], 3);
   if(api49.points!==4 || api49.answerHTML.indexOf("3つ以上")<0) errs.push("API 4-9複数選択の採点基準なし");
   var apiMap = window.__printAPI.renderSelected(["1-3"], 2);
   if(apiMap.questionHTML.indexOf("現在地")<0 || apiMap.questionHTML.indexOf("庭園")>=0 && apiMap.questionHTML.indexOf("町の庭園の位置")<0) errs.push("API 地図");
@@ -1767,7 +2238,7 @@ function selfTest(){
   var b = document.getElementById("testbanner");
   b.style.display = "block";
   if(errs.length===0){
-    b.textContent = "自己検算PASS：セット番号1〜300（周期1・2交互）で配点50点（大問別14/16/4/16）・小問28問・1セット問題5ページ＋解答3ページ・選択肢シャッフルと正答記号の一致（複数選択4-9含む）・NaNなし・英作文模範の語数（周期1：18/20語、周期2：17/20語、15語以上）、問題選択モード（両周期で英作文のみ・大問単位・ランダム選択で選択小問のみ出力・配点合計・本文1回・台本は解答側のみ）、__printAPI（両周期listQuestions 28問・renderSelectedの配点/断片/台本側・4-9採点基準）を確認しました。";
+    b.textContent = "自己検算PASS：セット番号1〜300（3周期ローテーション）で配点50点（大問別14/16/4/16）・小問28問・1セット問題5ページ＋解答3ページ・選択肢シャッフルと正答記号の一致（複数選択4-9含む）・NaNなし・英作文模範の語数（周期1：18/20語、周期2：17/20語、周期3：19/20語、15語以上）・台本は解答側のみ、問題選択モード（3周期で英作文のみ・大問単位・ランダム選択で選択小問のみ出力・配点合計・本文1回・台本は解答側のみ）、__printAPI（3周期listQuestions 28問・renderSelectedの配点/断片/台本側・4-9採点基準）を確認しました。";
   } else {
     b.style.background = "#fde8e8"; b.style.borderColor = "#c33";
     b.textContent = "自己検算で問題を検出：" + errs.join(" / ");
